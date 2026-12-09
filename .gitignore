@@ -1,0 +1,5 @@
+preview.bin.gz
+*.dmp
+.DS_Store
+node_modules/
+__pycache__/
