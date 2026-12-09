@@ -22,8 +22,15 @@ def check(chrome, url, fixture=None, image=None):
         try:
             marker=Path(profile)/'DevToolsActivePort'
             deadline=time.monotonic()+25
-            while not marker.exists() and time.monotonic()<deadline:time.sleep(.1)
-            endpoint='http://127.0.0.1:'+marker.read_text().splitlines()[0]
+            while time.monotonic()<deadline:
+                try:
+                    port=int(marker.read_text().splitlines()[0])
+                    break
+                except (OSError,ValueError,IndexError):
+                    time.sleep(.1)
+            else:
+                raise TimeoutError('Chromium debugging port was not ready')
+            endpoint=f'http://127.0.0.1:{port}'
             page=next(t for t in json.load(urlopen(endpoint+'/json/list')) if t['type']=='page')
             with connect(page['webSocketDebuggerUrl'],max_size=8_000_000) as ws:
                 counter=0
