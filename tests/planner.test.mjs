@@ -7,8 +7,45 @@ import {createRequire} from 'node:module';
 import {Board} from '../docs/js/board.mjs';
 import {exampleBoard,entries,matchCase,replay} from '../docs/js/data.mjs';
 import {loadFixture,route} from '../docs/js/route.mjs';
+import {openWorld,validateRoutes,cityAt,defaultBuilder} from '../docs/js/world.mjs';
+import {Pathfinder,distance} from '../docs/js/search.mjs';
 const json=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
 const ref=json('./reference.json'), catalog=json('../docs/data/routes.json'), demo=json('../docs/data/demo.json');
+const world=openWorld(json('../docs/data/world.json'));
+const finder=new Pathfinder(world,catalog,json('../docs/data/movement.json'));
+test('공개 지도에서 모든 CE 검산 경로를 탐색과 지형 전환 일수 계산으로 재현',()=>{
+  assert.equal(world.data.cities.length,51);assert.equal(world.data.tiles.length,48400);
+  assert.equal(world.data.areas.filter(a=>a.valid).length,343);
+  for(const r of [...ref.cases,...catalog.checks]){
+    const s=r.tiles[0],d=r.tiles.at(-1),expected={days:r.days,tiles:r.tiles};
+    assert.deepEqual(finder.search(s,d,finder.blocks(r.plan,s)),expected);
+    assert.equal(finder.route(s,d,r.plan).quality,'reference');
+  }
+});
+test('모든 도시에서 임의 타일 이동 및 도시 다섯 쌍의 공유 시설 재탐색',()=>{
+  for(const city of world.data.cities){
+    const dest=finder.edges[city.center][0],r=finder.route(city.center,dest,[]);
+    assert.deepEqual(r.tiles,[city.center,dest]);assert.equal(r.days,0);
+  }
+  const pairs=[[23037,22195],[22195,27251],[31691,15468],[2841,11373],[32935,21899]];
+  assert.deepEqual(validateRoutes(world.data,pairs),pairs);
+  assert.throws(()=>validateRoutes(world.data,[...pairs,[22195,23290]]));assert.throws(()=>validateRoutes(world.data,[[1,100]]));
+  assert.throws(()=>validateRoutes(world.data,[pairs[0],pairs[0]]));assert.throws(()=>validateRoutes(world.data,[[22195,22195]]));
+  const routes=pairs.map(([a,b])=>finder.route(a,b,[]));
+  const tile=routes[2].tiles.find(t=>cityAt(world.data,t)===null && !world.mask(t,9,defaultBuilder));
+  const plan=[[tile,9,defaultBuilder]];
+  assert.ok(routes[2].tiles.includes(tile));assert.ok(tile);
+  const again=pairs.map(([a,b])=>finder.route(a,b,plan));
+  for(const [i,r] of again.entries()){
+    assert.ok(r);assert.equal(r.tiles[0],pairs[i][0]);assert.equal(r.tiles.at(-1),pairs[i][1]);
+    assert.ok(!r.tiles.includes(tile));assert.ok(r.tiles.slice(1).every((t,j)=>distance(t,r.tiles[j])===1));
+    if(!routes[i].tiles.includes(tile))assert.deepEqual(r.tiles,routes[i].tiles);
+  }
+  assert.deepEqual(finder.route(...pairs[2],[]),routes[2]);
+  const own=world.data.builders.findIndex(b=>b.city==='성도');
+  assert.deepEqual(finder.route(...pairs[2],[[tile,9,own]]),routes[2]);
+  assert.equal(finder.route(31691,tile,plan),null);
+});
 test('모든 공개 예제의 시설을 놓을 수 있고 검산된 전체 경로를 표시한다',()=>{
   for(const c of ref.cases){
     const b=exampleBoard(demo);

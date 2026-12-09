@@ -11,6 +11,7 @@ export class Board {
     this.plan=[]; this.rebuild();
   }
   rebuild() {
+    this.revision=(this.revision||0)+1;
     const {tiles,areas,facilities,builders}=this.data;
     this.usage=this.baseUsage.slice();
     this.kind=Uint8Array.from(tiles,t=>t[3]); this.owner=Uint8Array.from(tiles,t=>t[4]);
@@ -43,7 +44,7 @@ export class Board {
     if(!old && !this.free)m|=8;
     if(b.force!==owner && !b.relations[owner])m|=16;
     if(a.valid && this.usage[area]>=a.cap)m|=32;
-    if(f.category===4 && a.valid && d.tiles[a.center][2]!==b.force)m|=64;
+    if(!d.publicWorld && f.category===4 && a.valid && d.tiles[a.center][2]!==b.force)m|=64;
     if(!b.allowed[k])m|=128;
     if(this.spacing[t] & (f.category===2 ? 3 : 1))m|=256;
     return m;

@@ -620,3 +620,20 @@ dialog ol {
     margin-top:4px;
   }
 }
+.legacy { color:#e4e7da; text-decoration:none; font-size:12px; padding:.55em; }
+.map-title>span { font-size:11px; color:#637066; font-weight:650; }
+.map-title h2 { margin:.12em 0 0; font-size:22px; letter-spacing:-.06em; }
+.map-prompt { position:absolute; left:50%; top:11px; transform:translateX(-50%); max-width:80%; width:max-content; padding:6px 11px; border-radius:5px; color:#f9f5e7; background:#213c34ed; font-size:12px; pointer-events:none; }
+.map-prompt button { pointer-events:auto; padding:1px 5px; font-size:11px; margin-left:5px; }
+.route-block h2 span { font:600 12px ui-monospace,monospace; color:#597164; margin-left:5px; }
+#routes { padding:0; list-style:none; margin:9px 0 0; }
+#routes:empty { display:none; }
+#routes li { display:flex; align-items:stretch; gap:4px; margin-top:4px; }
+#routes button:first-child { display:flex; align-items:center; gap:6px; min-width:0; flex:1; padding:7px 5px; text-align:left; font-size:12px; }
+#routes button[aria-pressed=true] { background:#e9ede2; border-color:#9aa994; }
+#routes b { flex:1; overflow-wrap:anywhere; }
+#routes small { font-weight:500; white-space:nowrap; }
+#routes i { display:grid; place-items:center; min-width:18px; height:18px; font-size:11px; font-style:normal; color:white; background:var(--route-color); border-radius:50%; }
+#routes button:last-child { padding:4px 8px; }
+.route-block .primary { margin-top:8px; }
+@media(max-width:620px){.legacy{font-size:10px;padding:0;}.map-prompt{font-size:10px;}.mast-inner nav{gap:4px;}}
