@@ -1,0 +1,56 @@
+// Bit positions correspond to the existing desktop planner's reason codes.
+export const rules=['scenery','terrain','occupied','slots','owner','cap','trap','unlock','spacing'];
+export class Board {
+  constructor(data) {
+    this.data=data;
+    this.terrain=data.facilities.map(f=>new Set(f.terrain));
+    this.baseUsage=new Int32Array(data.areas.length);
+    for(const t of data.tiles){
+      if([2,3,4].includes(data.facilities[t[3]].category))this.baseUsage[t[1]]++;
+    }
+    this.plan=[]; this.rebuild();
+  }
+  rebuild() {
+    const {tiles,areas,facilities,builders}=this.data;
+    this.usage=this.baseUsage.slice();
+    this.kind=Uint8Array.from(tiles,t=>t[3]); this.owner=Uint8Array.from(tiles,t=>t[4]);
+    for (const {tile,kind,who} of this.plan) {
+      if(!this.kind[tile]) this.usage[tiles[tile][1]]++;
+      this.kind[tile]=kind; this.owner[tile]=builders[who].force;
+    }
+    this.free=2939-this.usage.reduce((s,i)=>s+i,0);
+    this.spacing=new Uint8Array(tiles.length);
+    for(let t=0;t<tiles.length;t++) {
+      const f=facilities[this.kind[t]],r=Math.min(4,f.radius);
+      if(!r || ![1,2].includes(f.category)) continue;
+      const x=t%220, z=Math.floor(t/220)-Math.ceil(x/2);
+      for(let dx=-r;dx<=r;dx++){
+        for(let dz=Math.max(-r,-dx-r);dz<=Math.min(r,-dx+r);dz++){
+          if(!dx && !dz) continue;
+          const nx=x+dx,ny=z+dz+Math.ceil(nx/2);
+          if(nx>=0 && nx<220 && ny>=0 && ny<220) this.spacing[ny*220+nx] |= (f.category===1 ? 1 : 2);
+        }
+      }
+    }
+  }
+  mask(t,k,w) {
+    const d=this.data,[terrain,area,owner,,,scenery]=d.tiles[t];
+    const b=d.builders[w], f=d.facilities[k], a=d.areas[area], old=this.kind[t];
+    let m=0;
+    if(scenery)m|=1;
+    if(!this.terrain[k].has(terrain))m|=2;
+    if(old && (d.facilities[old].category!==4 || !b.relations[this.owner[t]]))m|=4;
+    if(!old && !this.free)m|=8;
+    if(b.force!==owner && !b.relations[owner])m|=16;
+    if(a.valid && this.usage[area]>=a.cap)m|=32;
+    if(f.category===4 && a.valid && d.tiles[a.center][2]!==b.force)m|=64;
+    if(!b.allowed[k])m|=128;
+    if(this.spacing[t] & (f.category===2 ? 3 : 1))m|=256;
+    return m;
+  }
+  add(tile,kind,who) {
+    if(this.mask(tile,kind,who))throw new Error('건설 불가');
+    this.plan.push({tile,kind,who,force:this.data.builders[who].force}); this.rebuild();
+  }
+  undo() {this.plan.pop();this.rebuild();}
+}

@@ -1,0 +1,2 @@
+docs/vendor/unicorn_x86.js -text
+*.gz binary
