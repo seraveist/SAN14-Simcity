@@ -4,6 +4,12 @@ export class Board {
   constructor(data) {
     this.data=data;
     this.terrain=data.facilities.map(f=>new Set(f.terrain));
+    this.kindsByTerrain=[];
+    for(let kind=3;kind<=17;kind++){
+      for(const id of this.terrain[kind]){
+        (this.kindsByTerrain[id]??=[]).push(kind);
+      }
+    }
     this.baseUsage=new Int32Array(data.areas.length);
     for(const t of data.tiles){
       if([2,3,4].includes(data.facilities[t[3]].category))this.baseUsage[t[1]]++;
@@ -58,19 +64,20 @@ export class Board {
     if(this.spacing[t] & (f.category===2 ? 3 : 1))m|=256;
     return m;
   }
-  // Public map: the player builds every facility. Only flag spacing when
-  // removing that restriction would actually make a facility available.
   constructionAt(tile) {
     if(this.constructionCache[tile])return this.constructionCache[tile];
+    const candidates=this.kindsByTerrain[this.data.tiles[tile][0]]??[];
     const allowed=[];
-    let spacingLimited=false,capLimited=false;
-    for(let kind=3;kind<=17;kind++){
+    let capLimited=false;
+    for(const kind of candidates){
       const mask=this.mask(tile,kind);
       if(mask===0)allowed.push(kind);
-      else if(mask===32)capLimited=true;
-      else if(mask===256)spacingLimited=true;
+      else if(mask===32)capLimited=true; // Removing the quota alone would permit construction.
     }
-    const restriction=allowed.length ? (spacingLimited?'spacing':null) : (capLimited?'cap':'other');
+    let restriction=null;
+    if(!candidates.length)restriction='terrain';
+    else if(!allowed.length)restriction=capLimited?'cap':'other';
+    else if(allowed.length<candidates.length)restriction='partial';
     return this.constructionCache[tile]={allowed,restriction};
   }
   add(tile,kind,who=0) {

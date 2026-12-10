@@ -1,5 +1,5 @@
-import {Board} from './board.mjs?v=6';
-import {W, size} from './data.mjs?v=6';
+import {Board} from './board.mjs?v=7';
+import {W, size} from './data.mjs?v=7';
 
 export const maxRoutes = 5;
 export const colors = ['#924614','#176977','#643f98','#a02b52','#32652e'];

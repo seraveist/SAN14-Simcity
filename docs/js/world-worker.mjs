@@ -1,5 +1,5 @@
-import {openWorld} from './world.mjs?v=6';
-import {Pathfinder} from './search.mjs?v=6';
+import {openWorld} from './world.mjs?v=7';
+import {Pathfinder} from './search.mjs?v=7';
 
 let finder;
 self.onmessage=({data})=>{

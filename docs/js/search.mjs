@@ -1,5 +1,5 @@
-import {W,size} from './data.mjs?v=6';
-import {cityAt,passable} from './world.mjs?v=6';
+import {W,size} from './data.mjs?v=7';
+import {cityAt,passable} from './world.mjs?v=7';
 
 // Search costs and twelfths of a day measured separately in CE's march preview.
 const standard = {

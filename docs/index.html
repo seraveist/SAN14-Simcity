@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#203c36"><title>삼국지14 건설 지도</title>
-<link rel="icon" href="./seal.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=6">
+<link rel="icon" href="./seal.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=7">
 </head>
 <body>
 <header class="mast"><div class="mast-inner">
@@ -36,9 +36,10 @@
   </div>
   <div class="map-footer"><div class="legend"><span><i class="pathkey"></i>계획 경로</span><span><i class="buildkey"></i>가상 시설</span><span><i class="buildkey chainkey"></i>철쇄</span></div>
   <div class="legend" id="layerKey" role="group" aria-label="건설 제한 범례">
-    <span><canvas data-reason="spacing" width="28" height="28" aria-hidden="true"></canvas>일부 시설 제한</span>
-    <span><canvas data-reason="other" width="28" height="28" aria-hidden="true"></canvas>건설 불가</span>
+    <span><canvas data-reason="terrain" width="28" height="28" aria-hidden="true"></canvas>지형상 불가</span>
+    <span><canvas data-reason="partial" width="28" height="28" aria-hidden="true"></canvas>일부 시설 제한</span>
     <span><canvas data-reason="cap" width="28" height="28" aria-hidden="true"></canvas>지역 한도 도달</span>
+    <span><canvas data-reason="other" width="28" height="28" aria-hidden="true"></canvas>조건상 불가</span>
   </div></div>
 </section>
 <aside class="panel">
@@ -57,5 +58,5 @@
 </main>
 <dialog id="dialog"><div class="row"><h2 id="dialogTitle"></h2><button id="close" aria-label="닫기">✕</button></div><div id="dialogBody"></div></dialog>
 <input type="file" id="planFile" accept=".json,application/json" hidden>
-<script type="module" src="./js/planner.mjs?v=6"></script>
+<script type="module" src="./js/planner.mjs?v=7"></script>
 </body></html>

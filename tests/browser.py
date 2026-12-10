@@ -92,13 +92,28 @@ def check(chrome, url, image=None):
                     button('#allowedFacilities [data-kind="'+str(kind)+'"]',touch)
                 def route_info(text):
                     wait("E('routes').querySelector('small')?.textContent==="+json.dumps(text))
+                def habi_marker(reason):
+                    # Sample the upper right of (188, 85) at the zoom used by region search.
+                    wait("""(()=>{const c=E('map'),icon=E('layerKey').querySelector('[data-reason="%s"]');
+                        const target=icon.getContext('2d').getImageData(14,14,1,1).data;
+                        const patch=c.getContext('2d').getImageData(c.width/2+57,c.height/2+68,9,8).data;
+                        for(let i=0;i<patch.length;i+=4){
+                            if([0,1,2].every(k=>Math.abs(patch[i+k]-target[k])<9))return true;
+                        }
+                        return false})()"""%reason)
                 assert js("!document.querySelector('.result,.basekey,.build-tools,#status,#examples') && !performance.getEntriesByType('resource').some(r=>r.name.includes('/data/routes.json'))")
                 assert js("!document.querySelector('#builder,#overlayFacility,#blockedGroup,#blockedFacilities')")
                 assert js("!E('buildLayer') && !E('terrainLayer') && !E('empty').hidden")
                 assert js("""!E('layerKey').hidden && [...E('layerKey').querySelectorAll('canvas')].map(c=>{
                     const pixel=c.getContext('2d').getImageData(14,14,1,1).data;
                     return pixel[3]>0 && c.dataset.reason;
-                }).join(',')==='spacing,other,cap'""")
+                }).join(',')==='terrain,partial,cap,other'""")
+                assert js("""(()=>{const alpha=(id,x,y)=>E('layerKey').querySelector('[data-reason="'+id+'"]')
+                    .getContext('2d').getImageData(x,y,1,1).data[3];
+                    return alpha('partial',14,11)>0 && !alpha('partial',7,14) &&
+                        alpha('cap',7,14)>0 && !alpha('cap',14,10) &&
+                        alpha('other',8,8)>0 && !alpha('other',7,14);
+                })()""")
                 center_click('하비',dx=19,dy=-7)
                 wait("E('popupTile').textContent==='하비 (186, 81)'")
                 center_click('하비',dx=-19,dy=99)
@@ -107,11 +122,27 @@ def check(chrome, url, image=None):
                 build(3)
                 center_click('하비',dx=57,dy=77)
                 wait("E('popupTile').textContent==='하비 (188, 85)' && E('empty').hidden && E('quota').innerText==='평지 · 지역 시설 1/18 · 일부 시설 제한'")
+                habi_marker('partial')
                 if image:
                     image.with_name(image.stem+'-boundary.png').write_bytes(base64.b64decode(call('Page.captureScreenshot',format='png')['data']))
                 button('openBuild')
                 assert js("""[...E('allowedFacilities').children].map(b=>b.textContent).join(',')===
                     '토성,석벽,불함정,맹화함정,구덩이'""")
+                # Fill the 17 remaining Habi slots through the same construction menu.
+                for y,columns in [(75,range(184,187)),(76,range(182,188)),(77,range(182,189)),(78,[182])]:
+                    for x in columns:
+                        center_click('하비',dx=(x-185)*22*3**.5/2,dy=(y-82.0+.5-(x%2)*.5)*22)
+                        build(9)
+                center_click('하비',dx=57,dy=77)
+                wait("E('quota').innerText==='평지 · 지역 시설 18/18 · 한도 도달' && E('openBuild').disabled")
+                habi_marker('cap')
+                if image:
+                    image.with_name(image.stem+'-cap.png').write_bytes(base64.b64decode(call('Page.captureScreenshot',format='png')['data']))
+                for _ in range(17):
+                    button('undo')
+                center_click('하비',dx=57,dy=77)
+                wait("E('quota').innerText==='평지 · 지역 시설 1/18 · 일부 시설 제한' && !E('openBuild').disabled")
+                habi_marker('partial')
                 button('undo')
                 button('undo')
                 wait("!E('empty').hidden && E('count').textContent==='0'")
@@ -119,7 +150,7 @@ def check(chrome, url, image=None):
                 wait("E('popupTile').textContent==='해염 (205, 142)' && E('openBuild').disabled && E('openBuild').textContent==='건설 불가'")
                 js("E('openBuild').click()")
                 assert js("E('buildMenu').hidden && !E('startRoute').disabled")
-                assert js("E('quota').innerText.includes('숲') && !E('quota').hidden")
+                assert js("E('quota').innerText.includes('숲') && E('quota').innerText.includes('지형상 건설 불가') && !E('quota').hidden")
                 point=center_click('수춘')
                 wait("!E('tilePopup').hidden && !E('cancel').offsetWidth")
                 toggle_closed(point)
