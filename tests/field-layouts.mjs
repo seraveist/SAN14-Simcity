@@ -17,6 +17,7 @@ const cases = [
   ['63305-yangyang', 4, [[14, 20, 14, 20, false]]],
   ['63305-gongan', 11, [[10, 11, 11, 12, true], [21, 26, 21, 26, false]]],
   ['65349-buchun', 3, [[7, 10, 7, 10, false]]],
+  ['wuyi-only', 8, [[11, 12, 16, 19, true]]],
   ['guangling-north', 18, [[16, 23, 17, 23, true], [11, 12, 18, 22, true], [13, 14, 13, 14, true]]],
 ];
 
@@ -60,4 +61,29 @@ test('우이 토성 일곱 개와 군사시설 한 개를 건설하면 아홉 �
     board.undo();
     assert.equal(board.mask(next, 9), 0);
   }
+});
+
+test('우이 실측 순서에서 군사시설 간격과 하비 경계의 한도 표시를 구분한다', () => {
+  const file = layout('wuyi-only');
+  const [tower, ...walls] = file.plan;
+  const photo = layout('guangling-north');
+  assert.deepEqual([tower, ...walls], [photo.plan[7], ...photo.plan.slice(0, 7)]);
+  const board = replay(data, []);
+  const near = tile(186, 91), far = tile(185, 91);
+  const inside = tile(186, 86), across = tile(187, 86);
+  assert.ok([near, far, inside, across].every(t => board.mask(t, 3) === 0 && board.mask(t, 9) === 0));
+  board.add(...tower);
+  assert.deepEqual([board.mask(near, 3), board.mask(near, 9), board.mask(far, 3), board.mask(far, 9)], [256, 0, 0, 0]);
+  assert.equal(board.constructionAt(near).restriction, 'partial');
+  for (const wall of walls.slice(0, -1)) board.add(...wall);
+  assert.deepEqual([board.mask(inside, 9), board.mask(across, 9)], [0, 0]);
+  board.add(...walls.at(-1));
+  assert.deepEqual([board.mask(inside, 9), board.mask(across, 9)], [32, 0]);
+  assert.equal(board.constructionAt(inside).restriction, 'cap');
+
+  const chains = photo.plan.filter(([,kind]) => kind === 16);
+  assert.equal(chains.length, 2);
+  const [from, to] = file.routes[0];
+  const withChains = finder.route(from, to, [...file.plan, ...chains]);
+  assert.deepEqual(withChains, finder.route(from, to, photo.plan));
 });
