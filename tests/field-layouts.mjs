@@ -149,3 +149,42 @@ for (const observation of riverTargets) {
     assert.deepEqual(actual.tiles, observation.tiles.map(([tx, ty]) => tile(tx, ty)));
   });
 }
+
+const tangyiLayout = layout('tangyi-west');
+const tangyiTargets = wuyiObserved.tangyiTargets;
+const visiblePaths = tangyiTargets.map(o => o.visibleTiles.map(([x, y]) => tile(x, y)));
+
+test('당읍 두 출진선이 서쪽 통로를 공유하고 우이의 여덟 시설을 피한다', () => {
+  const [southwest, northeast] = visiblePaths;
+  assert.deepEqual(northeast, southwest.slice(0, northeast.length));
+  assert.deepEqual([northeast[0], northeast.at(-1)], [tile(184, 83), tile(183, 98)]);
+  assert.deepEqual([southwest.length - 1, northeast.length - 1], [21, 15]);
+  const wall = tile(180, 100);
+  assert.deepEqual(tangyiLayout.plan, wuyi.plan);
+  assert.deepEqual(tangyiLayout.removedWalls, [wall]);
+  assert.deepEqual(validateRoutes(data, tangyiLayout.routes), [
+    [wuyiStart, tile(179, 103)], [wuyiStart, tile(183, 98)], [wuyiStart, tile(186, 96)],
+  ]);
+  assert.equal(replay(data, tangyiLayout.plan, tangyiLayout.removedWalls).kind[wall], 0);
+  const withReferenceWalls = finder.blocks(wuyi.plan);
+  assert.deepEqual(southwest.filter(t => withReferenceWalls.has(t)), [wall]);
+  const blocked = finder.blocks(tangyiLayout.plan, tangyiLayout.removedWalls);
+  for (const [i, observation] of tangyiTargets.entries()) {
+    const path = visiblePaths[i];
+    assert.ok(path.every(t => !blocked.has(t)));
+    assert.ok(path.slice(1).every((t, j) => distance(path[j], t) === 1));
+    assert.equal(distance(path.at(-1), tile(...observation.goal)), observation.goalInferred ? 1 : 0);
+  }
+});
+
+for (const [i, observation] of tangyiTargets.entries()) {
+  const [x, y] = observation.goal;
+  test('하비 → 당읍 (' + x + ',' + y + ') 기본 토성 한 곳 제거 후 관측 구간 재현', () => {
+    const expected = visiblePaths[i];
+    const route = finder.route(wuyiStart, tile(x, y), tangyiLayout.plan, tangyiLayout.removedWalls).tiles;
+    const start = route.indexOf(expected[0]);
+    const end = route.indexOf(expected.at(-1));
+    assert.ok(start >= 0 && end >= start);
+    assert.deepEqual(route.slice(start, end + 1), expected);
+  });
+}
