@@ -70,6 +70,26 @@ test('해염 숲과 강도 망루 인접 칸의 건설 목록·간격·한도 �
     assert.throws(()=>b.add(near,kind));
   }
 });
+test('하비·우이 경계의 부분 제한, 지역 한도, 원래부터 건설 불가능한 칸을 구분한다',()=>{
+  const b=replay(world.data,[]),tower=19104,camp=19327,selected=18888;
+  const area=b.data.tiles[selected][1],neighbor=b.data.tiles[camp][1];
+  assert.equal(b.constructionAt(selected).restriction,null);
+  b.add(tower,5);b.add(camp,3);
+  assert.equal(b.data.areas[area].name,'하비');
+  assert.equal(b.data.areas[neighbor].name,'우이');
+  assert.deepEqual([b.usage[area],b.data.areas[area].cap,b.usage[neighbor],b.data.areas[neighbor].cap],[1,18,1,8]);
+  const partial={allowed:[9,10,11,12,14],restriction:'spacing'};
+  assert.deepEqual(b.constructionAt(selected),partial);
+  assert.deepEqual(b.constructionAt(18886),{allowed:[],restriction:'other'}); // City spacing blocks everything.
+  const forest=b.data.tiles.findIndex(([terrain,id])=>id===area&&terrain===5);
+  assert.ok(forest>=0);
+  for(let t=0;t<b.data.tiles.length&&b.usage[area]<18;t++){
+    if(t!==selected&&b.data.tiles[t][1]===area&&!b.mask(t,9))b.add(t,9);
+  }
+  assert.deepEqual(b.constructionAt(selected),{allowed:[],restriction:'cap'});
+  for(const t of [forest,tower,18886])assert.deepEqual(b.constructionAt(t),{allowed:[],restriction:'other'});
+  b.undo();assert.deepEqual(b.constructionAt(selected),partial);
+});
 test('일반 출발 타일과 성곽 출발 타일을 그대로 계산하고 막힌 출발 타일을 판정한다',()=>{
   const start=22630, end=22410;
   assert.deepEqual(validateRoutes(world.data,[[start,end]]),[[start,end]]);
@@ -170,11 +190,13 @@ test('기본 토성 삭제·재배치·복원과 구버전 저장 호환',()=>{
 test('시설 위에 도시 이름이 겹쳐도 시설 타일을 선택한다',()=>{
   const tile=world.data.referenceWalls[0], city=world.data.cities[0].center;
   const atlas=Object.create(Atlas.prototype);
-  atlas.state=()=>({board:world});atlas.at=()=>tile;atlas.hitLabels=[[0,0,40,20,city]];
+  atlas.s=3;atlas.state=()=>({board:world});atlas.at=()=>tile;atlas.hitLabels=[[0,0,40,20,city]];
   assert.equal(atlas.pickAt(10,10),tile);
   atlas.at=()=>null;atlas.markers=[[tile,10,10,6]];
   assert.equal(atlas.pickAt(13,10),tile);
   assert.equal(atlas.pickAt(24,10),city);
+  atlas.s=22;atlas.at=()=>18888;
+  assert.equal(atlas.pickAt(13,10),18888);assert.equal(atlas.pickAt(24,10),18888);
 });
 const source=process.env.SAN14_BOARD;
 test('원본 지도 6,534,000개 건설 사유 비트 조합 일치',{skip:!source},()=>{

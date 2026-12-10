@@ -14,7 +14,6 @@ export class Board {
     this.rebuild();
   }
   rebuild() {
-    this.revision=(this.revision||0)+1;
     this.constructionCache=[];
     const {tiles,areas,facilities,builders}=this.data;
     this.usage=this.baseUsage.slice();
@@ -64,14 +63,14 @@ export class Board {
   constructionAt(tile) {
     if(this.constructionCache[tile])return this.constructionCache[tile];
     const allowed=[];
-    let restriction=null;
+    let spacingLimited=false,capLimited=false;
     for(let kind=3;kind<=17;kind++){
       const mask=this.mask(tile,kind);
       if(mask===0)allowed.push(kind);
-      else if(mask&32){restriction='cap';break;}
-      else if(mask===256)restriction='spacing';
+      else if(mask===32)capLimited=true;
+      else if(mask===256)spacingLimited=true;
     }
-    if(!allowed.length && !restriction)restriction='other';
+    const restriction=allowed.length ? (spacingLimited?'spacing':null) : (capLimited?'cap':'other');
     return this.constructionCache[tile]={allowed,restriction};
   }
   add(tile,kind,who=0) {

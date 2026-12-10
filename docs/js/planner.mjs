@@ -1,8 +1,8 @@
-import {Atlas,drawRestriction} from './map.mjs?v=5';
-import {byId as el,tileXY,entries,replay} from './data.mjs?v=4';
-import {openWorld,colors,maxRoutes,passable,cityAt,validateRoutes} from './world.mjs?v=4';
+import {Atlas,drawRestriction} from './map.mjs?v=6';
+import {byId as el,tileXY,entries,replay} from './data.mjs?v=6';
+import {openWorld,colors,maxRoutes,passable,cityAt,validateRoutes} from './world.mjs?v=6';
 
-const state={board:null,selected:null,overlay:false,origin:null,lines:[],active:-1};
+const state={board:null,selected:null,origin:null,lines:[],active:-1};
 const storageKey='san14-simcity:public-world:v2';
 let atlas,worker,revision=0;
 const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
@@ -14,6 +14,7 @@ function closeTile(restoreFocus=false){
   const popup=el('tilePopup');
   if(popup.hidden)return;
   popup.hidden=true;
+  el('prompt').parentElement.hidden=false;
   if(restoreFocus)el('map').focus({preventScroll:true});
 }
 function positionTile(){
@@ -40,17 +41,29 @@ function positionTile(){
 }
 function openTile(){
   el('tilePopup').hidden=false;
+  el('hover').hidden=true;
+  el('prompt').parentElement.hidden=true;
   el('tileActions').hidden=false;
   el('buildMenu').hidden=true;
   positionTile();
   const first=el('tileActions').querySelector('button:not(:disabled):not([hidden])');
   (first??el('closeTile')).focus({preventScroll:true});
 }
-function cursor(t){closeTile();if(t==null)return;state.selected=t;detail();atlas.render();}
+function cursor(t){
+  closeTile();el('hover').hidden=true;
+  if(t==null)return;
+  state.selected=t;detail();atlas.render();
+}
+function clearSelection(restoreFocus=false){
+  closeTile(restoreFocus);
+  state.selected=null;
+  el('hover').hidden=true;
+  atlas.render();
+}
 function detail(){
   const {board:b,selected:t}=state; const d=b.data;
   const placed=new Map(b.plan.map(p=>[p.tile,p]));
-  el('count').textContent=placed.size;el('empty').hidden=!placed.size;el('undo').disabled=!b.history.length;
+  el('count').textContent=placed.size;el('empty').hidden=placed.size>0;el('undo').disabled=!b.history.length;
   el('items').replaceChildren(...Array.from(placed.values(),(p,i)=>{
     const li=node('li'),btn=node('button'),right=node('span',tileXY(p.tile).join(', '));
     btn.append(node('b',(i+1)+'. '+d.facilities[p.kind].name),right);
@@ -61,13 +74,18 @@ function detail(){
   el('popupTile').textContent=area.name+' ('+tileXY(t).join(', ')+')';
   const category=d.facilities[facility].category;
   el('startRoute').disabled=state.lines.length>=maxRoutes||!passable(d,t)||category===2||category===3;
-  const canBuild=b.constructionAt(t).allowed.length>0;
+  const {allowed,restriction}=b.constructionAt(t),canBuild=allowed.length>0;
   el('openBuild').disabled=!canBuild;
   el('openBuild').textContent=canBuild?'건설':'건설 불가';
   const editable=placed.has(t)||(facility===9&&d.referenceWalls.includes(t));
   el('removeFacility').hidden=!editable;
   el('removeFacility').textContent=editable?d.facilities[facility].name+' 삭제':'시설 삭제';
-  el('quota').textContent=area.valid?'지역 시설 '+b.usage[tile[1]]+' / '+area.cap:'';
+  const info=[d.terrain_names[tile[0]]];
+  if(facility>2)info.push(d.facilities[facility].name);
+  if(area.valid)info.push('지역 시설 '+b.usage[tile[1]]+'/'+area.cap);
+  if(restriction==='cap')info.push('한도 도달');
+  if(restriction==='spacing')info.push('일부 시설 제한');
+  el('quota').textContent=info.join(' · ');
 }
 function buildMenu(){
   const {board,selected}=state;
@@ -90,7 +108,8 @@ function buildMenu(){
 }
 function hover(tile){
   const t=state.board.data.tiles[tile];
-  el('hover').textContent=tile!=null&&t?.[0]?state.board.data.areas[t[1]].name+' · '+state.board.data.terrain_names[t[0]]+'  ('+tileXY(tile).join(', ')+')':'타일을 선택하세요';
+  el('hover').hidden=!t?.[0]||!el('tilePopup').hidden;
+  if(!el('hover').hidden)el('hover').textContent=state.board.data.areas[t[1]].name+' · '+state.board.data.terrain_names[t[0]]+'  ('+tileXY(tile).join(', ')+')';
 }
 function makeLine(from,to) {
   const slot=colors.findIndex((_,i)=>!state.lines.some(l=>l.slot===i));
@@ -155,14 +174,13 @@ function addRoute(from,to){
   recalculate();return true;
 }
 function pick(tile){
-  if(tile==null){closeTile();return;}
+  if(tile==null){clearSelection();return;}
   if(state.origin==null && state.selected===tile && !el('tilePopup').hidden){
-    closeTile(true);
-    state.selected=null;
-    atlas.render();
+    clearSelection(true);
     return;
   }
   cursor(tile);
+  if(atlas.overview && state.origin==null)atlas.go(tile);
   if(state.origin==null){openTile();return;}
   if(tile===state.origin){el('prompt').textContent='출발지와 다른 목표를 선택하세요.';return;}
   if(!passable(data(),tile)){el('prompt').textContent='진입할 수 있는 목표 타일을 선택하세요.';return;}
@@ -174,7 +192,7 @@ function bind(){
     if(addRoute(a,b))atlas.fit([a,b]);
   };
   const cancel=()=>{state.origin=null;prompt();atlas.render();};
-  el('closeTile').onclick=()=>closeTile(true);
+  el('closeTile').onclick=()=>clearSelection(true);
   el('startRoute').onclick=()=>{
     state.origin=state.selected;
     const city=cityAt(data(),state.origin);
@@ -183,14 +201,10 @@ function bind(){
   };
   el('openBuild').onclick=buildMenu;
   el('backTile').onclick=openTile;
-  el('cancel').onclick=cancel;window.addEventListener('keydown',e=>{if(e.key==='Escape'){closeTile(true);cancel();}});
+  el('cancel').onclick=cancel;window.addEventListener('keydown',e=>{if(e.key==='Escape'){clearSelection(true);cancel();}});
   document.addEventListener('pointerdown',e=>{
-    if(!e.target.closest('#tilePopup,#map'))closeTile();
+    if(!e.target.closest('#tilePopup,#map')&&!el('tilePopup').hidden)clearSelection();
   });
-  for(const [id,val] of [['terrainLayer',false],['buildLayer',true]])el(id).onclick=()=>{
-    state.overlay=val;el('terrainLayer').setAttribute('aria-pressed',String(!val));el('buildLayer').setAttribute('aria-pressed',String(val));
-    el('layerKey').hidden=!val;atlas.render();
-  };
   el('removeFacility').onclick=()=>{
     if(!state.board.remove(state.selected))return;
     closeTile(true);recalculate();
@@ -216,9 +230,9 @@ function bind(){
   el('guide').onclick=()=>show('전국 지도 사용 안내',[
     node('p','타일을 누르고 경로 시작을 선택한 뒤 목표 타일을 누르세요. 경로는 다섯 개까지 추가할 수 있고, 목록에서 경로를 누르면 해당 구간을 확대합니다.'),
     node('p','타일에서 건설을 누른 뒤 시설 이름을 선택하면 바로 건설합니다. 가능한 시설이 하나도 없으면 건설 불가로 표시됩니다.'),
-    node('p','건설 제한 지도의 사선은 주변 시설과의 간격 때문에 제한되는 시설이 있다는 뜻입니다. 같은 칸에 토성이나 함정은 지을 수 있으므로 타일을 눌러 가능한 시설을 확인하세요.'),
+    node('p','지도를 확대하면 사선은 일부 시설 제한, 점은 건설 불가, ×는 지역 한도 도달을 뜻합니다. 타일을 선택하면 소속 지역의 경계와 시설 수를 확인할 수 있습니다.'),
     node('p','설치한 시설과 기본 토성은 타일을 눌러 삭제할 수 있습니다. 배치 목록의 되돌리기로 직전 편집을 취소할 수 있습니다.'),
-    node('p','드래그로 이동하고 휠이나 ＋·−로 확대하세요. 지도에 키보드 초점을 두면 방향키로 타일을 고르고 Enter로 지정합니다. 경로와 배치는 이 브라우저에 자동 저장됩니다.')]);
+    node('p','드래그로 이동하고 두 손가락이나 휠, ＋·−로 확대하세요. 지도에 키보드 초점을 두면 방향키로 타일을 고르고 Enter로 지정합니다. 경로와 배치는 이 브라우저에 자동 저장됩니다.')]);
 }
 async function start(){
   const read=async name=>{const r=await fetch('./data/'+name+'.json');if(!r.ok)throw new Error('지도 자료를 읽을 수 없습니다.');return r.json();};
@@ -231,8 +245,8 @@ async function start(){
   }
   el('regions').replaceChildren(...d.areas.filter(a=>a.valid).map(a=>new Option(a.name,a.name)));
   try{const stored=localStorage.getItem(storageKey)??localStorage.getItem('san14-simcity:ce-ko-1.0.2-gwangneung-v1:demo');if(stored)loadPlan(JSON.parse(stored));}catch{/* Invalid or unavailable storage. */}
-  atlas=new Atlas(el('map'),()=>state,pick,hover,cursor,positionTile,closeTile);
-  worker=new Worker(new URL('./world-worker.mjs?v=4',import.meta.url),{type:'module'});
+  atlas=new Atlas(el('map'),()=>state,pick,hover,cursor,positionTile,clearSelection);
+  worker=new Worker(new URL('./world-worker.mjs?v=6',import.meta.url),{type:'module'});
   const fail=msg=>{for(const l of state.lines){l.pending=false;l.error=msg;}drawList();el('prompt').textContent=msg;};
   worker.onerror=()=>fail('계산기를 시작할 수 없습니다. 페이지를 다시 열어 주세요.');
   worker.onmessage=({data:reply})=>{

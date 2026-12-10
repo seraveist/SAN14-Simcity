@@ -147,23 +147,6 @@ main {
   max-width:100%;
   padding:0 8px 0 0;
 }
-.switch {
-  display:flex;
-  border:1px solid var(--line);
-  border-radius:6px;
-  padding:3px;
-  background:#eeeee3;
-}
-.switch button {
-  border:0;
-  font-size:12px;
-  background:transparent;
-  padding:6px 10px;
-}
-.switch button[aria-pressed=true] {
-  color:#fff;
-  background:var(--green);
-}
 .map-wrap {
   background:#d9ddca;
   height:clamp(470px,65vh,800px);
@@ -624,7 +607,11 @@ dialog ol {
 #removeFacility { grid-column:1/-1; }
 #buildMenu { width:220px; max-width:100%; }
 #backTile { background:none; border:0; padding:5px 2px; }
-#quota { color:var(--muted); }
+#quota { color:var(--muted); margin:2px 0 6px; max-width:230px; line-height:1.5; }
+@media (pointer:coarse), (max-width:720px) {
+  .map-tools button { width:44px; height:44px; }
+  #tileActions button,.facility-list button { min-height:44px; }
+}
 .bottom { justify-content:flex-end; text-align:right; }
 .chainkey { background:#472c86; }
 #removeFacility:not(:disabled) { color:#853e2b; border-color:#b97867; }
