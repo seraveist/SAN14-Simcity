@@ -66,9 +66,10 @@ def check(chrome, url, image=None):
                         for event in ('mousePressed','mouseReleased'):
                             call('Input.dispatchMouseEvent',type=event,x=x,y=y,button='left',clickCount=1)
                 def button(id,touch=False):
-                    x,y=js("""(()=>{const el=document.getElementById(%s),r=el.getBoundingClientRect();
+                    x,y=js("""(()=>{const key=%s,el=document.getElementById(key)||document.querySelector(key);
+                        el.scrollIntoView({block:'nearest'});const r=el.getBoundingClientRect();
                         const x=r.left+r.width/2,y=r.top+r.height/2;
-                        if(el.disabled||document.elementFromPoint(x,y)!==el)throw Error(el.id+' unreachable');
+                        if(el.disabled||!el.contains(document.elementFromPoint(x,y)))throw Error(el.id+' unreachable');
                         return [x,y]})()"""%json.dumps(id))
                     press(x,y,touch)
                 def center_click(region, dx=0, dy=0,touch=False):
@@ -78,32 +79,43 @@ def check(chrome, url, image=None):
                         return [r.left+r.width/2,r.top+r.height/2]})()""")
                     x,y=point[0]+dx,point[1]+dy
                     press(x,y,touch)
+                def build(kind,touch=False):
+                    button('openBuild',touch)
+                    button('#allowedFacilities [data-kind="'+str(kind)+'"]',touch)
+                def route_info(text):
+                    wait("E('routes').querySelector('small')?.textContent==="+json.dumps(text))
+                assert js("!document.querySelector('.result,.basekey,.build-tools,#status,#examples') && !performance.getEntriesByType('resource').some(r=>r.name.includes('/data/routes.json'))")
                 center_click('수춘')
-                wait("E('prompt').textContent.includes('수춘 출발') && E('tilePopup').hidden")
+                wait("!E('tilePopup').hidden && !E('cancel').offsetWidth")
+                button('startRoute')
                 center_click('광릉')
-                wait("E('days').textContent==='20' && E('moves').textContent==='39'")
+                route_info('20일 · 39칸')
                 center_click('강도',dy=-66)
-                wait("!E('tilePopup').hidden && E('place').textContent==='토성 배치'")
-                button('place')
-                wait("E('count').textContent==='1' && E('days').textContent==='21' && E('moves').textContent==='40'")
-                center_click('강도',dy=-88)
-                button('place')
-                wait("E('count').textContent==='2' && E('days').textContent==='21'")
+                build(9)
+                route_info('21일 · 40칸')
                 center_click('강도',dy=-66)
-                wait("E('removeFacility').textContent==='토성 삭제' && !E('tilePopup').hidden")
                 button('removeFacility')
-                wait("E('count').textContent==='1' && E('days').textContent==='20' && E('removeFacility').disabled")
+                route_info('20일 · 39칸')
                 js("E('undo').click()")
-                wait("E('count').textContent==='2' && E('days').textContent==='21' && !E('removeFacility').disabled")
-                js("E('undo').click();E('undo').click()")
-                wait("E('days').textContent==='20' && E('count').textContent==='0' && E('undo').disabled")
-                center_click('광릉')
+                route_info('21일 · 40칸')
+                js("E('undo').click()")
+                route_info('20일 · 39칸')
                 center_click('강도',dy=-66)
-                wait("E('routeCount').textContent==='2 / 5' && E('routes').innerText.includes('190, 102') && E('days').textContent!=='–' && E('tilePopup').hidden")
+                build(5)
+                center_click('강도',dx=-19,dy=-77)
+                button('openBuild')
+                assert js("""!document.querySelector('#allowedFacilities [data-kind="5"]') &&
+                    !!document.querySelector('#allowedFacilities [data-kind="9"]') &&
+                    [...E('blockedFacilities').children].some(li=>li.firstChild.textContent==='망루' && li.textContent.includes('칸 이내 제한'))""")
+                button('backTile')
+                button('startRoute')
+                center_click('강도',dy=-88)
+                wait("E('routes').children.length===2 && E('routes').innerText.includes('189, 102') && E('tilePopup').hidden")
+                js("E('undo').click()")
                 js("add(31691,15468);add(2841,11373);add(32935,21899)")
                 wait("E('routes').children.length===5 && E('addRoute').disabled && !E('routes').innerText.includes('계산 중')")
                 center_click('당읍',dx=-19,dy=11)
-                wait("E('coords').textContent==='180, 100' && E('removeFacility').textContent==='토성 삭제'")
+                wait("E('popupTile').textContent.includes('180, 100') && E('removeFacility').textContent==='토성 삭제'")
                 button('removeFacility')
                 if image:
                     js("E('fit').click()")
@@ -116,7 +128,7 @@ def check(chrome, url, image=None):
                 while not list(downloads.glob('*.json')) and time.monotonic()<end:time.sleep(.08)
                 saved=next(downloads.glob('*.json'))
                 plan=json.loads(saved.read_text(encoding='utf8'))
-                assert len(plan['routes'])==5 and plan['removedWalls']==[22180]
+                assert len(plan['routes'])==5 and plan['removedWalls']==[22180] and [22629,22410] in plan['routes']
                 js("E('undo').click()")
                 js("E('routes').lastChild.lastChild.click()")
                 wait("E('routes').children.length===4 && !E('addRoute').disabled")
@@ -124,24 +136,24 @@ def check(chrome, url, image=None):
                 call('DOM.setFileInputFiles',nodeId=picker,files=[str(saved)])
                 wait("E('routes').children.length===5 && E('addRoute').disabled")
                 call('Page.reload')
-                wait("document.querySelectorAll('#routes li').length===5 && document.getElementById('days').textContent!=='–'")
+                wait("document.querySelectorAll('#routes li').length===5 && !document.getElementById('routes').innerText.includes('계산 중')")
                 js("""window.E=id=>document.getElementById(id);
                     window.jump=name=>{E('region').value=name;E('jump').click()};""")
                 call('Emulation.setDeviceMetricsOverride',width=390,height=844,deviceScaleFactor=1,mobile=True)
                 wait("document.documentElement.scrollWidth<=390 && document.querySelector('#map').clientWidth>250")
                 call('Emulation.setTouchEmulationEnabled',enabled=True)
                 center_click('당읍',dx=-19,dy=11,touch=True)
-                wait("!E('tilePopup').hidden && E('tileInfo').textContent.includes('빈 타일') && E('removeFacility').hidden")
+                wait("!E('tilePopup').hidden && E('removeFacility').hidden")
                 js("E('undo').click()")
                 center_click('당읍',dx=-19,dy=11,touch=True)
                 wait("""(()=>{const box=E('tilePopup').getBoundingClientRect(),map=E('map').getBoundingClientRect();
                     return !E('tilePopup').hidden && box.left>=map.left && box.right<=map.right &&
                     box.top>=map.top && box.bottom<=map.bottom && !E('removeFacility').hidden})()""")
                 button('removeFacility',touch=True)
-                wait("E('tilePopup').hidden && E('tileInfo').textContent.includes('빈 타일')")
-                js("""E('routes').lastChild.lastChild.click();E('examples').click();
-                    [...document.querySelectorAll('.examples button')].find(b=>b.textContent.includes('철쇄 1개')).click();
-                    E('items').firstChild.firstChild.click()""")
+                wait("E('tilePopup').hidden")
+                center_click('건업',dx=95,dy=-121,touch=True)
+                build(16,touch=True)
+                js("E('items').lastChild.firstChild.click()")
                 wait("""(()=>{const c=E('map'),pixel=c.getContext('2d').getImageData(c.width/2,c.height/2,1,1).data;
                     return E('removeFacility').textContent==='철쇄 삭제' && Array.from(pixel).join(',')==='71,44,134,255'})()""")
                 if image:

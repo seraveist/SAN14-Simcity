@@ -36,8 +36,8 @@ export function validateRoutes(data,routes) {
   for (const item of routes) {
     if (!Array.isArray(item) || item.length!==2) throw new Error('경로 형식을 확인하세요.');
     const [from,to]=item, key=from+'-'+to;
-    if (!Number.isInteger(from) || cityAt(data,from)!==from || !passable(data,to) || from===to || keys.has(key))
-      throw new Error('경로의 출발 도시와 목표 타일을 확인하세요.');
+    if (!passable(data,from) || !passable(data,to) || from===to || keys.has(key))
+      throw new Error('경로의 출발 타일과 목표 타일을 확인하세요.');
     keys.add(key);
   }
   return routes.map(r => [...r]);

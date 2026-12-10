@@ -79,7 +79,7 @@ export class Atlas {
   }
   render(){if(!this.frame)this.frame=requestAnimationFrame(()=>{this.frame=0;this.draw();});}
   draw(){
-    const {board,base,result,selected,overlay,kind,who,lines,origin,active}=this.state();if(!board)return;
+    const {board,selected,overlay,kind,who,lines,origin,active}=this.state();if(!board)return;
     const c=this.c,g=this.ctx,w=c.clientWidth,h=c.clientHeight,dpr=Math.min(2,devicePixelRatio||1),s=this.s;
     if(!w||!h)return;if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
     g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);g.fillStyle='#d6d9c9';g.fillRect(0,0,w,h);
@@ -125,27 +125,16 @@ export class Atlas {
       if(area?.valid&&area.center===t)labels.push({t,px,py,name:area.name,city:terrain===16});
       if(rec[3]>2 && board.kind[t]>2)objects.push(t);
     }
-    const path=(tiles,col,width,dash=[])=>{
-      if(!tiles?.length)return;g.setLineDash(dash);g.beginPath();tiles.forEach((t,i)=>{const p=this.pixel(t);if(i)g.lineTo(...p);else g.moveTo(...p);});
-      g.strokeStyle=col;g.lineWidth=width;g.lineJoin='round';g.lineCap='round';g.stroke();g.setLineDash([]);
+    const path=(tiles,col,width)=>{
+      if(!tiles?.length)return;g.beginPath();tiles.forEach((t,i)=>{const p=this.pixel(t);if(i)g.lineTo(...p);else g.moveTo(...p);});
+      g.strokeStyle=col;g.lineWidth=width;g.lineJoin='round';g.lineCap='round';g.stroke();
     };
-    if(lines){
-      for(const line of [...lines].sort((a,b)=>Number(a.slot===active)-Number(b.slot===active))){
-        const focus=line.slot===active;
-        if(!line.result)continue;
-        if(focus&&line.base&&line.base.tiles.some((t,i)=>line.result.tiles[i]!==t))
-          path(line.base.tiles,'#52635a',2,[4,4]);
-        path(line.result.tiles,'#fff6d9',focus?5:3.5);path(line.result.tiles,line.color,focus?3:1.8);
-        const [px,py]=this.pixel(line.to);g.beginPath();g.arc(px,py,focus?5:3,0,2*Math.PI);
-        g.fillStyle=line.color;g.fill();g.strokeStyle='white';g.lineWidth=1;g.stroke();
-      }
-    }else{
-    const changed=!result||!base||result.tiles.length!==base.tiles.length||result.tiles.some((t,i)=>t!==base.tiles[i]);
-    if(changed&&base)path(base.tiles,'#586c61',2.6,[4,4]);
-    if(result){
-      path(result.tiles,'#775e33',5.2);path(result.tiles,'#ffda67',3.2);
-      if(s>=12){g.fillStyle='#fff0aa';for(const t of result.tiles){const [x,y]=this.pixel(t);g.beginPath();g.arc(x,y,1.35,0,Math.PI*2);g.fill();}}
-    }
+    for(const line of [...lines].sort((a,b)=>Number(a.slot===active)-Number(b.slot===active))){
+      const focus=line.slot===active;
+      if(!line.result)continue;
+      path(line.result.tiles,'#fff6d9',focus?5:3.5);path(line.result.tiles,line.color,focus?3:1.8);
+      const [px,py]=this.pixel(line.to);g.beginPath();g.arc(px,py,focus?5:3,0,2*Math.PI);
+      g.fillStyle=line.color;g.fill();g.strokeStyle='white';g.lineWidth=1;g.stroke();
     }
     labels.sort((a,b)=>Number(a.city)-Number(b.city));
     this.hitLabels=[];
@@ -161,14 +150,12 @@ export class Atlas {
         this.hitLabels.push([left,top,width,12,t]);continue;
       }
       if(!city&&s<10)continue;
-      const main=base&&(base.tiles[0]===t||base.tiles.at(-1)===t);
-      g.fillStyle=main?'#283f36':'#5d705d';g.strokeStyle='#faf4db';g.lineWidth=1;
+      g.fillStyle='#5d705d';g.strokeStyle='#faf4db';g.lineWidth=1;
       if(city){g.beginPath();g.moveTo(px-7,py+4);for(const [dx,dy] of [[-7,-5],[-4,-5],[-4,-2],[-1,-2],[-1,-6],[2,-6],[2,-2],[5,-2],[5,-5],[8,-5],[8,4]])g.lineTo(px+dx,py+dy);g.closePath();g.fill();g.stroke();}
       else{g.fillRect(px-2.5,py-2.5,5,5);}
-      g.font=(main?'bold 15px':'600 11px')+' "Malgun Gothic", sans-serif';g.textBaseline='middle';
-      if(main){const width=g.measureText(name).width;g.fillStyle='#29453b';g.fillRect(px+10,py-11,width+12,22);g.fillStyle='#fff9e6';g.fillText(name,px+16,py);}
-      else{g.lineWidth=3;g.strokeStyle='#efefda';g.strokeText(name,px+6,py-5);g.fillStyle='#3f5546';g.fillText(name,px+6,py-5);}
-      if(lines&&city)this.hitLabels.push([px+5,py-13,g.measureText(name).width+6,14,t]);
+      g.font='600 11px "Malgun Gothic", sans-serif';g.textBaseline='middle';
+      g.lineWidth=3;g.strokeStyle='#efefda';g.strokeText(name,px+6,py-5);g.fillStyle='#3f5546';g.fillText(name,px+6,py-5);
+      if(city)this.hitLabels.push([px+5,py-13,g.measureText(name).width+6,14,t]);
     }
     this.markers=[];
     const facilities=new Set([...objects,...board.plan.map(p=>p.tile)]);

@@ -5,22 +5,22 @@ import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {Board} from '../docs/js/board.mjs';
-import {exampleBoard,entries,matchCase,replay} from '../docs/js/data.mjs';
+import {exampleBoard,entries,matchCase,replay,reasons} from '../docs/js/data.mjs';
 import {loadFixture,route} from './support/route.mjs';
 import {openWorld,validateRoutes,cityAt,defaultBuilder} from '../docs/js/world.mjs';
 import {Pathfinder,distance} from '../docs/js/search.mjs';
 import {Atlas} from '../docs/js/map.mjs';
 const json=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
-const ref=json('./reference.json'), catalog=json('../docs/data/routes.json'), demo=json('./support/demo.json');
+const ref=json('./reference.json'), catalog=json('./support/routes.json'), demo=json('./support/demo.json');
 const world=openWorld(json('../docs/data/world.json'));
-const finder=new Pathfinder(world,catalog,json('../docs/data/movement.json'));
+const finder=new Pathfinder(world,json('../docs/data/movement.json'));
 test('공개 지도에서 모든 CE 검산 경로를 탐색과 지형 전환 일수 계산으로 재현',()=>{
   assert.equal(world.data.cities.length,51);assert.equal(world.data.tiles.length,48400);
   assert.equal(world.data.areas.filter(a=>a.valid).length,343);
   for(const r of [...ref.cases,...catalog.checks]){
     const s=r.tiles[0],d=r.tiles.at(-1),expected={days:r.days,tiles:r.tiles};
     assert.deepEqual(finder.search(s,d,finder.blocks(r.plan,s)),expected);
-    assert.equal(finder.route(s,d,r.plan).quality,'reference');
+    assert.deepEqual(finder.route(s,d,r.plan),expected);
   }
 });
 test('모든 도시에서 임의 타일 이동 및 도시 다섯 쌍의 공유 시설 재탐색',()=>{
@@ -46,6 +46,30 @@ test('모든 도시에서 임의 타일 이동 및 도시 다섯 쌍의 공유 �
   const own=world.data.builders.findIndex(b=>b.city==='성도');
   assert.deepEqual(finder.route(...pairs[2],[[tile,9,own]]),routes[2]);
   assert.equal(finder.route(31691,tile,plan),null);
+});
+test('건설 목록의 불가 사유와 실제 배치 판정이 일치한다',()=>{
+  const b=replay(world.data,[]);
+  const near=22629,area=b.data.tiles[near][1];
+  b.add(22630,5,defaultBuilder);
+  assert.match(reasons(b,near,5,defaultBuilder).join(' '),/망루.*칸 이내 제한/);
+  assert.deepEqual(reasons(b,near,9,defaultBuilder),[]);
+  assert.ok(reasons(b,near,16,defaultBuilder).some(reason=>reason.includes('건설 불가')));
+  for(let tile=0;tile<b.data.tiles.length&&b.usage[area]<b.data.areas[area].cap;tile++){
+    if(tile!==near&&b.data.tiles[tile][1]===area&&!b.mask(tile,9,defaultBuilder))b.add(tile,9,defaultBuilder);
+  }
+  assert.equal(b.usage[area],b.data.areas[area].cap);
+  for(let kind=3;kind<=17;kind++){
+    assert.ok(reasons(b,near,kind,defaultBuilder).some(reason=>reason.includes('지역 한도')));
+    assert.throws(()=>b.add(near,kind,defaultBuilder));
+  }
+});
+test('일반 출발 타일과 성곽 출발 타일을 그대로 계산하고 막힌 출발 타일을 판정한다',()=>{
+  const start=22630, end=22410;
+  assert.deepEqual(validateRoutes(world.data,[[start,end]]),[[start,end]]);
+  assert.deepEqual(finder.route(start,end,[]).tiles,[start,end]);
+  assert.equal(finder.route(start,end,[[start,9,defaultBuilder]]),null);
+  const rampart=world.data.tiles.findIndex((cell,t)=>cityAt(world.data,t)===23037&&t!==23037);
+  assert.equal(finder.route(rampart,22195,[]).tiles[0],rampart);
 });
 test('모든 공개 예제의 시설을 놓을 수 있고 검산된 전체 경로를 표시한다',()=>{
   for(const c of ref.cases){
@@ -115,7 +139,7 @@ test('기본 토성 삭제·재배치·복원과 구버전 저장 호환',()=>{
     assert.equal(b.usage[area],b.baseUsage[area]-1);
     const removed=[...b.removedWalls];
     assert.ok(finder.route(from,tile,[],removed)?.tiles.includes(tile));
-    assert.equal(finder.route(23037,22195,[],removed).quality,'model');
+    assert.ok(finder.route(23037,22195,[],removed));
     const loaded=replay(world.data,entries(b),removed);
     assert.equal(loaded.kind[tile],0);
     if(!loaded.mask(tile,9,defaultBuilder)){
