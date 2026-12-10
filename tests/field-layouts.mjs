@@ -121,3 +121,31 @@ test('하비 → 우이 시설 8개 배치 후 인게임 출진선 21칸과 대�
 }, () => {
   assert.deepEqual(finder.route(wuyiStart, wuyiGoal, wuyi.plan).tiles, afterTiles);
 });
+
+const riverLayout = layout('wuyi-haixi-checks');
+const riverTargets = wuyiObserved.riverTargets;
+
+test('해서항 관측 두 건과 당읍 후속 시험은 우이 8개 배치를 공유한다', () => {
+  assert.deepEqual(entries(replay(data, riverLayout.plan, riverLayout.removedWalls)), wuyi.plan);
+  const routes = validateRoutes(data, riverLayout.routes);
+  assert.deepEqual(routes, [[wuyiStart, tile(192, 94)], [wuyiStart, tile(198, 92)], [wuyiStart, tile(186, 96)]]);
+  const blocked = finder.blocks(riverLayout.plan);
+  assert.equal(riverTargets.length, 2);
+  for (const [i, observation] of riverTargets.entries()) {
+    const path = observation.tiles.map(([x, y]) => tile(x, y));
+    assert.equal(path.length - 1, 18);
+    assert.deepEqual([path[0], path.at(-1)], routes[i]);
+    assert.equal(tile(...observation.goal), routes[i][1]);
+    assert.ok(path.every(t => !blocked.has(t)));
+    assert.ok(path.slice(1).every((t, j) => distance(path[j], t) === 1));
+  }
+});
+
+for (const observation of riverTargets) {
+  const [x, y] = observation.goal;
+  const options = x === 192 && y === 94 ? {todo: '기본 비용은 습지로 16칸, 실측은 동쪽 가도를 거쳐 18칸.'} : {};
+  test('하비 → 해서항 대하 (' + x + ',' + y + ') 실측 타일 순서 대조', options, () => {
+    const actual = finder.route(wuyiStart, tile(x, y), riverLayout.plan);
+    assert.deepEqual(actual.tiles, observation.tiles.map(([tx, ty]) => tile(tx, ty)));
+  });
+}
