@@ -58,8 +58,9 @@ export class Pathfinder {
     this.movement=movement;
     this.terrainIndex=new Map(movement.terrain.map((t,i)=>[t,i]));
   }
-  blocks(plan,src) {
+  blocks(plan,src,removedWalls=[]) {
     const cells=new Set(this.fixed), force=this.cityForce.get(src);
+    for(const tile of removedWalls)cells.delete(tile);
     for(const [tile,kind,who] of plan){
       const category=this.data.facilities[kind].category;
       if((category===2 || category===3) && this.data.builders[who].force!==force) cells.add(tile);
@@ -98,13 +99,13 @@ export class Pathfinder {
     }
     return null;
   }
-  route(src,dst,plan) {
+  route(src,dst,plan,removedWalls=[]) {
     const cases=this.references.filter(c=>c.tiles[0]===src&&c.tiles.at(-1)===dst);
-    const blocked=this.blocks(plan,src);
+    const blocked=this.blocks(plan,src,removedWalls);
     const calculated=this.search(src,dst,blocked);
     if(!calculated)return null;
     // Reference results are used only to certify an independently calculated result.
-    for(const c of cases){
+    for(const c of removedWalls.length?[]:cases){
       if(c.plan.length===plan.length && c.plan.every(([tile,kind,who])=>plan.some(([t,k,w])=>
            t===tile && k===kind && (who===w || (w===3 && this.data.builders[who].force!==this.cityForce.get(src))))) &&
          c.days===calculated.days && c.tiles.length===calculated.tiles.length &&

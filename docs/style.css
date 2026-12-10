@@ -628,13 +628,29 @@ dialog ol {
   padding:14px 16px;
   border-bottom:1px solid var(--line);
 }
-.build-controls .fields,.tile-actions {
+.build-controls .fields {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:8px;
 }
 .build-controls .fields { margin:8px 0; }
-.tile-actions button { min-height:44px; margin:0; font-size:13px; }
+.tile-popup {
+  position:absolute;
+  z-index:2;
+  width:max-content;
+  max-width:min(220px,calc(100% - 16px));
+  padding:8px 10px;
+  border:1px solid #96a795;
+  border-radius:6px;
+  background:var(--card);
+  box-shadow:0 3px 12px #263b3236;
+  font-size:12px;
+}
+.tile-popup .row { gap:15px; }
+.tile-popup #closeTile { border:0; background:transparent; padding:4px 7px; }
+.tile-popup>button { display:block; margin:5px 0 0; min-height:40px; width:100%; }
+.tile-popup p { margin:4px 0; color:#853e2b; }
+.chainkey { background:#472c86; }
 #removeFacility:not(:disabled) { color:#853e2b; border-color:#b97867; }
 @media(max-width:580px), (min-width:721px) and (max-width:1000px) {
   .build-tools { grid-template-columns:minmax(0,1fr); padding:12px; }

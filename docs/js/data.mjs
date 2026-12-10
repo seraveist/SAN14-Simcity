@@ -23,9 +23,14 @@ export function exampleBoard(example) {
   return new Board({areas,tiles,builders,facilities:example.facilities,terrain_names:example.terrain,bounds:example.bounds});
 }
 
-export function replay(data,entries) {
+export function replay(data,entries,removedWalls=[]) {
   if(!Array.isArray(entries)||entries.length>3000)throw new Error('배치 개수가 올바르지 않습니다.');
   const b=new Board(data);
+  if(!Array.isArray(removedWalls)||removedWalls.length>(data.referenceWalls?.length??0))
+    throw new Error('삭제한 기본 토성 목록이 올바르지 않습니다.');
+  for(const tile of removedWalls){
+    if(!Number.isInteger(tile)||!b.remove(tile))throw new Error('삭제한 기본 토성 좌표를 확인하세요.');
+  }
   entries.forEach((p,i)=>{
     if(!Array.isArray(p)||p.length!==3||!p.every(Number.isInteger)||p[0]<0||p[0]>=size||
        p[1]<3||p[1]>17||p[2]<0||p[2]>=data.builders.length||b.mask(...p))throw new Error((i+1)+'번째 시설을 배치할 수 없습니다.');

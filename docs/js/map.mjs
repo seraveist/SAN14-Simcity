@@ -5,9 +5,9 @@ const land=['#d5d9c7','#e1dfbf','#cfb489','#e3cba0','#b9c9a9','#a6b998','#99ae91
 const water=new Set([12,13,14,21,24]),hills=new Set([8,9,10,11,19,20]);
 
 export class Atlas {
-  constructor(canvas,state,onPick,onHover,onCursor=onPick) {
+  constructor(canvas,state,onPick,onHover,onCursor=onPick,onDraw=()=>{}) {
     this.c=canvas;this.ctx=canvas.getContext('2d');this.state=state;this.onPick=onPick;this.onHover=onHover;
-    this.s=17;this.cx=195;this.cy=111;this.drag=null;this.frame=0;
+    this.s=17;this.cx=195;this.cy=111;this.drag=null;this.frame=0;this.onDraw=onDraw;
     new ResizeObserver(()=>this.render()).observe(canvas);
     canvas.addEventListener('wheel',e=>{e.preventDefault();this.zoom(e.deltaY<0?1.16:1/1.16,e.offsetX,e.offsetY);},{passive:false});
     canvas.addEventListener('pointerdown',e=>{
@@ -17,12 +17,11 @@ export class Atlas {
       const d=this.drag;
       if(d && (d.moved||Math.hypot(e.clientX-d.x,e.clientY-d.y)>4)){
         d.moved=true;this.cx=d.cx-(e.clientX-d.x)/(this.s*pitch);this.cy=d.cy-(e.clientY-d.y)/this.s;this.clamp();this.render();
-      }else this.onHover(this.at(e.offsetX,e.offsetY));
+      }else this.onHover(this.pickAt(e.offsetX,e.offsetY));
     });
     canvas.addEventListener('pointerup',e=>{
       if(this.drag&&!this.drag.moved){
-        const label=this.hitLabels?.find(([x,y,w,h])=>e.offsetX>=x&&e.offsetX<=x+w&&e.offsetY>=y&&e.offsetY<=y+h);
-        this.onPick(label?label[4]:this.at(e.offsetX,e.offsetY));
+        this.onPick(this.pickAt(e.offsetX,e.offsetY));
       }
       this.drag=null;
     });
@@ -39,6 +38,19 @@ export class Atlas {
     });
   }
   clamp(){this.cx=Math.max(0,Math.min(W-1,this.cx));this.cy=Math.max(0,Math.min(W-1,this.cy));}
+  pickAt(px,py){
+    const tile=this.at(px,py);
+    if(tile!=null&&this.state().board.kind[tile]>2)return tile;
+    // At nationwide zoom the visible marker can extend beyond its hex.
+    let best=null,nearest=Infinity;
+    for(const [t,x,y,r] of this.markers??[]){
+      const dx=Math.abs(px-x),dy=Math.abs(py-y),distance=dx*dx+dy*dy;
+      if(dx+dy<=r && distance<nearest){best=t;nearest=distance;}
+    }
+    if(best!=null)return best;
+    const label=this.hitLabels?.find(([x,y,w,h])=>px>=x&&px<=x+w&&py>=y&&py<=y+h);
+    return label?label[4]:tile;
+  }
   pixel(t){const [x,y]=tileXY(t);return [this.c.clientWidth/2+(x-this.cx)*pitch*this.s,this.c.clientHeight/2+(y-.5*(x%2)-this.cy)*this.s];}
   at(px,py){
     const x=this.cx+(px-this.c.clientWidth/2)/(pitch*this.s),y=this.cy+(py-this.c.clientHeight/2)/this.s;
@@ -92,7 +104,7 @@ export class Atlas {
       const [ox,oy]=this.pixel(0);
       g.drawImage(this.back,ox-s/2,oy-s/2,this.back.width*s/5,this.back.height*s/5);
       for(const a of board.data.cities){const [px,py]=this.pixel(a.center);labels.push({t:a.center,px,py,name:a.name,city:true});}
-      for(const t of board.data.referenceWalls||[])objects.push(t);
+      for(const t of board.data.referenceWalls||[])if(board.kind[t]>2)objects.push(t);
     }
     if(!overview)for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
       const t=y*W+x,rec=board.data.tiles[t],terrain=rec[0],area=board.data.areas[rec[1]];
@@ -111,7 +123,7 @@ export class Atlas {
         else if(terrain===4){g.moveTo(px-2,py+1);g.lineTo(px-3,py-1);g.moveTo(px,py+1);g.lineTo(px+1,py-2);}g.stroke();
       }
       if(area?.valid&&area.center===t)labels.push({t,px,py,name:area.name,city:terrain===16});
-      if(board.data.tiles[t][3]>2)objects.push(t);
+      if(rec[3]>2 && board.kind[t]>2)objects.push(t);
     }
     const path=(tiles,col,width,dash=[])=>{
       if(!tiles?.length)return;g.setLineDash(dash);g.beginPath();tiles.forEach((t,i)=>{const p=this.pixel(t);if(i)g.lineTo(...p);else g.moveTo(...p);});
@@ -135,8 +147,6 @@ export class Atlas {
       if(s>=12){g.fillStyle='#fff0aa';for(const t of result.tiles){const [x,y]=this.pixel(t);g.beginPath();g.arc(x,y,1.35,0,Math.PI*2);g.fill();}}
     }
     }
-    for(const t of objects){const [px,py]=this.pixel(t);g.fillStyle='#74644f';g.fillRect(px-2.5,py-2.5,5,5);}
-    for(const p of board.plan){const [x,y]=this.pixel(p.tile);g.save();g.translate(x,y);g.rotate(Math.PI/4);g.fillStyle='#ab583e';g.fillRect(-4,-4,8,8);g.strokeStyle='#fff6d6';g.lineWidth=1.3;g.strokeRect(-4,-4,8,8);g.restore();}
     labels.sort((a,b)=>Number(a.city)-Number(b.city));
     this.hitLabels=[];
     if(overview)labels.sort((a,b)=>Number(['광릉','수춘','건업','성도','장안','낙양'].includes(b.name))-Number(['광릉','수춘','건업','성도','장안','낙양'].includes(a.name)));
@@ -160,7 +170,21 @@ export class Atlas {
       else{g.lineWidth=3;g.strokeStyle='#efefda';g.strokeText(name,px+6,py-5);g.fillStyle='#3f5546';g.fillText(name,px+6,py-5);}
       if(lines&&city)this.hitLabels.push([px+5,py-13,g.measureText(name).width+6,14,t]);
     }
+    this.markers=[];
+    const facilities=new Set([...objects,...board.plan.map(p=>p.tile)]);
+    for(const t of facilities){
+      const [x,y]=this.pixel(t);
+      if(x< -6||y< -6||x>w+6||y>h+6)continue;
+      const original=board.data.tiles[t][3]>2&&!board.removedWalls.has(t);
+      const half=original?3:4;
+      g.save();g.translate(x,y);g.rotate(Math.PI/4);
+      g.fillStyle=board.kind[t]===16?'#472c86':original?'#74644f':'#ab583e';
+      g.fillRect(-half,-half,half*2,half*2);g.strokeStyle='#fff6d6';g.lineWidth=1.3;
+      g.strokeRect(-half,-half,half*2,half*2);g.restore();
+      this.markers.push([t,x,y,(half+.65)*Math.SQRT2]);
+    }
     if(selected!=null){const [px,py]=this.pixel(selected);hex(px,py);g.strokeStyle='#884633';g.lineWidth=2.8;g.stroke();}
     if(origin!=null){const [px,py]=this.pixel(origin);g.beginPath();g.arc(px,py,Math.max(8,s*.7),0,2*Math.PI);g.strokeStyle='#a34c21';g.lineWidth=3;g.stroke();}
+    this.onDraw();
   }
 }

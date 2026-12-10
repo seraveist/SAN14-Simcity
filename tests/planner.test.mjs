@@ -9,6 +9,7 @@ import {exampleBoard,entries,matchCase,replay} from '../docs/js/data.mjs';
 import {loadFixture,route} from './support/route.mjs';
 import {openWorld,validateRoutes,cityAt,defaultBuilder} from '../docs/js/world.mjs';
 import {Pathfinder,distance} from '../docs/js/search.mjs';
+import {Atlas} from '../docs/js/map.mjs';
 const json=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
 const ref=json('./reference.json'), catalog=json('../docs/data/routes.json'), demo=json('./support/demo.json');
 const world=openWorld(json('../docs/data/world.json'));
@@ -71,7 +72,7 @@ test('임의 타일 삭제 후 지역 수량과 경로를 갱신하고 되돌리
   const original=[[22410,9,defaultBuilder],[22630,9,defaultBuilder],[22850,9,defaultBuilder]];
   const board=replay(world.data,original);
   const selected=22630, region=world.data.tiles[selected][1], usage=board.usage[region];
-  assert.equal(board.remove(world.data.referenceWalls[0]),false);
+  assert.equal(board.remove(world.data.cities[0].center),false);
   assert.equal(board.remove(selected),true);
   assert.equal(board.remove(selected),false);
   assert.equal(board.usage[region],usage-1);
@@ -103,6 +104,40 @@ test('교체된 함정 타일을 삭제하고 되돌리면 중간에 배치한 �
   assert.deepEqual(entries(board),original);
   assert.equal(board.kind[tile],5);
   assert.deepEqual(board.spacing,spacing);
+});
+test('기본 토성 삭제·재배치·복원과 구버전 저장 호환',()=>{
+  for(const tile of world.data.referenceWalls){
+    const b=replay(world.data,[]),from=23037,area=b.data.tiles[tile][1];
+    assert.equal(finder.route(from,tile,[]),null);
+    assert.equal(b.remove(tile),true);
+    assert.equal(b.remove(tile),false);
+    assert.equal(b.kind[tile],0);
+    assert.equal(b.usage[area],b.baseUsage[area]-1);
+    const removed=[...b.removedWalls];
+    assert.ok(finder.route(from,tile,[],removed)?.tiles.includes(tile));
+    assert.equal(finder.route(23037,22195,[],removed).quality,'model');
+    const loaded=replay(world.data,entries(b),removed);
+    assert.equal(loaded.kind[tile],0);
+    if(!loaded.mask(tile,9,defaultBuilder)){
+      loaded.add(tile,9,defaultBuilder);
+      assert.equal(finder.route(from,tile,entries(loaded),removed),null);
+      assert.equal(replay(world.data,entries(loaded),removed).kind[tile],9);
+      loaded.undo();
+    }
+    loaded.undo();
+    assert.equal(loaded.kind[tile],9);assert.equal(loaded.usage[area],b.baseUsage[area]);
+    assert.throws(()=>replay(world.data,[],[tile,tile]));
+  }
+  assert.throws(()=>replay(world.data,[],[world.data.cities[0].center]));
+});
+test('시설 위에 도시 이름이 겹쳐도 시설 타일을 선택한다',()=>{
+  const tile=world.data.referenceWalls[0], city=world.data.cities[0].center;
+  const atlas=Object.create(Atlas.prototype);
+  atlas.state=()=>({board:world});atlas.at=()=>tile;atlas.hitLabels=[[0,0,40,20,city]];
+  assert.equal(atlas.pickAt(10,10),tile);
+  atlas.at=()=>null;atlas.markers=[[tile,10,10,6]];
+  assert.equal(atlas.pickAt(13,10),tile);
+  assert.equal(atlas.pickAt(24,10),city);
 });
 const source=process.env.SAN14_BOARD;
 test('원본 지도 6,534,000개 건설 사유 비트 조합 일치',{skip:!source},()=>{
