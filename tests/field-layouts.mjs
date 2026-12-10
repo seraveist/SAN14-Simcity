@@ -191,13 +191,19 @@ for (const [i, observation] of tangyiTargets.entries()) {
   });
 }
 
-test('하비 반장부대 → 당읍 모래 (186,96) 출진 목록의 표시 일수 대조', {
-  todo: '광릉 표본을 사용하는 공개판은 16일, 반장부대의 게임 표시는 15일이다.',
-}, () => {
-  const observation = tangyiTargets.find(o => o.goal[0] === 186 && o.goal[1] === 96);
-  const result = finder.route(wuyiStart, tile(...observation.goal), tangyiLayout.plan, tangyiLayout.removedWalls);
-  assert.equal(result.days, observation.days);
-});
+const panzhang = tangyiTargets.find(o => o.goal[0] === 186 && o.goal[1] === 96);
+for (const observation of [...panzhang.intermediateTargets, panzhang]) {
+  if (observation.days === null) continue;
+  const [x, y] = observation.goal;
+  const goal = tile(x, y);
+  const options = goal === tile(185, 95) || goal === tile(186, 96)
+    ? {todo: '광릉 표본을 사용하는 공개판에서 반장부대의 표시 일수가 하루 길다.'}
+    : {};
+  test('하비 반장부대 → (' + x + ',' + y + ') 출진 목록의 표시 일수 대조', options, () => {
+    const result = finder.route(wuyiStart, goal, tangyiLayout.plan, tangyiLayout.removedWalls);
+    assert.equal(result.days, observation.days);
+  });
+}
 
 test('다른 지형 비용을 고정하면 대하 비용 1~32 중 10만 하비 실측 일곱 건을 재현한다', () => {
   const profile = profileFor(wuyiStart);
