@@ -196,7 +196,7 @@ for (const observation of [...panzhang.intermediateTargets, panzhang]) {
   if (observation.days === null) continue;
   const [x, y] = observation.goal;
   const goal = tile(x, y);
-  const options = goal === tile(185, 95) || goal === tile(186, 96)
+  const options = [tile(185, 95), tile(185, 96), tile(186, 96)].includes(goal)
     ? {todo: '광릉 표본을 사용하는 공개판에서 반장부대의 표시 일수가 하루 길다.'}
     : {};
   test('하비 반장부대 → (' + x + ',' + y + ') 출진 목록의 표시 일수 대조', options, () => {

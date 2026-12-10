@@ -82,11 +82,11 @@
       "days": 15,
       "daysSource": "플레이어가 확인한 출진 목록 표시값",
       "intermediateTargets": [
-        {"label": "A", "goal": [185,88], "days": null},
-        {"label": "B", "goal": [185,90], "days": null},
-        {"label": "C", "goal": [185,94], "days": null},
+        {"label": "A", "goal": [185,88], "days": 3},
+        {"label": "B", "goal": [185,90], "days": 6},
+        {"label": "C", "goal": [185,94], "days": 11},
         {"label": "D", "goal": [185,95], "days": 12},
-        {"label": "E", "goal": [185,96], "days": null}
+        {"label": "E", "goal": [185,96], "days": 14}
       ],
       "visibleTiles": [
         [185,84], [185,85], [185,86], [185,87], [185,88], [185,89], [185,90],
