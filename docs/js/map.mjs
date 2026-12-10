@@ -1,9 +1,24 @@
-import {W,tileXY} from './data.mjs?v=6';
+import {W,tileXY} from './data.mjs?v=7';
 
 const pitch=Math.sqrt(3)/2,dirs=Array.from({length:6},(_,i)=>[Math.cos(i*Math.PI/3),Math.sin(i*Math.PI/3)]);
 const land=['#d5d9c7','#e1dfbf','#cfb489','#e3cba0','#b9c9a9','#a6b998','#99ae91','#b0bea0','#b5b89b','#a8ae93','#9b9e89','#bba082','#abc9c4','#92b9bc','#a1c4c5','#bbae93','#ad9e86','#aba38d','#99b5a5','#9da28e','#a5a28f','#91b4b9','#c7c9b8','#c7c9b8','#82adb3'];
-const water=new Set([12,13,14,21,24]),hills=new Set([8,9,10,11,19,20]);
-const restrictionInk={spacing:'#ac671f',cap:'#ad3f2e',other:'#647066'};
+const water=new Set([12,13,14,21,24]);
+const restrictionInk={partial:'#825018',cap:'#9b382a',other:'#595b4d'};
+// Coordinates use a flat-topped hex with radius 10. The four strokes end inside its edges.
+const hatch='M-9 .4 -1.2 -7.4 M-7 4.4 5 -7.6 M-5 7.6 7 -4.4 M1.2 7.4 9 -.4';
+const wave='M-5 1 Q-3 -1 -1 .4 T4 .4';
+const tree='M-3 2 -1 -3 1 2 Z M-1 2 V4';
+const peak='M-5 2 -1 -2.5 3 2';
+const terrainPaths={
+  4:'M-5 2.5 Q-3 1.5 -1 2.5 T4 2.5 M-1 1.5 Q-1 -1 -3 -2 M0 1.5 0 -3.5 M1 1.5 Q2 -1 3 -1.5',
+  5:tree,6:tree+' M0 1 2.5 -4 5 1 Z M2.5 1 V3',
+  7:'M-4 2 Q-2 0 0 2 T4 2 M-3 -.5 -4 -3 M-2 -.5 -1 -3.5 M2 -.5 3 -2',
+  8:peak,9:peak+' M1 -.3 3 -2 5 1',
+  10:'M-6 3 -3 -1 .2 2 M-2 1 1.5 -4.5 6 3 M.1 -2.2 1 -1.5 2.3 -2.2',
+  11:'M-6 1 -3 -3 -.8 -.4 M1 -.8 3 -3.5 5.5 .5 M-1.5 4 Q3 2 .6 1 Q-1 0 1 -1.8',
+  12:wave,13:wave,14:wave+' M-3 3 Q-1 1.5 1 2.5 T5 2.5',
+  21:wave,24:wave+' M-4 -1.5 Q-2 -3 0 -2 T4 -2'
+};
 // Paths use the 16-unit square around a hex centre. Keys are CE facility IDs.
 const symbolPaths={
   3:'M-7 5 0 -6 7 5 Z M-2 5 0 0 2 5', // 진
@@ -22,10 +37,26 @@ const symbolPaths={
   16:'M-1 -2 2 -5 Q6 -8 7 -3 L4 0 Q2 2 0 1 M1 2 -2 5 Q-6 8 -7 3 L-4 0 Q-2 -2 0 -1 M-2 2 2 -2', // 철쇄
   17:'M-6 0 -4 -6 1 -5 2 -1 -2 2 Z M2 5 3 1 6 2 7 5 Z M-6 5 -4 3' // 낙석
 };
-const facilitySymbols=new Map();
+const paths=new Map();
+function cachedPath(source){
+  if(!paths.has(source))paths.set(source,new Path2D(source));
+  return paths.get(source);
+}
+function drawTerrainTexture(g,x,y,r,terrain,hatched,showIcon){
+  const icon=showIcon&&terrainPaths[terrain];
+  if(!hatched&&!icon)return;
+  g.save();g.translate(x,y);g.scale(r/10,r/10);
+  if(hatched){
+    g.lineWidth=.68;g.strokeStyle='#3f504334';g.stroke(cachedPath(hatch));
+  }
+  if(icon){
+    g.lineWidth=.82;g.lineCap='round';g.lineJoin='round';
+    g.strokeStyle=water.has(terrain)?'#376f768f':'#44584291';g.stroke(cachedPath(icon));
+  }
+  g.restore();
+}
 function drawFacility(g,x,y,kind,ink,s){
-  if(!facilitySymbols.has(kind))facilitySymbols.set(kind,new Path2D(symbolPaths[kind]));
-  const symbol=facilitySymbols.get(kind);
+  const symbol=cachedPath(symbolPaths[kind]);
   g.save();g.translate(x,y);
   const scale=Math.min(1.4,s/23);
   g.scale(scale,scale);g.lineJoin='round';g.lineCap='round';
@@ -60,16 +91,25 @@ function routeBadge(g,[x,y],text,color,below,filled){
 }
 
 export function drawRestriction(g,x,y,reason,radius){
+  if(reason==='terrain'){
+    const r=radius*1.48;
+    g.beginPath();dirs.forEach(([dx,dy],i)=>i?g.lineTo(x+dx*r,y+dy*r):g.moveTo(x+dx*r,y+dy*r));
+    g.closePath();g.fillStyle=land[4];g.fill();
+    drawTerrainTexture(g,x,y,r,4,true,false);return;
+  }
   const ink=restrictionInk[reason];
   g.beginPath();
-  if(reason==='other'){
+  if(reason==='partial'){
     g.fillStyle=ink;
-    g.arc(x,y,radius*.45,0,Math.PI*2);g.fill();
+    g.arc(x,y,radius*.70,0,Math.PI*2);g.fill();
     return;
   }
-  g.strokeStyle=ink;g.lineWidth=radius*.5;g.lineCap='round';
-  g.moveTo(x-radius,y+radius);g.lineTo(x+radius,y-radius);
-  if(reason==='cap'){g.moveTo(x-radius,y-radius);g.lineTo(x+radius,y+radius);}
+  g.strokeStyle=ink;g.lineWidth=Math.max(1,radius*.55);g.lineCap='round';
+  if(reason==='cap'){g.moveTo(x-radius*1.2,y);g.lineTo(x+radius*1.2,y);}
+  else{
+    g.moveTo(x-radius,y+radius);g.lineTo(x+radius,y-radius);
+    g.moveTo(x-radius,y-radius);g.lineTo(x+radius,y+radius);
+  }
   g.stroke();
 }
 
@@ -205,17 +245,14 @@ export class Atlas {
       const [px,py]=this.pixel(t),noise=((x*71+y*19+x*y*3)%17)/17;
       g.fillStyle=board.data.publicWorld&&!rec[1]?'#c9d1c7':(land[terrain]||'#c8cfbd');
       hex(px,py);g.fill();g.lineWidth=.55;g.strokeStyle='#62755735';g.stroke();
-      if(s>=10&&noise>.38){
-        g.strokeStyle=water.has(terrain)?'#63949466':'#65785166';g.lineWidth=.75;g.beginPath();
-        if(water.has(terrain)){g.moveTo(px-r*.45,py+1);g.quadraticCurveTo(px-r*.16,py-1,px,py+.6);g.quadraticCurveTo(px+r*.22,py+1.6,px+r*.46,py-.2);}
-        else if(hills.has(terrain)){g.moveTo(px-r*.48,py+2);g.lineTo(px-r*.13,py-r*.35);g.lineTo(px+r*.14,py+1);g.lineTo(px+r*.29,py-r*.12);g.lineTo(px+r*.50,py+2);}
-        else if(terrain===5||terrain===6){for(const off of [-.24,.2]){const xx=px+r*off;g.moveTo(xx-2,py+1);g.lineTo(xx,py-3);g.lineTo(xx+2,py+1);g.moveTo(xx,py-2);g.lineTo(xx,py+3);}}
-        else if(terrain===4){g.moveTo(px-2,py+1);g.lineTo(px-3,py-1);g.moveTo(px,py+1);g.lineTo(px+1,py-2);}g.stroke();
-      }
       if(s>=12&&rec[1]){
         const {restriction}=board.constructionAt(t);
-        // Keep the centre clear for a facility, terrain texture or route line.
-        if(restriction)drawRestriction(g,px+r*.48,py-s*.26,restriction,Math.min(3.3,s*.1));
+        const hatched=restriction==='terrain';
+        drawTerrainTexture(g,px,py,r,terrain,hatched,!board.kind[t]&&(s>=20||noise>.38));
+        // An occupied hex already has a centre symbol. Replaceable traps can still show a quota or partial mark.
+        if(restriction&&!hatched&&!(restriction==='other'&&board.kind[t])){
+          drawRestriction(g,px+r*.30,py-s*.23,restriction,Math.max(1.5,Math.min(3.8,s*.115)));
+        }
       }
       if(selectedArea&&rec[1]===selectedArea)addRegionEdges(border,board.data.tiles,x,y,px,py,r,selectedArea);
       if(area?.valid&&area.center===t)labels.push({t,px,py,name:area.name,city:terrain===16});

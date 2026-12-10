@@ -1,6 +1,6 @@
-import {Atlas,drawRestriction} from './map.mjs?v=6';
-import {byId as el,tileXY,entries,replay} from './data.mjs?v=6';
-import {openWorld,colors,maxRoutes,passable,cityAt,validateRoutes} from './world.mjs?v=6';
+import {Atlas,drawRestriction} from './map.mjs?v=7';
+import {byId as el,tileXY,entries,replay} from './data.mjs?v=7';
+import {openWorld,colors,maxRoutes,passable,cityAt,validateRoutes} from './world.mjs?v=7';
 
 const state={board:null,selected:null,origin:null,lines:[],active:-1};
 const storageKey='san14-simcity:public-world:v2';
@@ -84,7 +84,9 @@ function detail(){
   if(facility>2)info.push(d.facilities[facility].name);
   if(area.valid)info.push('지역 시설 '+b.usage[tile[1]]+'/'+area.cap);
   if(restriction==='cap')info.push('한도 도달');
-  if(restriction==='spacing')info.push('일부 시설 제한');
+  if(restriction==='partial')info.push('일부 시설 제한');
+  if(restriction==='terrain')info.push('지형상 건설 불가');
+  if(restriction==='other'&&!facility)info.push('조건상 건설 불가');
   el('quota').textContent=info.join(' · ');
 }
 function buildMenu(){
@@ -230,7 +232,8 @@ function bind(){
   el('guide').onclick=()=>show('전국 지도 사용 안내',[
     node('p','타일을 누르고 경로 시작을 선택한 뒤 목표 타일을 누르세요. 경로는 다섯 개까지 추가할 수 있고, 목록에서 경로를 누르면 해당 구간을 확대합니다.'),
     node('p','타일에서 건설을 누른 뒤 시설 이름을 선택하면 바로 건설합니다. 가능한 시설이 하나도 없으면 건설 불가로 표시됩니다.'),
-    node('p','지도를 확대하면 사선은 일부 시설 제한, 점은 건설 불가, ×는 지역 한도 도달을 뜻합니다. 타일을 선택하면 소속 지역의 경계와 시설 수를 확인할 수 있습니다.'),
+    node('p','확대 지도에서 옅은 빗금은 지형상 건설할 수 없는 칸입니다. 저산·중산에는 망대·낙석을, 대하에는 화선·철쇄를 놓을 수 있습니다.'),
+    node('p','타일 오른쪽 위의 점(·)은 일부 시설 제한, 가로선(−)은 지역 한도 도달, ×는 주변 시설 등으로 모두 막힌 빈칸을 뜻합니다. 타일을 선택하면 소속 지역의 경계와 시설 수를 확인할 수 있습니다.'),
     node('p','설치한 시설과 기본 토성은 타일을 눌러 삭제할 수 있습니다. 배치 목록의 되돌리기로 직전 편집을 취소할 수 있습니다.'),
     node('p','드래그로 이동하고 두 손가락이나 휠, ＋·−로 확대하세요. 지도에 키보드 초점을 두면 방향키로 타일을 고르고 Enter로 지정합니다. 경로와 배치는 이 브라우저에 자동 저장됩니다.')]);
 }
@@ -246,7 +249,7 @@ async function start(){
   el('regions').replaceChildren(...d.areas.filter(a=>a.valid).map(a=>new Option(a.name,a.name)));
   try{const stored=localStorage.getItem(storageKey)??localStorage.getItem('san14-simcity:ce-ko-1.0.2-gwangneung-v1:demo');if(stored)loadPlan(JSON.parse(stored));}catch{/* Invalid or unavailable storage. */}
   atlas=new Atlas(el('map'),()=>state,pick,hover,cursor,positionTile,clearSelection);
-  worker=new Worker(new URL('./world-worker.mjs?v=6',import.meta.url),{type:'module'});
+  worker=new Worker(new URL('./world-worker.mjs?v=7',import.meta.url),{type:'module'});
   const fail=msg=>{for(const l of state.lines){l.pending=false;l.error=msg;}drawList();el('prompt').textContent=msg;};
   worker.onerror=()=>fail('계산기를 시작할 수 없습니다. 페이지를 다시 열어 주세요.');
   worker.onmessage=({data:reply})=>{

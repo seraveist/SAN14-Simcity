@@ -1,4 +1,4 @@
-import {Board} from './board.mjs?v=6';
+import {Board} from './board.mjs?v=7';
 
 export const W=220, size=W*W;
 export const byId=id=>document.getElementById(id);

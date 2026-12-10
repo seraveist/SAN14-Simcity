@@ -53,10 +53,10 @@ test('해염 숲과 강도 망루 인접 칸의 건설 목록·간격·한도 �
   const b=replay(world.data,[]);
   const near=22629,area=b.data.tiles[near][1];
   const forest=142*220+205;
-  assert.deepEqual(b.constructionAt(forest),{allowed:[],restriction:'other'});
+  assert.deepEqual(b.constructionAt(forest),{allowed:[],restriction:'terrain'});
   assert.ok(b.constructionAt(near).allowed.includes(5));
   b.add(22630,5);
-  assert.deepEqual(b.constructionAt(near),{allowed:[9,10,11,12,14],restriction:'spacing'});
+  assert.deepEqual(b.constructionAt(near),{allowed:[9,10,11,12,14],restriction:'partial'});
   assert.match(reasons(b,near,5,0).join(' '),/망루.*칸 이내 제한/);
   assert.deepEqual(reasons(b,near,9,0),[]);
   assert.ok(reasons(b,near,16,0).some(reason=>reason.includes('건설 불가')));
@@ -78,7 +78,7 @@ test('하비·우이 경계의 부분 제한, 지역 한도, 원래부터 건설
   assert.equal(b.data.areas[area].name,'하비');
   assert.equal(b.data.areas[neighbor].name,'우이');
   assert.deepEqual([b.usage[area],b.data.areas[area].cap,b.usage[neighbor],b.data.areas[neighbor].cap],[1,18,1,8]);
-  const partial={allowed:[9,10,11,12,14],restriction:'spacing'};
+  const partial={allowed:[9,10,11,12,14],restriction:'partial'};
   assert.deepEqual(b.constructionAt(selected),partial);
   assert.deepEqual(b.constructionAt(18886),{allowed:[],restriction:'other'}); // City spacing blocks everything.
   const forest=b.data.tiles.findIndex(([terrain,id])=>id===area&&terrain===5);
@@ -87,8 +87,29 @@ test('하비·우이 경계의 부분 제한, 지역 한도, 원래부터 건설
     if(t!==selected&&b.data.tiles[t][1]===area&&!b.mask(t,9))b.add(t,9);
   }
   assert.deepEqual(b.constructionAt(selected),{allowed:[],restriction:'cap'});
-  for(const t of [forest,tower,18886])assert.deepEqual(b.constructionAt(t),{allowed:[],restriction:'other'});
+  assert.deepEqual(b.constructionAt(forest),{allowed:[],restriction:'terrain'});
+  for(const t of [tower,18886])assert.deepEqual(b.constructionAt(t),{allowed:[],restriction:'other'});
   b.undo();assert.deepEqual(b.constructionAt(selected),partial);
+});
+test('지형에 원래 허용된 시설과 실제 건설 판정이 전국 타일에서 일치한다',()=>{
+  const d=world.data;
+  for(let t=0;t<d.tiles.length;t++){
+    const [terrain,area]=d.tiles[t];
+    if(!area)continue;
+    const candidates=[],allowed=[];
+    for(let k=3;k<=17;k++){
+      if(d.facilities[k].terrain.includes(terrain))candidates.push(k);
+      if(!world.mask(t,k))allowed.push(k);
+    }
+    const actual=world.constructionAt(t);
+    assert.deepEqual(actual.allowed,allowed);
+    assert.equal(actual.restriction==='terrain',!candidates.length);
+    assert.equal(actual.restriction==='partial',allowed.length>0&&allowed.length<candidates.length);
+  }
+  for(const [terrain,allowed] of [[8,[15,17]],[9,[15,17]],[14,[13,16]],[4,[]],[10,[]],[11,[]]]){
+    const t=d.tiles.findIndex((v,i)=>v[0]===terrain&&v[1]&&!v[5]&&!world.kind[i]&&!world.spacing[i]);
+    assert.deepEqual(world.constructionAt(t),{allowed,restriction:allowed.length?null:'terrain'});
+  }
 });
 test('일반 출발 타일과 성곽 출발 타일을 그대로 계산하고 막힌 출발 타일을 판정한다',()=>{
   const start=22630, end=22410;
