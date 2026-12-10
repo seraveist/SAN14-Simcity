@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {openWorld, validateRoutes} from '../docs/js/world.mjs';
 import {entries, replay, W} from '../docs/js/data.mjs';
-import {Pathfinder} from '../docs/js/search.mjs';
+import {distance, Pathfinder} from '../docs/js/search.mjs';
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const data = openWorld(read('../docs/data/world.json')).data;
@@ -17,7 +17,6 @@ const cases = [
   ['63305-yangyang', 4, [[14, 20, 14, 20, false]]],
   ['63305-gongan', 11, [[10, 11, 11, 12, true], [21, 26, 21, 26, false]]],
   ['65349-buchun', 3, [[7, 10, 7, 10, false]]],
-  ['wuyi-only', 8, [[11, 12, 16, 19, true]]],
   ['guangling-north', 18, [[16, 23, 17, 23, true], [11, 12, 18, 22, true], [13, 14, 13, 14, true]]],
 ];
 
@@ -86,4 +85,33 @@ test('우이 실측 순서에서 군사시설 간격과 하비 경계의 한도 
   const [from, to] = file.routes[0];
   const withChains = finder.route(from, to, [...file.plan, ...chains]);
   assert.deepEqual(withChains, finder.route(from, to, photo.plan));
+});
+
+const wuyiObserved = read('./support/wuyi-game-observations.json');
+const wuyi = layout('wuyi-only');
+const [wuyiStart, wuyiGoal] = wuyi.routes[0];
+const beforeTiles = wuyiObserved.before.tiles.map(([x, y]) => tile(x, y));
+const afterTiles = wuyiObserved.after.tiles.map(([x, y]) => tile(x, y));
+
+test('우이 출진선 판독 자료는 두 시점 모두 인접 칸으로 연결되고 배치 시설을 피한다', () => {
+  assert.deepEqual(entries(replay(data, wuyi.plan, wuyi.removedWalls)), wuyi.plan);
+  assert.deepEqual(validateRoutes(data, wuyi.routes), [[tile(185, 82), tile(187, 93)]]);
+  assert.deepEqual([beforeTiles.length - 1, afterTiles.length - 1], [12, 21]);
+  for (const path of [beforeTiles, afterTiles]) {
+    assert.equal(path[0], wuyiStart);
+    assert.equal(path.at(-1), wuyiGoal);
+    assert.ok(path.slice(1).every((t, i) => distance(path[i], t) === 1));
+  }
+  const blocked = finder.blocks(wuyi.plan);
+  assert.ok(afterTiles.every(t => !blocked.has(t)));
+});
+
+test('하비 → 우이 건설 전 인게임 출진선 전체 12칸 일치', () => {
+  assert.deepEqual(finder.route(wuyiStart, wuyiGoal, []).tiles, beforeTiles);
+});
+
+test('하비 → 우이 시설 8개 배치 후 인게임 출진선 21칸과 대조', {
+  todo: 'CE 화면의 두 분기와 v0.1 경로가 다르다. 부대 위치·진형·기동력을 통제한 비교가 필요하다.',
+}, () => {
+  assert.deepEqual(finder.route(wuyiStart, wuyiGoal, wuyi.plan).tiles, afterTiles);
 });
