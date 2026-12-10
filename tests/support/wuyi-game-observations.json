@@ -71,6 +71,14 @@
     {
       "goal": [186,96],
       "goalInferred": false,
+      "unit": {
+        "officer": "반장",
+        "formation": "장사",
+        "ship": "몽충",
+        "mobility": 21,
+        "troops": 1000,
+        "activeTraits": ["수전", "포박", "공명", "난폭"]
+      },
       "days": null,
       "visibleTiles": [
         [185,84], [185,85], [185,86], [185,87], [185,88], [185,89], [185,90],
