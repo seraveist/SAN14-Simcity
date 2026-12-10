@@ -15,17 +15,18 @@ const selectedLine=()=>state.lines.find(l=>l.slot===state.active);
 function cursor(t){if(t==null)return;state.selected=t;detail();atlas.render();}
 function detail(){
   const {board:b,selected:t,kind:k,who:w}=state; const d=b.data;
-  el('count').textContent=b.plan.length;el('empty').hidden=Boolean(b.plan.length);el('undo').disabled=!b.plan.length;
-  el('items').replaceChildren(...b.plan.map((p,i)=>{
+  const placed=new Map(b.plan.map(p=>[p.tile,p]));
+  el('count').textContent=placed.size;el('empty').hidden=!placed.size;el('undo').disabled=!b.history.length;
+  el('items').replaceChildren(...Array.from(placed.values(),(p,i)=>{
     const li=node('li'),btn=node('button'),right=node('span',d.builders[p.who].name+' · '+tileXY(p.tile).join(', '));
     btn.append(node('b',(i+1)+'. '+d.facilities[p.kind].name),right);
-    btn.onclick=()=>{cursor(p.tile);atlas.go(p.tile);};li.append(btn);return li;
+    btn.onclick=()=>{cursor(p.tile);atlas.go(p.tile);el('removeFacility').focus();};li.append(btn);return li;
   }));
-  el('reasons').replaceChildren();el('place').disabled=true;
-  if(t==null){el('tileTitle').textContent='타일 선택';el('coords').textContent='';el('tileInfo').textContent='지도에서 시설을 놓을 칸을 고르세요.';el('quotaBox').hidden=true;return;}
+  el('reasons').replaceChildren();el('place').disabled=true;el('removeFacility').disabled=!placed.has(t);
+  if(t==null){el('tileTitle').textContent='타일 선택';el('coords').textContent='';el('tileInfo').textContent='지도에서 타일을 선택하세요.';el('quotaBox').hidden=true;return;}
   const tile=d.tiles[t],a=d.areas[tile[1]],used=b.usage[tile[1]];
   el('tileTitle').textContent=a.valid?a.name:'지역 밖';el('coords').textContent=tileXY(t).join(', ');
-  const existing=b.kind[t]?d.facilities[b.kind[t]].name:'빈 타일';
+  const existing=b.kind[t]?(placed.has(t)?'배치 시설 · ':'기존 시설 · ')+d.facilities[b.kind[t]].name:'빈 타일';
   const why=reasons(b,t,k,w);
   el('tileInfo').textContent=d.terrain_names[tile[0]]+' · '+existing+(why.length?' · 건설 불가':' · 건설 가능');
   el('quotaBox').hidden=!a.valid;el('quota').textContent=used+' / '+a.cap;
@@ -153,7 +154,11 @@ function bind(){
     el('layerKey').hidden=!val;atlas.render();
   };
   el('place').onclick=()=>{try{state.board.add(state.selected,state.kind,state.who);recalculate();notify('가상 시설을 배치했습니다.');}catch(e){notify(e.message);}};
-  el('undo').onclick=()=>{state.board.undo();recalculate();notify('마지막 시설 배치를 취소했습니다.');};
+  el('removeFacility').onclick=()=>{
+    if(!state.board.remove(state.selected))return;
+    recalculate();notify('선택한 타일의 배치 시설을 삭제했습니다.');
+  };
+  el('undo').onclick=()=>{state.board.undo();recalculate();notify('마지막 시설 편집을 되돌렸습니다.');};
   el('zoomIn').onclick=()=>atlas.zoom(1.4);el('zoomOut').onclick=()=>atlas.zoom(1/1.4);
   el('fit').onclick=()=>atlas.fit([0,48399]);
   const jump=()=>{const a=data().areas.find(a=>a.valid&&a.name===el('region').value.trim());
@@ -172,7 +177,8 @@ function bind(){
   };
   el('guide').onclick=()=>show('전국 지도 사용 안내',[
     node('p','도시를 누른 뒤 목표 도시나 타일을 누르세요. 경로는 다섯 개까지 추가할 수 있습니다. 목록의 경로를 누르면 해당 구간을 확대합니다.'),
-    node('p','타일을 선택하고 시설을 배치하면 모든 경로를 다시 계산합니다. 공통 방어 측의 군사시설·장애물은 모든 경로를 막고, 도시 소속 시설은 그 도시에서 출발한 부대가 통과합니다. 함정은 통행할 수 있습니다.'),
+    node('p','지도나 배치 목록에서 타일을 선택하세요. 지도 아래에서 시설을 배치하거나 삭제하면 모든 경로를 다시 계산합니다. 배치 목록의 되돌리기로 직전 편집을 취소할 수 있습니다.'),
+    node('p','공통 방어 측의 군사시설·장애물은 모든 경로를 막고, 도시 소속 시설은 그 도시에서 출발한 부대가 통과합니다. 함정은 통행할 수 있습니다.'),
     node('p','공개 지도는 지역 상한·시설 간격·지형 조건을 적용합니다. 세력 소유와 장수별 해금은 자유로 설정했고, 광릉 부근에는 검산용 기존 토성 다섯 개가 있습니다.'),
     node('p','장사·몽충 1,000명을 기준으로 수춘에서는 하후연, 다른 도시에서는 광릉 표본의 기동력을 씁니다. CE 대조 일치는 전체 경로와 일수를 직접 확인한 배치입니다. 지도 추정은 같은 방식으로 계산한 다른 조건입니다.'),
     node('p','드래그로 이동하고 휠이나 ＋·−로 확대하세요. 지도에 키보드 초점을 두면 방향키로 타일을 고르고 Enter로 지정합니다. 경로와 배치는 이 브라우저에 자동 저장됩니다.')]);

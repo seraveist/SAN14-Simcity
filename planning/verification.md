@@ -28,7 +28,7 @@ CE 1.0.2 출진 미리보기와 대조한 데스크톱 시뮬레이터를 기준
 
 `node --test tests/planner.test.mjs`로 공개 예제와 배치 판정을 검사한다. 환경 변수 `SAN14_BOARD`와 `SAN14_PREVIEW`에 개인 지도 파일 두 개의 경로를 지정하면 전체 건설 판정과 실제 웹 엔진의 경로 검사도 실행한다.
 
-브라우저 검사는 Python의 `websockets`를 사용한다. `python tests/browser.py --chrome "<Chrome 실행 파일>"`은 임시 브라우저 프로필과 로컬 정적 서버를 사용한다. `--url https://seraveist.github.io/SAN14-Simcity/`를 지정하면 게시된 사이트를 검사한다. `--fixture "<두 파일이 있는 폴더>"`를 추가하면 사용자가 두 파일을 선택하는 흐름과 예제에 없는 토성 조합까지 점검한다.
+브라우저 검사는 Python의 `websockets`를 사용한다. `python tests/browser.py --chrome "<Chrome 실행 파일>"`은 임시 브라우저 프로필과 로컬 정적 서버를 사용한다. 임의의 배치 시설 삭제와 복원, 공유 경로 재계산, 모바일 버튼 위치를 검사한다. `--url https://seraveist.github.io/SAN14-Simcity/`를 지정하면 게시된 사이트를 검사한다.
 
 ## 첫 배포 확인
 

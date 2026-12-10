@@ -8,7 +8,9 @@ export class Board {
     for(const t of data.tiles){
       if([2,3,4].includes(data.facilities[t[3]].category))this.baseUsage[t[1]]++;
     }
-    this.plan=[]; this.rebuild();
+    this.plan=[];
+    this.history=[];
+    this.rebuild();
   }
   rebuild() {
     this.revision=(this.revision||0)+1;
@@ -51,7 +53,27 @@ export class Board {
   }
   add(tile,kind,who) {
     if(this.mask(tile,kind,who))throw new Error('건설 불가');
-    this.plan.push({tile,kind,who,force:this.data.builders[who].force}); this.rebuild();
+    this.plan.push({tile,kind,who,force:this.data.builders[who].force});
+    this.history.push({type:'add'});
+    this.rebuild();
   }
-  undo() {this.plan.pop();this.rebuild();}
+  remove(tile) {
+    // A replaceable trap can have several placements on the same tile in a saved plan.
+    const removed=[];
+    this.plan.forEach((placement,index)=>{
+      if(placement.tile===tile) removed.push({placement,index});
+    });
+    if(!removed.length)return false;
+    this.plan=this.plan.filter(placement=>placement.tile!==tile);
+    this.history.push({type:'remove',removed});
+    this.rebuild();
+    return true;
+  }
+  undo() {
+    const action=this.history.pop();
+    if(!action)return;
+    if(action.type==='add')this.plan.pop();
+    else for(const {placement,index} of action.removed)this.plan.splice(index,0,placement);
+    this.rebuild();
+  }
 }

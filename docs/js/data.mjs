@@ -1,27 +1,8 @@
 import {Board} from './board.mjs';
 
 export const W=220, size=W*W;
-export const snapshotHash='6e67026fc9d823a2a5e85cc523fd930a109783a7d1a6f84ff8214e6727ff80c1';
-export const boardHash='da9a61d00b8129031c00ca00906a467111b178faf6fd10bbd868c9acee3198c8';
 export const byId=id=>document.getElementById(id);
 export const tileXY=t=>[t%W,Math.floor(t/W)];
-export async function hash(bytes) {
-  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
-}
-export async function unzip(blob,limit) {
-  if(blob.size>limit)throw new Error('파일 크기가 지원 범위를 벗어납니다.');
-  const reader=blob.stream().pipeThrough(new DecompressionStream('gzip')).getReader();
-  let length=0;const parts=[];
-  for(;;){
-    const {done,value}=await reader.read();if(done)break;
-    length+=value.length;
-    if(length>limit){await reader.cancel();throw new Error('파일의 압축 해제 크기가 다릅니다.');}
-    parts.push(value);
-  }
-  const out=new Uint8Array(length);let cursor=0;
-  for(const part of parts){out.set(part,cursor);cursor+=part.length;}
-  return out;
-}
 
 export function exampleBoard(example) {
   const [x0,y0,x1,y1]=example.bounds;
