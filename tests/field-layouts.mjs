@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {openWorld, validateRoutes} from '../docs/js/world.mjs';
 import {entries, replay, W} from '../docs/js/data.mjs';
-import {distance, neighbors, Pathfinder} from '../docs/js/search.mjs';
+import {distance, neighbors, Pathfinder, profileFor} from '../docs/js/search.mjs';
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const data = openWorld(read('../docs/data/world.json')).data;
@@ -154,11 +154,13 @@ const tangyiLayout = layout('tangyi-west');
 const tangyiTargets = wuyiObserved.tangyiTargets;
 const visiblePaths = tangyiTargets.map(o => o.visibleTiles.map(([x, y]) => tile(x, y)));
 
-test('당읍 두 출진선이 서쪽 통로를 공유하고 우이의 여덟 시설을 피한다', () => {
-  const [southwest, northeast] = visiblePaths;
+test('당읍의 서쪽 통로와 모래 목표 출진선이 판독 좌표를 잇고 우이의 여덟 시설을 피한다', () => {
+  const [southwest, northeast, sand] = visiblePaths;
   assert.deepEqual(northeast, southwest.slice(0, northeast.length));
   assert.deepEqual([northeast[0], northeast.at(-1)], [tile(184, 83), tile(183, 98)]);
   assert.deepEqual([southwest.length - 1, northeast.length - 1], [21, 15]);
+  assert.deepEqual([sand[0], sand.at(-2), sand.at(-1)], [tile(185, 84), tile(185, 96), tile(186, 96)]);
+  assert.equal(sand.length - 1, 13);
   const wall = tile(180, 100);
   assert.deepEqual(tangyiLayout.plan, wuyi.plan);
   assert.deepEqual(tangyiLayout.removedWalls, [wall]);
@@ -188,3 +190,41 @@ for (const [i, observation] of tangyiTargets.entries()) {
     assert.deepEqual(route.slice(start, end + 1), expected);
   });
 }
+
+test('다른 지형 비용을 고정하면 대하 비용 1~32 중 10만 하비 실측 일곱 건을 재현한다', () => {
+  const profile = profileFor(wuyiStart);
+  const river = data.terrain_names.indexOf('대하');
+  assert.ok(river >= 0);
+  const originalCosts = profile.cost;
+  const before = {plan: [], removedWalls: []};
+  const cases = [
+    [beforeTiles, wuyiGoal, before],
+    [afterTiles, wuyiGoal, wuyi],
+    ...riverTargets.map(o => [o.tiles.map(([x, y]) => tile(x, y)), tile(...o.goal), riverLayout]),
+    ...tangyiTargets.map((o, i) => [visiblePaths[i], tile(...o.goal), tangyiLayout]),
+  ];
+  const matches = [];
+  try {
+    profile.cost = originalCosts.slice();
+    for (let value = 1; value <= 32; value++) {
+      profile.cost[river] = value;
+      const allMatch = cases.every(([observed, goal, layout]) => {
+        const path = finder.route(wuyiStart, goal, layout.plan, layout.removedWalls).tiles;
+        const start = path.indexOf(observed[0]);
+        return start >= 0 && observed.every((t, i) => t === path[start + i]);
+      });
+      if (allMatch) matches.push(value);
+    }
+    assert.deepEqual(matches, [10]);
+
+    const [from, goal] = tangyiLayout.routes[2];
+    for (const [value, first, moves] of [[9, tile(186, 82), 23], [10, tile(185, 83), 15]]) {
+      profile.cost[river] = value;
+      const result = finder.route(from, goal, tangyiLayout.plan, tangyiLayout.removedWalls);
+      assert.deepEqual([result.tiles[1], result.tiles.length - 1], [first, moves]);
+      assert.deepEqual(finder.route(from, goal, tangyiLayout.plan).tiles, result.tiles);
+    }
+  } finally {
+    profile.cost = originalCosts;
+  }
+});
