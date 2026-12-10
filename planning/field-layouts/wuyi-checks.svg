@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 620" role="img" aria-labelledby="title desc">
+<title id="title">우이 건설 순서와 인게임 비교 타일</title>
+<desc id="desc">1은 투석대, 2~8은 토성이다. A와 B는 투석대에서 두 칸과 세 칸, C와 D는 우이와 하비의 인접한 평지다. 왼쪽 위를 원점으로 x는 오른쪽, y는 아래쪽으로 증가한다.</desc>
+<rect width="880" height="620" rx="14" fill="#fcfaf4"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" fill="#243d35">
+<text x="30" y="42" font-size="27" font-weight="700">우이 건설 순서와 비교 타일</text>
+<text x="30" y="69" font-size="15" >하비 → 우이  ·  CE 공개 지도 좌표 (x, y)</text>
+<text x="30" y="98" font-size="13" >x →</text>
+<text x="53.0" y="105" font-size="12" text-anchor="middle">184</text>
+<polygon points="77.0,151.0 65.0,171.8 41.0,171.8 29.0,151.0 41.0,130.2 65.0,130.2" fill="#e5ebce" stroke="#faf8ed" stroke-width="1.4"><title>(184, 85) 평지</title></polygon>
+<polygon points="77.0,192.6 65.0,213.4 41.0,213.4 29.0,192.6 41.0,171.8 65.0,171.8" fill="#e5ebce" stroke="#faf8ed" stroke-width="1.4"><title>(184, 86) 평지</title></polygon>
+<polygon points="77.0,234.1 65.0,254.9 41.0,254.9 29.0,234.1 41.0,213.4 65.0,213.4" fill="#e5ebce" stroke="#faf8ed" stroke-width="1.4"><title>(184, 87) 평지</title></polygon>
+<polygon points="77.0,275.7 65.0,296.5 41.0,296.5 29.0,275.7 41.0,254.9 65.0,254.9" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(184, 88) 습지</title></polygon>
+<polygon points="77.0,317.3 65.0,338.1 41.0,338.1 29.0,317.3 41.0,296.5 65.0,296.5" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(184, 89) 습지</title></polygon>
+<polygon points="77.0,358.8 65.0,379.6 41.0,379.6 29.0,358.8 41.0,338.1 65.0,338.1" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(184, 90) 모래</title></polygon>
+<polygon points="77.0,400.4 65.0,421.2 41.0,421.2 29.0,400.4 41.0,379.6 65.0,379.6" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(184, 91) 모래</title></polygon>
+<polygon points="77.0,442.0 65.0,462.8 41.0,462.8 29.0,442.0 41.0,421.2 65.0,421.2" fill="#c8ddda" stroke="#faf8ed" stroke-width="1.4"><title>(184, 92) 강</title></polygon>
+<polygon points="77.0,483.6 65.0,504.3 41.0,504.3 29.0,483.6 41.0,462.8 65.0,462.8" fill="#c8ddda" stroke="#faf8ed" stroke-width="1.4"><title>(184, 93) 강</title></polygon>
+<polygon points="77.0,525.1 65.0,545.9 41.0,545.9 29.0,525.1 41.0,504.3 65.0,504.3" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(184, 94) 모래</title></polygon>
+<polygon points="77.0,566.7 65.0,587.5 41.0,587.5 29.0,566.7 41.0,545.9 65.0,545.9" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(184, 95) 모래</title></polygon>
+<text x="89.0" y="105" font-size="12" text-anchor="middle">185</text>
+<polygon points="113.0,130.2 101.0,151.0 77.0,151.0 65.0,130.2 77.0,109.4 101.0,109.4" fill="#e5ebce" stroke="#faf8ed" stroke-width="1.4"><title>(185, 85) 평지</title></polygon>
+<polygon points="113.0,171.8 101.0,192.6 77.0,192.6 65.0,171.8 77.0,151.0 101.0,151.0" fill="#e5ebce" stroke="#faf8ed" stroke-width="1.4"><title>(185, 86) 평지</title></polygon>
+<polygon points="113.0,213.4 101.0,234.1 77.0,234.1 65.0,213.4 77.0,192.6 101.0,192.6" fill="#e5ebce" stroke="#faf8ed" stroke-width="1.4"><title>(185, 87) 평지</title></polygon>
+<polygon points="113.0,254.9 101.0,275.7 77.0,275.7 65.0,254.9 77.0,234.1 101.0,234.1" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(185, 88) 습지</title></polygon>
+<polygon points="113.0,296.5 101.0,317.3 77.0,317.3 65.0,296.5 77.0,275.7 101.0,275.7" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(185, 89) 습지</title></polygon>
+<polygon points="113.0,338.1 101.0,358.8 77.0,358.8 65.0,338.1 77.0,317.3 101.0,317.3" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(185, 90) 모래</title></polygon>
+<polygon points="113.0,379.6 101.0,400.4 77.0,400.4 65.0,379.6 77.0,358.8 101.0,358.8" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(185, 91) 모래</title></polygon>
+<circle cx="89.0" cy="379.6" r="14" fill="#394f77"/>
+<text x="89.0" y="384.6" font-size="15" font-weight="700" fill="white" text-anchor="middle">B</text>
+<polygon points="113.0,421.2 101.0,442.0 77.0,442.0 65.0,421.2 77.0,400.4 101.0,400.4" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(185, 92) 모래</title></polygon>
+<polygon points="113.0,462.8 101.0,483.6 77.0,483.6 65.0,462.8 77.0,442.0 101.0,442.0" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(185, 93) 모래</title></polygon>
+<polygon points="113.0,504.3 101.0,525.1 77.0,525.1 65.0,504.3 77.0,483.6 101.0,483.6" fill="#c8ddda" stroke="#faf8ed" stroke-width="1.4"><title>(185, 94) 강</title></polygon>
+<polygon points="113.0,545.9 101.0,566.7 77.0,566.7 65.0,545.9 77.0,525.1 101.0,525.1" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(185, 95) 모래</title></polygon>
+<text x="125.0" y="105" font-size="12" text-anchor="middle">186</text>
+<polygon points="149.0,151.0 137.0,171.8 113.0,171.8 101.0,151.0 113.0,130.2 137.0,130.2" fill="#e5ebce" stroke="#faf8ed" stroke-width="1.4"><title>(186, 85) 평지</title></polygon>
+<polygon points="149.0,192.6 137.0,213.4 113.0,213.4 101.0,192.6 113.0,171.8 137.0,171.8" fill="#e5ebce" stroke="#faf8ed" stroke-width="1.4"><title>(186, 86) 평지</title></polygon>
+<circle cx="125.0" cy="192.6" r="14" fill="#394f77"/>
+<text x="125.0" y="197.6" font-size="15" font-weight="700" fill="white" text-anchor="middle">C</text>
+<polygon points="149.0,234.1 137.0,254.9 113.0,254.9 101.0,234.1 113.0,213.4 137.0,213.4" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(186, 87) 습지</title></polygon>
+<polygon points="149.0,275.7 137.0,296.5 113.0,296.5 101.0,275.7 113.0,254.9 137.0,254.9" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(186, 88) 습지</title></polygon>
+<polygon points="149.0,317.3 137.0,338.1 113.0,338.1 101.0,317.3 113.0,296.5 137.0,296.5" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(186, 89) 습지</title></polygon>
+<polygon points="149.0,358.8 137.0,379.6 113.0,379.6 101.0,358.8 113.0,338.1 137.0,338.1" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(186, 90) 모래</title></polygon>
+<polygon points="149.0,400.4 137.0,421.2 113.0,421.2 101.0,400.4 113.0,379.6 137.0,379.6" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(186, 91) 모래</title></polygon>
+<circle cx="125.0" cy="400.4" r="14" fill="#394f77"/>
+<text x="125.0" y="405.4" font-size="15" font-weight="700" fill="white" text-anchor="middle">A</text>
+<polygon points="149.0,442.0 137.0,462.8 113.0,462.8 101.0,442.0 113.0,421.2 137.0,421.2" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(186, 92) 모래</title></polygon>
+<circle cx="125.0" cy="442.0" r="14" fill="#865439"/>
+<text x="125.0" y="447.0" font-size="15" font-weight="700" fill="white" text-anchor="middle">2</text>
+<polygon points="149.0,483.6 137.0,504.3 113.0,504.3 101.0,483.6 113.0,462.8 137.0,462.8" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(186, 93) 모래</title></polygon>
+<circle cx="125.0" cy="483.6" r="14" fill="#865439"/>
+<text x="125.0" y="488.6" font-size="15" font-weight="700" fill="white" text-anchor="middle">7</text>
+<polygon points="149.0,525.1 137.0,545.9 113.0,545.9 101.0,525.1 113.0,504.3 137.0,504.3" fill="#c8ddda" stroke="#faf8ed" stroke-width="1.4"><title>(186, 94) 강</title></polygon>
+<polygon points="149.0,566.7 137.0,587.5 113.0,587.5 101.0,566.7 113.0,545.9 137.0,545.9" fill="#c8ddda" stroke="#faf8ed" stroke-width="1.4"><title>(186, 95) 강</title></polygon>
+<text x="161.0" y="105" font-size="12" text-anchor="middle">187</text>
+<polygon points="185.0,130.2 173.0,151.0 149.0,151.0 137.0,130.2 149.0,109.4 173.0,109.4" fill="#e5ebce" stroke="#faf8ed" stroke-width="1.4"><title>(187, 85) 평지</title></polygon>
+<polygon points="185.0,171.8 173.0,192.6 149.0,192.6 137.0,171.8 149.0,151.0 173.0,151.0" fill="#e5ebce" stroke="#faf8ed" stroke-width="1.4"><title>(187, 86) 평지</title></polygon>
+<circle cx="161.0" cy="171.8" r="14" fill="#394f77"/>
+<text x="161.0" y="176.8" font-size="15" font-weight="700" fill="white" text-anchor="middle">D</text>
+<polygon points="185.0,213.4 173.0,234.1 149.0,234.1 137.0,213.4 149.0,192.6 173.0,192.6" fill="#e5ebce" stroke="#faf8ed" stroke-width="1.4"><title>(187, 87) 평지</title></polygon>
+<polygon points="185.0,254.9 173.0,275.7 149.0,275.7 137.0,254.9 149.0,234.1 173.0,234.1" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(187, 88) 습지</title></polygon>
+<polygon points="185.0,296.5 173.0,317.3 149.0,317.3 137.0,296.5 149.0,275.7 173.0,275.7" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(187, 89) 습지</title></polygon>
+<polygon points="185.0,338.1 173.0,358.8 149.0,358.8 137.0,338.1 149.0,317.3 173.0,317.3" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(187, 90) 습지</title></polygon>
+<polygon points="185.0,379.6 173.0,400.4 149.0,400.4 137.0,379.6 149.0,358.8 173.0,358.8" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(187, 91) 모래</title></polygon>
+<polygon points="185.0,421.2 173.0,442.0 149.0,442.0 137.0,421.2 149.0,400.4 173.0,400.4" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(187, 92) 모래</title></polygon>
+<circle cx="161.0" cy="421.2" r="14" fill="#865439"/>
+<text x="161.0" y="426.2" font-size="15" font-weight="700" fill="white" text-anchor="middle">3</text>
+<polygon points="185.0,462.8 173.0,483.6 149.0,483.6 137.0,462.8 149.0,442.0 173.0,442.0" fill="#f4e6ca" stroke="#faf8ed" stroke-width="1.4"><title>(187, 93) 마을</title></polygon>
+<text x="161.0" y="467.8" font-size="14" font-weight="700" text-anchor="middle">우이</text>
+<polygon points="185.0,504.3 173.0,525.1 149.0,525.1 137.0,504.3 149.0,483.6 173.0,483.6" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(187, 94) 모래</title></polygon>
+<circle cx="161.0" cy="504.3" r="14" fill="#865439"/>
+<text x="161.0" y="509.3" font-size="15" font-weight="700" fill="white" text-anchor="middle">8</text>
+<polygon points="185.0,545.9 173.0,566.7 149.0,566.7 137.0,545.9 149.0,525.1 173.0,525.1" fill="#c8ddda" stroke="#faf8ed" stroke-width="1.4"><title>(187, 95) 강</title></polygon>
+<text x="197.0" y="105" font-size="12" text-anchor="middle">188</text>
+<polygon points="221.0,151.0 209.0,171.8 185.0,171.8 173.0,151.0 185.0,130.2 209.0,130.2" fill="#e5ebce" stroke="#faf8ed" stroke-width="1.4"><title>(188, 85) 평지</title></polygon>
+<polygon points="221.0,192.6 209.0,213.4 185.0,213.4 173.0,192.6 185.0,171.8 209.0,171.8" fill="#e5ebce" stroke="#faf8ed" stroke-width="1.4"><title>(188, 86) 평지</title></polygon>
+<polygon points="221.0,234.1 209.0,254.9 185.0,254.9 173.0,234.1 185.0,213.4 209.0,213.4" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(188, 87) 모래</title></polygon>
+<polygon points="221.0,275.7 209.0,296.5 185.0,296.5 173.0,275.7 185.0,254.9 209.0,254.9" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(188, 88) 습지</title></polygon>
+<polygon points="221.0,317.3 209.0,338.1 185.0,338.1 173.0,317.3 185.0,296.5 209.0,296.5" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(188, 89) 습지</title></polygon>
+<polygon points="221.0,358.8 209.0,379.6 185.0,379.6 173.0,358.8 185.0,338.1 209.0,338.1" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(188, 90) 모래</title></polygon>
+<polygon points="221.0,400.4 209.0,421.2 185.0,421.2 173.0,400.4 185.0,379.6 209.0,379.6" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(188, 91) 모래</title></polygon>
+<circle cx="197.0" cy="400.4" r="14" fill="#865439"/>
+<text x="197.0" y="405.4" font-size="15" font-weight="700" fill="white" text-anchor="middle">4</text>
+<polygon points="221.0,442.0 209.0,462.8 185.0,462.8 173.0,442.0 185.0,421.2 209.0,421.2" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(188, 92) 모래</title></polygon>
+<circle cx="197.0" cy="442.0" r="14" fill="#205b4f"/>
+<text x="197.0" y="447.0" font-size="15" font-weight="700" fill="white" text-anchor="middle">1</text>
+<polygon points="221.0,483.6 209.0,504.3 185.0,504.3 173.0,483.6 185.0,462.8 209.0,462.8" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(188, 93) 모래</title></polygon>
+<polygon points="221.0,525.1 209.0,545.9 185.0,545.9 173.0,525.1 185.0,504.3 209.0,504.3" fill="#a7cfd3" stroke="#faf8ed" stroke-width="1.4"><title>(188, 94) 대하</title></polygon>
+<polygon points="221.0,566.7 209.0,587.5 185.0,587.5 173.0,566.7 185.0,545.9 209.0,545.9" fill="#a7cfd3" stroke="#faf8ed" stroke-width="1.4"><title>(188, 95) 대하</title></polygon>
+<text x="233.0" y="105" font-size="12" text-anchor="middle">189</text>
+<polygon points="257.0,130.2 245.0,151.0 221.0,151.0 209.0,130.2 221.0,109.4 245.0,109.4" fill="#e5cfba" stroke="#faf8ed" stroke-width="1.4"><title>(189, 85) 가도</title></polygon>
+<polygon points="257.0,171.8 245.0,192.6 221.0,192.6 209.0,171.8 221.0,151.0 245.0,151.0" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(189, 86) 모래</title></polygon>
+<polygon points="257.0,213.4 245.0,234.1 221.0,234.1 209.0,213.4 221.0,192.6 245.0,192.6" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(189, 87) 모래</title></polygon>
+<polygon points="257.0,254.9 245.0,275.7 221.0,275.7 209.0,254.9 221.0,234.1 245.0,234.1" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(189, 88) 모래</title></polygon>
+<polygon points="257.0,296.5 245.0,317.3 221.0,317.3 209.0,296.5 221.0,275.7 245.0,275.7" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(189, 89) 습지</title></polygon>
+<polygon points="257.0,338.1 245.0,358.8 221.0,358.8 209.0,338.1 221.0,317.3 245.0,317.3" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(189, 90) 습지</title></polygon>
+<polygon points="257.0,379.6 245.0,400.4 221.0,400.4 209.0,379.6 221.0,358.8 245.0,358.8" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(189, 91) 모래</title></polygon>
+<polygon points="257.0,421.2 245.0,442.0 221.0,442.0 209.0,421.2 221.0,400.4 245.0,400.4" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(189, 92) 모래</title></polygon>
+<circle cx="233.0" cy="421.2" r="14" fill="#865439"/>
+<text x="233.0" y="426.2" font-size="15" font-weight="700" fill="white" text-anchor="middle">5</text>
+<polygon points="257.0,462.8 245.0,483.6 221.0,483.6 209.0,462.8 221.0,442.0 245.0,442.0" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(189, 93) 모래</title></polygon>
+<polygon points="257.0,504.3 245.0,525.1 221.0,525.1 209.0,504.3 221.0,483.6 245.0,483.6" fill="#a7cfd3" stroke="#faf8ed" stroke-width="1.4"><title>(189, 94) 대하</title></polygon>
+<polygon points="257.0,545.9 245.0,566.7 221.0,566.7 209.0,545.9 221.0,525.1 245.0,525.1" fill="#a7cfd3" stroke="#faf8ed" stroke-width="1.4"><title>(189, 95) 대하</title></polygon>
+<text x="269.0" y="105" font-size="12" text-anchor="middle">190</text>
+<polygon points="293.0,151.0 281.0,171.8 257.0,171.8 245.0,151.0 257.0,130.2 281.0,130.2" fill="#e5cfba" stroke="#faf8ed" stroke-width="1.4"><title>(190, 85) 가도</title></polygon>
+<polygon points="293.0,192.6 281.0,213.4 257.0,213.4 245.0,192.6 257.0,171.8 281.0,171.8" fill="#e5cfba" stroke="#faf8ed" stroke-width="1.4"><title>(190, 86) 가도</title></polygon>
+<polygon points="293.0,234.1 281.0,254.9 257.0,254.9 245.0,234.1 257.0,213.4 281.0,213.4" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(190, 87) 모래</title></polygon>
+<polygon points="293.0,275.7 281.0,296.5 257.0,296.5 245.0,275.7 257.0,254.9 281.0,254.9" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(190, 88) 모래</title></polygon>
+<polygon points="293.0,317.3 281.0,338.1 257.0,338.1 245.0,317.3 257.0,296.5 281.0,296.5" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(190, 89) 습지</title></polygon>
+<polygon points="293.0,358.8 281.0,379.6 257.0,379.6 245.0,358.8 257.0,338.1 281.0,338.1" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(190, 90) 습지</title></polygon>
+<polygon points="293.0,400.4 281.0,421.2 257.0,421.2 245.0,400.4 257.0,379.6 281.0,379.6" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(190, 91) 모래</title></polygon>
+<polygon points="293.0,442.0 281.0,462.8 257.0,462.8 245.0,442.0 257.0,421.2 281.0,421.2" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(190, 92) 모래</title></polygon>
+<circle cx="269.0" cy="442.0" r="14" fill="#865439"/>
+<text x="269.0" y="447.0" font-size="15" font-weight="700" fill="white" text-anchor="middle">6</text>
+<polygon points="293.0,483.6 281.0,504.3 257.0,504.3 245.0,483.6 257.0,462.8 281.0,462.8" fill="#a7cfd3" stroke="#faf8ed" stroke-width="1.4"><title>(190, 93) 대하</title></polygon>
+<polygon points="293.0,525.1 281.0,545.9 257.0,545.9 245.0,525.1 257.0,504.3 281.0,504.3" fill="#a7cfd3" stroke="#faf8ed" stroke-width="1.4"><title>(190, 94) 대하</title></polygon>
+<polygon points="293.0,566.7 281.0,587.5 257.0,587.5 245.0,566.7 257.0,545.9 281.0,545.9" fill="#a7cfd3" stroke="#faf8ed" stroke-width="1.4"><title>(190, 95) 대하</title></polygon>
+<text x="305.0" y="105" font-size="12" text-anchor="middle">191</text>
+<polygon points="329.0,130.2 317.0,151.0 293.0,151.0 281.0,130.2 293.0,109.4 317.0,109.4" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(191, 85) 모래</title></polygon>
+<polygon points="329.0,171.8 317.0,192.6 293.0,192.6 281.0,171.8 293.0,151.0 317.0,151.0" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(191, 86) 모래</title></polygon>
+<polygon points="329.0,213.4 317.0,234.1 293.0,234.1 281.0,213.4 293.0,192.6 317.0,192.6" fill="#e5cfba" stroke="#faf8ed" stroke-width="1.4"><title>(191, 87) 가도</title></polygon>
+<polygon points="329.0,254.9 317.0,275.7 293.0,275.7 281.0,254.9 293.0,234.1 317.0,234.1" fill="#efe0bd" stroke="#faf8ed" stroke-width="1.4"><title>(191, 88) 모래</title></polygon>
+<polygon points="329.0,296.5 317.0,317.3 293.0,317.3 281.0,296.5 293.0,275.7 317.0,275.7" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(191, 89) 습지</title></polygon>
+<polygon points="329.0,338.1 317.0,358.8 293.0,358.8 281.0,338.1 293.0,317.3 317.0,317.3" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(191, 90) 습지</title></polygon>
+<polygon points="329.0,379.6 317.0,400.4 293.0,400.4 281.0,379.6 293.0,358.8 317.0,358.8" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(191, 91) 습지</title></polygon>
+<polygon points="329.0,421.2 317.0,442.0 293.0,442.0 281.0,421.2 293.0,400.4 317.0,400.4" fill="#c8d7c6" stroke="#faf8ed" stroke-width="1.4"><title>(191, 92) 습지</title></polygon>
+<polygon points="329.0,462.8 317.0,483.6 293.0,483.6 281.0,462.8 293.0,442.0 317.0,442.0" fill="#a7cfd3" stroke="#faf8ed" stroke-width="1.4"><title>(191, 93) 대하</title></polygon>
+<polygon points="329.0,504.3 317.0,525.1 293.0,525.1 281.0,504.3 293.0,483.6 317.0,483.6" fill="#a7cfd3" stroke="#faf8ed" stroke-width="1.4"><title>(191, 94) 대하</title></polygon>
+<polygon points="329.0,545.9 317.0,566.7 293.0,566.7 281.0,545.9 293.0,525.1 317.0,525.1" fill="#a7cfd3" stroke="#faf8ed" stroke-width="1.4"><title>(191, 95) 대하</title></polygon>
+<text x="20" y="196.6" font-size="11" text-anchor="middle">86</text>
+<text x="20" y="279.7" font-size="11" text-anchor="middle">88</text>
+<text x="20" y="362.8" font-size="11" text-anchor="middle">90</text>
+<text x="20" y="446.0" font-size="11" text-anchor="middle">92</text>
+<text x="20" y="529.1" font-size="11" text-anchor="middle">94</text>
+<path d="M355 100V565" stroke="#d9d8c8"/>
+<text x="383" y="121" font-size="20" font-weight="700">건설</text>
+<text x="384" y="150" font-size="15" fill="#205b4f" font-weight="700">1</text>
+<text x="420" y="150" font-size="15" >투석대</text>
+<text x="500" y="150" font-size="15" >(188, 92)</text>
+<text x="384" y="175" font-size="15" fill="#865439" font-weight="700">2</text>
+<text x="420" y="175" font-size="15" >토성</text>
+<text x="500" y="175" font-size="15" >(186, 92)</text>
+<text x="384" y="200" font-size="15" fill="#865439" font-weight="700">3</text>
+<text x="420" y="200" font-size="15" >토성</text>
+<text x="500" y="200" font-size="15" >(187, 92)</text>
+<text x="384" y="225" font-size="15" fill="#865439" font-weight="700">4</text>
+<text x="420" y="225" font-size="15" >토성</text>
+<text x="500" y="225" font-size="15" >(188, 91)</text>
+<text x="384" y="250" font-size="15" fill="#865439" font-weight="700">5</text>
+<text x="420" y="250" font-size="15" >토성</text>
+<text x="500" y="250" font-size="15" >(189, 92)</text>
+<text x="384" y="275" font-size="15" fill="#865439" font-weight="700">6</text>
+<text x="420" y="275" font-size="15" >토성</text>
+<text x="500" y="275" font-size="15" >(190, 92)</text>
+<text x="384" y="300" font-size="15" fill="#865439" font-weight="700">7</text>
+<text x="420" y="300" font-size="15" >토성</text>
+<text x="500" y="300" font-size="15" >(186, 93)</text>
+<text x="384" y="325" font-size="15" fill="#865439" font-weight="700">8</text>
+<text x="420" y="325" font-size="15" >토성</text>
+<text x="500" y="325" font-size="15" >(187, 94)</text>
+<text x="383" y="373" font-size="20" font-weight="700">건설 메뉴만 비교하는 칸</text>
+<text x="385" y="406" font-size="16" font-weight="700" fill="#394f77">A</text>
+<text x="423" y="406" font-size="15" >(186, 91)</text>
+<text x="532" y="406" font-size="15" >우이 모래 · 투석대에서 2칸</text>
+<text x="385" y="434" font-size="16" font-weight="700" fill="#394f77">B</text>
+<text x="423" y="434" font-size="15" >(185, 91)</text>
+<text x="532" y="434" font-size="15" >우이 모래 · 투석대에서 3칸</text>
+<text x="385" y="462" font-size="16" font-weight="700" fill="#394f77">C</text>
+<text x="423" y="462" font-size="15" >(186, 86)</text>
+<text x="532" y="462" font-size="15" >우이 평지 · 한도 확인</text>
+<text x="385" y="490" font-size="16" font-weight="700" fill="#394f77">D</text>
+<text x="423" y="490" font-size="15" >(187, 86)</text>
+<text x="532" y="490" font-size="15" >하비 평지 · 경계 건너 대조</text>
+<text x="383" y="548" font-size="15" >경로 출발  하비 (185, 82)</text>
+<text x="383" y="573" font-size="15" >경로 목표  우이 거점 (187, 93)</text>
+<text x="30" y="601" font-size="14" >숫자는 이번 실측 순서이며, 홀수 x열은 반 칸 위에 있다.</text>
+</g>
+</svg>
