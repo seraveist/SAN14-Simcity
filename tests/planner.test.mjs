@@ -14,12 +14,12 @@ import {Atlas} from '../docs/js/map.mjs';
 const json=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
 const ref=json('./reference.json'), catalog=json('./support/routes.json'), demo=json('./support/demo.json');
 const world=openWorld(json('../docs/data/world.json'));
-const finder=new Pathfinder(world,json('../docs/data/movement.json'));
-test('공개 지도에서 모든 CE 검산 경로를 탐색과 지형 전환 일수 계산으로 재현',()=>{
+const finder=new Pathfinder(world);
+test('공개 지도에서 모든 CE 검산 경로의 전체 타일 순서를 재현',()=>{
   assert.equal(world.data.cities.length,51);assert.equal(world.data.tiles.length,48400);
   assert.equal(world.data.areas.filter(a=>a.valid).length,343);
   for(const r of [...ref.cases,...catalog.checks]){
-    const s=r.tiles[0],d=r.tiles.at(-1),expected={days:r.days,tiles:r.tiles};
+    const s=r.tiles[0],d=r.tiles.at(-1),expected={tiles:r.tiles};
     assert.deepEqual(finder.search(s,d,finder.blocks(r.plan)),expected);
     assert.deepEqual(finder.route(s,d,r.plan),expected);
   }
@@ -27,7 +27,7 @@ test('공개 지도에서 모든 CE 검산 경로를 탐색과 지형 전환 일
 test('모든 도시에서 임의 타일 이동 및 도시 다섯 쌍의 공유 시설 재탐색',()=>{
   for(const city of world.data.cities){
     const dest=finder.edges[city.center][0],r=finder.route(city.center,dest,[]);
-    assert.deepEqual(r.tiles,[city.center,dest]);assert.equal(r.days,0);
+    assert.deepEqual(r.tiles,[city.center,dest]);
   }
   const pairs=[[23037,22195],[22195,27251],[31691,15468],[2841,11373],[32935,21899]];
   assert.deepEqual(validateRoutes(world.data,pairs),pairs);
@@ -154,11 +154,11 @@ test('임의 타일 삭제 후 지역 수량과 경로를 갱신하고 되돌리
   assert.deepEqual(entries(board),remaining);
   assert.deepEqual(entries(replay(world.data,entries(board))),remaining);
   const calculate=()=>finder.route(23037,22195,entries(board));
-  assert.equal(calculate().days,20);
+  assert.ok(calculate().tiles.includes(selected));
   board.undo();
   assert.deepEqual(entries(board),original);
   assert.equal(board.usage[region],usage);
-  assert.equal(calculate().days,22);
+  assert.deepEqual(calculate().tiles,ref.cases.find(c=>c.name==='토성 3개').tiles);
   board.undo();
   assert.deepEqual(entries(board),original.slice(0,2));
 });

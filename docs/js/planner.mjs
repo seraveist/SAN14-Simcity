@@ -144,7 +144,7 @@ function drawList(){
   const rows=state.lines.map(line=>{
     const row=node('li'),focus=node('button'),remove=node('button','×');
     const name=label(line.from)+' → '+label(line.to);
-    const info=line.pending?'계산 중':line.result?line.result.days+'일 · '+(line.result.tiles.length-1)+'칸':
+    const info=line.pending?'계산 중':line.result?(line.result.tiles.length-1)+'칸':
       line.error?'계산 실패':'도달 불가';
     row.style.setProperty('--route-color',line.color);
     focus.append(node('i',String(line.slot+1)),node('b',name),node('small',info));
@@ -238,8 +238,10 @@ function bind(){
     node('p','드래그로 이동하고 두 손가락이나 휠, ＋·−로 확대하세요. 지도에 키보드 초점을 두면 방향키로 타일을 고르고 Enter로 지정합니다. 경로와 배치는 이 브라우저에 자동 저장됩니다.')]);
 }
 async function start(){
-  const read=async name=>{const r=await fetch('./data/'+name+'.json');if(!r.ok)throw new Error('지도 자료를 읽을 수 없습니다.');return r.json();};
-  const [world,movement]=await Promise.all(['world','movement'].map(read));state.board=openWorld(world);
+  const response=await fetch('./data/world.json');
+  if(!response.ok)throw new Error('지도 자료를 읽을 수 없습니다.');
+  const world=await response.json();
+  state.board=openWorld(world);
   const d=data(),cities=[...d.cities].sort((a,b)=>a.name.localeCompare(b.name,'ko'));
   for(const id of ['originCity','targetCity'])el(id).replaceChildren(...cities.map(c=>new Option(c.name,c.center)));
   el('originCity').value=23037;el('targetCity').value=22195;
@@ -249,7 +251,7 @@ async function start(){
   el('regions').replaceChildren(...d.areas.filter(a=>a.valid).map(a=>new Option(a.name,a.name)));
   try{const stored=localStorage.getItem(storageKey)??localStorage.getItem('san14-simcity:ce-ko-1.0.2-gwangneung-v1:demo');if(stored)loadPlan(JSON.parse(stored));}catch{/* Invalid or unavailable storage. */}
   atlas=new Atlas(el('map'),()=>state,pick,hover,cursor,positionTile,clearSelection);
-  worker=new Worker(new URL('./world-worker.mjs?v=7',import.meta.url),{type:'module'});
+  worker=new Worker(new URL('./world-worker.mjs?v=8',import.meta.url),{type:'module'});
   const fail=msg=>{for(const l of state.lines){l.pending=false;l.error=msg;}drawList();el('prompt').textContent=msg;};
   worker.onerror=()=>fail('계산기를 시작할 수 없습니다. 페이지를 다시 열어 주세요.');
   worker.onmessage=({data:reply})=>{
@@ -258,6 +260,6 @@ async function start(){
     reply.results.forEach((result,i)=>Object.assign(state.lines[i],{result,pending:false}));
     drawList();
   };
-  worker.postMessage({world,movement});bind();atlas.fit([0,48399]);recalculate();
+  worker.postMessage({world});bind();atlas.fit([0,48399]);recalculate();
 }
 start().catch(err=>{el('prompt').textContent='지도를 열 수 없습니다. '+err.message;});

@@ -1,11 +1,11 @@
 import {openWorld} from './world.mjs?v=7';
-import {Pathfinder} from './search.mjs?v=7';
+import {Pathfinder} from './search.mjs?v=8';
 
 let finder;
 self.onmessage=({data})=>{
   try {
     if(data.world){
-      finder=new Pathfinder(openWorld(data.world),data.movement);
+      finder=new Pathfinder(openWorld(data.world));
       return;
     }
     const results=data.routes.map(([from,to])=>finder.route(from,to,data.plan,data.removedWalls));
