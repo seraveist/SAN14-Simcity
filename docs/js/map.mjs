@@ -24,7 +24,7 @@ export function drawRestriction(g,x,y,reason,radius){
 }
 
 export class Atlas {
-  constructor(canvas,state,onPick,onHover,onCursor=onPick,onDraw=()=>{}) {
+  constructor(canvas,state,onPick,onHover,onCursor=onPick,onDraw=()=>{},onPanStart=()=>{}) {
     this.c=canvas;this.ctx=canvas.getContext('2d');this.state=state;this.onPick=onPick;this.onHover=onHover;
     this.s=17;this.cx=195;this.cy=111;this.drag=null;this.frame=0;this.onDraw=onDraw;
     new ResizeObserver(()=>this.render()).observe(canvas);
@@ -35,6 +35,7 @@ export class Atlas {
     canvas.addEventListener('pointermove',e=>{
       const d=this.drag;
       if(d && (d.moved||Math.hypot(e.clientX-d.x,e.clientY-d.y)>4)){
+        if(!d.moved)onPanStart();
         d.moved=true;this.cx=d.cx-(e.clientX-d.x)/(this.s*pitch);this.cy=d.cy-(e.clientY-d.y)/this.s;this.clamp();this.render();
       }else this.onHover(this.pickAt(e.offsetX,e.offsetY));
     });
