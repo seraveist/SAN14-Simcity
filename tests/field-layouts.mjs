@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {openWorld, validateRoutes} from '../docs/js/world.mjs';
 import {entries, replay, W} from '../docs/js/data.mjs';
-import {distance, Pathfinder} from '../docs/js/search.mjs';
+import {distance, neighbors, Pathfinder} from '../docs/js/search.mjs';
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const data = openWorld(read('../docs/data/world.json')).data;
@@ -106,12 +106,18 @@ test('우이 출진선 판독 자료는 두 시점 모두 인접 칸으로 연�
   assert.ok(afterTiles.every(t => !blocked.has(t)));
 });
 
+test('공사 부대 표식이 사라진 우이 화면도 같은 아홉 지점에서 경로가 꺾인다', () => {
+  const directions = afterTiles.slice(1).map((next, i) => neighbors(afterTiles[i]).indexOf(next));
+  const turns = afterTiles.slice(1, -1).filter((_, i) => directions[i] !== directions[i + 1]);
+  assert.deepEqual(turns, wuyiObserved.repeatAfter.turns.map(([x, y]) => tile(x, y)));
+});
+
 test('하비 → 우이 건설 전 인게임 출진선 전체 12칸 일치', () => {
   assert.deepEqual(finder.route(wuyiStart, wuyiGoal, []).tiles, beforeTiles);
 });
 
 test('하비 → 우이 시설 8개 배치 후 인게임 출진선 21칸과 대조', {
-  todo: 'CE 화면의 두 분기와 v0.1 경로가 다르다. 부대 위치·진형·기동력을 통제한 비교가 필요하다.',
+  todo: '공사 부대 표식이 없는 후속 화면에서도 두 분기가 다르다. 진형·선박에 따른 지형 비용을 추가 검산한다.',
 }, () => {
   assert.deepEqual(finder.route(wuyiStart, wuyiGoal, wuyi.plan).tiles, afterTiles);
 });
