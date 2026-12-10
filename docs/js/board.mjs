@@ -15,6 +15,7 @@ export class Board {
   }
   rebuild() {
     this.revision=(this.revision||0)+1;
+    this.constructionCache=[];
     const {tiles,areas,facilities,builders}=this.data;
     this.usage=this.baseUsage.slice();
     this.kind=Uint8Array.from(tiles,t=>t[3]); this.owner=Uint8Array.from(tiles,t=>t[4]);
@@ -43,7 +44,7 @@ export class Board {
       }
     }
   }
-  mask(t,k,w) {
+  mask(t,k,w=0) {
     const d=this.data,[terrain,area,owner,,,scenery]=d.tiles[t];
     const b=d.builders[w], f=d.facilities[k], a=d.areas[area], old=this.kind[t];
     let m=0;
@@ -58,7 +59,22 @@ export class Board {
     if(this.spacing[t] & (f.category===2 ? 3 : 1))m|=256;
     return m;
   }
-  add(tile,kind,who) {
+  // Public map: the player builds every facility. Only flag spacing when
+  // removing that restriction would actually make a facility available.
+  constructionAt(tile) {
+    if(this.constructionCache[tile])return this.constructionCache[tile];
+    const allowed=[];
+    let restriction=null;
+    for(let kind=3;kind<=17;kind++){
+      const mask=this.mask(tile,kind);
+      if(mask===0)allowed.push(kind);
+      else if(mask&32){restriction='cap';break;}
+      else if(mask===256)restriction='spacing';
+    }
+    if(!allowed.length && !restriction)restriction='other';
+    return this.constructionCache[tile]={allowed,restriction};
+  }
+  add(tile,kind,who=0) {
     if(this.mask(tile,kind,who))throw new Error('건설 불가');
     this.plan.push({tile,kind,who,force:this.data.builders[who].force});
     this.history.push({type:'add'});

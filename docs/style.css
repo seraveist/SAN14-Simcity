@@ -263,8 +263,11 @@ main {
   transform:rotate(45deg);
 }
 #layerKey {
-  font-size:11px;
-  color:var(--muted);
+  flex-wrap:wrap;
+}
+#layerKey canvas {
+  width:14px;
+  height:14px;
 }
 .jump {
   gap:6px;
@@ -621,15 +624,7 @@ dialog ol {
 #removeFacility { grid-column:1/-1; }
 #buildMenu { width:220px; max-width:100%; }
 #backTile { background:none; border:0; padding:5px 2px; }
-#quota,.builder-field,#blockedFacilities small { color:var(--muted); }
-.builder-field { display:flex; gap:8px; align-items:center; margin:4px 0; }
-.builder-field select { flex:1; min-width:0; }
-#blockedGroup { margin-top:8px; }
-#blockedGroup summary { cursor:pointer; padding:5px 0; }
-#blockedFacilities { margin:2px 0; padding:0; list-style:none; }
-#blockedFacilities li { display:grid; gap:2px; padding:5px 0; border-top:1px solid var(--line); }
-#blockedFacilities small { font-size:11px; }
-#layerKey label { display:inline-flex; align-items:center; gap:4px; }
+#quota { color:var(--muted); }
 .bottom { justify-content:flex-end; text-align:right; }
 .chainkey { background:#472c86; }
 #removeFacility:not(:disabled) { color:#853e2b; border-color:#b97867; }
