@@ -7,7 +7,7 @@ import {createRequire} from 'node:module';
 import {Board} from '../docs/js/board.mjs';
 import {exampleBoard,entries,matchCase,replay,reasons} from '../docs/js/data.mjs';
 import {loadFixture,route} from './support/route.mjs';
-import {openWorld,validateRoutes,cityAt,defaultBuilder} from '../docs/js/world.mjs';
+import {openWorld,validateRoutes,cityAt} from '../docs/js/world.mjs';
 import {Pathfinder,distance} from '../docs/js/search.mjs';
 import {Atlas} from '../docs/js/map.mjs';
 const json=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
@@ -19,7 +19,7 @@ test('공개 지도에서 모든 CE 검산 경로를 탐색과 지형 전환 일
   assert.equal(world.data.areas.filter(a=>a.valid).length,343);
   for(const r of [...ref.cases,...catalog.checks]){
     const s=r.tiles[0],d=r.tiles.at(-1),expected={days:r.days,tiles:r.tiles};
-    assert.deepEqual(finder.search(s,d,finder.blocks(r.plan,s)),expected);
+    assert.deepEqual(finder.search(s,d,finder.blocks(r.plan)),expected);
     assert.deepEqual(finder.route(s,d,r.plan),expected);
   }
 });
@@ -33,8 +33,8 @@ test('모든 도시에서 임의 타일 이동 및 도시 다섯 쌍의 공유 �
   assert.throws(()=>validateRoutes(world.data,[...pairs,[22195,23290]]));assert.throws(()=>validateRoutes(world.data,[[1,100]]));
   assert.throws(()=>validateRoutes(world.data,[pairs[0],pairs[0]]));assert.throws(()=>validateRoutes(world.data,[[22195,22195]]));
   const routes=pairs.map(([a,b])=>finder.route(a,b,[]));
-  const tile=routes[2].tiles.find(t=>cityAt(world.data,t)===null && !world.mask(t,9,defaultBuilder));
-  const plan=[[tile,9,defaultBuilder]];
+  const tile=routes[2].tiles.find(t=>cityAt(world.data,t)===null && !world.mask(t,9));
+  const plan=[[tile,9]];
   assert.ok(routes[2].tiles.includes(tile));assert.ok(tile);
   const again=pairs.map(([a,b])=>finder.route(a,b,plan));
   for(const [i,r] of again.entries()){
@@ -43,31 +43,38 @@ test('모든 도시에서 임의 타일 이동 및 도시 다섯 쌍의 공유 �
     if(!routes[i].tiles.includes(tile))assert.deepEqual(r.tiles,routes[i].tiles);
   }
   assert.deepEqual(finder.route(...pairs[2],[]),routes[2]);
-  const own=world.data.builders.findIndex(b=>b.city==='성도');
-  assert.deepEqual(finder.route(...pairs[2],[[tile,9,own]]),routes[2]);
+  assert.deepEqual(world.data.builders.map(b=>b.name),['플레이어']);
+  const legacy=replay(world.data,[[tile,9,51]]);
+  assert.deepEqual(entries(legacy),plan);
+  assert.deepEqual(finder.route(...pairs[2],entries(legacy)),again[2]);
   assert.equal(finder.route(31691,tile,plan),null);
 });
-test('건설 목록의 불가 사유와 실제 배치 판정이 일치한다',()=>{
+test('해염 숲과 강도 망루 인접 칸의 건설 목록·간격·한도 표시가 실제 배치와 일치한다',()=>{
   const b=replay(world.data,[]);
   const near=22629,area=b.data.tiles[near][1];
-  b.add(22630,5,defaultBuilder);
-  assert.match(reasons(b,near,5,defaultBuilder).join(' '),/망루.*칸 이내 제한/);
-  assert.deepEqual(reasons(b,near,9,defaultBuilder),[]);
-  assert.ok(reasons(b,near,16,defaultBuilder).some(reason=>reason.includes('건설 불가')));
+  const forest=142*220+205;
+  assert.deepEqual(b.constructionAt(forest),{allowed:[],restriction:'other'});
+  assert.ok(b.constructionAt(near).allowed.includes(5));
+  b.add(22630,5);
+  assert.deepEqual(b.constructionAt(near),{allowed:[9,10,11,12,14],restriction:'spacing'});
+  assert.match(reasons(b,near,5,0).join(' '),/망루.*칸 이내 제한/);
+  assert.deepEqual(reasons(b,near,9,0),[]);
+  assert.ok(reasons(b,near,16,0).some(reason=>reason.includes('건설 불가')));
   for(let tile=0;tile<b.data.tiles.length&&b.usage[area]<b.data.areas[area].cap;tile++){
-    if(tile!==near&&b.data.tiles[tile][1]===area&&!b.mask(tile,9,defaultBuilder))b.add(tile,9,defaultBuilder);
+    if(tile!==near&&b.data.tiles[tile][1]===area&&!b.mask(tile,9))b.add(tile,9);
   }
   assert.equal(b.usage[area],b.data.areas[area].cap);
+  assert.deepEqual(b.constructionAt(near),{allowed:[],restriction:'cap'});
   for(let kind=3;kind<=17;kind++){
-    assert.ok(reasons(b,near,kind,defaultBuilder).some(reason=>reason.includes('지역 한도')));
-    assert.throws(()=>b.add(near,kind,defaultBuilder));
+    assert.ok(reasons(b,near,kind,0).some(reason=>reason.includes('지역 한도')));
+    assert.throws(()=>b.add(near,kind));
   }
 });
 test('일반 출발 타일과 성곽 출발 타일을 그대로 계산하고 막힌 출발 타일을 판정한다',()=>{
   const start=22630, end=22410;
   assert.deepEqual(validateRoutes(world.data,[[start,end]]),[[start,end]]);
   assert.deepEqual(finder.route(start,end,[]).tiles,[start,end]);
-  assert.equal(finder.route(start,end,[[start,9,defaultBuilder]]),null);
+  assert.equal(finder.route(start,end,[[start,9]]),null);
   const rampart=world.data.tiles.findIndex((cell,t)=>cityAt(world.data,t)===23037&&t!==23037);
   assert.equal(finder.route(rampart,22195,[]).tiles[0],rampart);
 });
@@ -93,14 +100,14 @@ test('예제 밖의 조합은 예제 경로를 재활용하지 않고 저장 배
   assert.throws(()=>replay(b.data,[p[0],p[0]]));assert.throws(()=>replay(b.data,[[48400,9,0]]));
 });
 test('임의 타일 삭제 후 지역 수량과 경로를 갱신하고 되돌리면 원래 배치 순서로 복원한다',()=>{
-  const original=[[22410,9,defaultBuilder],[22630,9,defaultBuilder],[22850,9,defaultBuilder]];
+  const original=[[22410,9],[22630,9],[22850,9]];
   const board=replay(world.data,original);
   const selected=22630, region=world.data.tiles[selected][1], usage=board.usage[region];
   assert.equal(board.remove(world.data.cities[0].center),false);
   assert.equal(board.remove(selected),true);
   assert.equal(board.remove(selected),false);
   assert.equal(board.usage[region],usage-1);
-  assert.equal(board.mask(selected,9,defaultBuilder),0);
+  assert.equal(board.mask(selected,9),0);
   const remaining=[original[0],original[2]];
   assert.deepEqual(entries(board),remaining);
   assert.deepEqual(entries(replay(world.data,entries(board))),remaining);
@@ -115,14 +122,14 @@ test('임의 타일 삭제 후 지역 수량과 경로를 갱신하고 되돌리
 });
 test('교체된 함정 타일을 삭제하고 되돌리면 중간에 배치한 다른 시설도 순서를 유지한다',()=>{
   const tile=22630, region=world.data.tiles[tile][1];
-  const original=[[tile,11,defaultBuilder],[22410,9,defaultBuilder],[tile,5,defaultBuilder]];
+  const original=[[tile,11],[22410,9],[tile,5]];
   const board=replay(world.data,original);
   const spacing=board.spacing.slice();
   board.remove(tile);
   assert.deepEqual(entries(board),[original[1]]);
   assert.equal(board.usage[region],board.baseUsage[region]);
   assert.deepEqual(board.spacing,world.spacing);
-  board.add(tile,9,defaultBuilder);
+  board.add(tile,9);
   board.undo();
   board.undo();
   assert.deepEqual(entries(board),original);
@@ -142,8 +149,8 @@ test('기본 토성 삭제·재배치·복원과 구버전 저장 호환',()=>{
     assert.ok(finder.route(23037,22195,[],removed));
     const loaded=replay(world.data,entries(b),removed);
     assert.equal(loaded.kind[tile],0);
-    if(!loaded.mask(tile,9,defaultBuilder)){
-      loaded.add(tile,9,defaultBuilder);
+    if(!loaded.mask(tile,9)){
+      loaded.add(tile,9);
       assert.equal(finder.route(from,tile,entries(loaded),removed),null);
       assert.equal(replay(world.data,entries(loaded),removed).kind[tile],9);
       loaded.undo();
@@ -153,6 +160,12 @@ test('기본 토성 삭제·재배치·복원과 구버전 저장 호환',()=>{
     assert.throws(()=>replay(world.data,[],[tile,tile]));
   }
   assert.throws(()=>replay(world.data,[],[world.data.cities[0].center]));
+  const saved=[[22630,5,3],[22629,9,51]];
+  const restored=replay(world.data,saved,[22180]);
+  assert.deepEqual(entries(restored),[[22630,5],[22629,9]]);
+  assert.deepEqual([...restored.removedWalls],[22180]);
+  assert.deepEqual(restored.plan.map(p=>p.who),[0,0]);
+  assert.throws(()=>replay(world.data,[[22630,5,52]]));
 });
 test('시설 위에 도시 이름이 겹쳐도 시설 타일을 선택한다',()=>{
   const tile=world.data.referenceWalls[0], city=world.data.cities[0].center;

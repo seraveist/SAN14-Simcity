@@ -1,5 +1,5 @@
-import {W,size} from './data.mjs';
-import {cityAt,passable} from './world.mjs';
+import {W,size} from './data.mjs?v=4';
+import {cityAt,passable} from './world.mjs?v=4';
 
 // Search costs and twelfths of a day measured separately in CE's march preview.
 const standard = {
@@ -51,18 +51,17 @@ export class Pathfinder {
   constructor(board,movement){
     this.data=board.data;
     this.edges=Array.from({length:size},(_,t)=>passable(this.data,t)?neighbors(t).filter(n=>passable(this.data,n)):[]);
-    this.cityForce=new Map(this.data.cities.map(c=>[c.center,this.data.builders.find(b=>b.city===c.name).force]));
     this.fixed=new Set();
     this.data.tiles.forEach((tile,i)=>{if(tile[3]>2)this.fixed.add(i);});
     this.movement=movement;
     this.terrainIndex=new Map(movement.terrain.map((t,i)=>[t,i]));
   }
-  blocks(plan,src,removedWalls=[]) {
-    const cells=new Set(this.fixed), force=this.cityForce.get(cityAt(this.data,src));
+  blocks(plan,removedWalls=[]) {
+    const cells=new Set(this.fixed);
     for(const tile of removedWalls)cells.delete(tile);
-    for(const [tile,kind,who] of plan){
+    for(const [tile,kind] of plan){
       const category=this.data.facilities[kind].category;
-      if((category===2 || category===3) && this.data.builders[who].force!==force) cells.add(tile);
+      if(category===2 || category===3)cells.add(tile);
     }
     return cells;
   }
@@ -100,6 +99,6 @@ export class Pathfinder {
     return null;
   }
   route(src,dst,plan,removedWalls=[]) {
-    return this.search(src,dst,this.blocks(plan,src,removedWalls));
+    return this.search(src,dst,this.blocks(plan,removedWalls));
   }
 }

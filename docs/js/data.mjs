@@ -1,4 +1,4 @@
-import {Board} from './board.mjs';
+import {Board} from './board.mjs?v=4';
 
 export const W=220, size=W*W;
 export const byId=id=>document.getElementById(id);
@@ -32,13 +32,20 @@ export function replay(data,entries,removedWalls=[]) {
     if(!Number.isInteger(tile)||!b.remove(tile))throw new Error('삭제한 기본 토성 좌표를 확인하세요.');
   }
   entries.forEach((p,i)=>{
-    if(!Array.isArray(p)||p.length!==3||!p.every(Number.isInteger)||p[0]<0||p[0]>=size||
-       p[1]<3||p[1]>17||p[2]<0||p[2]>=data.builders.length||b.mask(...p))throw new Error((i+1)+'번째 시설을 배치할 수 없습니다.');
-    b.add(...p);
+    const invalid=()=>new Error((i+1)+'번째 시설을 배치할 수 없습니다.');
+    if(!Array.isArray(p)||!p.every(Number.isInteger))throw invalid();
+    const [tile,kind,owner]=p;
+    // Older public plans stored one of the city builders or the common defender.
+    const ownerCount=data.publicWorld?data.cities.length+1:data.builders.length;
+    if(!(data.publicWorld && p.length===2) && !(p.length===3 && owner>=0 && owner<ownerCount))throw invalid();
+    if(tile<0||tile>=size||kind<3||kind>17)throw invalid();
+    const who=data.publicWorld?0:owner;
+    if(b.mask(tile,kind,who))throw invalid();
+    b.add(tile,kind,who);
   });
   return b;
 }
-export const entries=b=>b.plan.map(({tile,kind,who})=>[tile,kind,who]);
+export const entries=b=>b.plan.map(({tile,kind,who})=>b.data.publicWorld?[tile,kind]:[tile,kind,who]);
 export function matchCase(cases,name,plan) {
   const key=p=>JSON.stringify(p);
   return cases.find(c=>c.route===name && key(c.plan)===key(plan));

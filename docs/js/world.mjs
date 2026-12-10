@@ -1,9 +1,8 @@
-import {Board} from './board.mjs';
-import {W, size} from './data.mjs';
+import {Board} from './board.mjs?v=4';
+import {W, size} from './data.mjs?v=4';
 
 export const maxRoutes = 5;
 export const colors = ['#924614','#176977','#643f98','#a02b52','#32652e'];
-export const defaultBuilder = 3;
 export function openWorld(source) {
   const areas = Array.from({length:501}, () => ({name:'지역 밖', valid:false, center:0, cap:0}));
   for (const [id,name,center,cap] of source.regions) areas[id] = {name,center,cap,valid:true};
@@ -15,10 +14,7 @@ export function openWorld(source) {
   for (const [tile,kind] of source.landmarks) tiles[tile][3] = kind;
   for (const tile of source.referenceWalls) tiles[tile][3] = 9;
   const cities = areas.filter(a => a.valid && tiles[a.center][3] === 1);
-  const initial = ['광릉','수춘','건업'];
-  const builder = (city,force) => ({name:city,city,force,allowed:Array(18).fill(true),relations:Array(256).fill(true)});
-  const builders = [...initial.map((c,i)=>builder(c,i+1)),builder('공통 방어 측',0),
-    ...cities.filter(c=>!initial.includes(c.name)).map((c,i)=>builder(c.name,i+4))];
+  const builders = [{name:'플레이어',force:0,allowed:Array(18).fill(true),relations:Array(256).fill(true)}];
   return new Board({publicWorld:true,areas,tiles,builders,cities,referenceWalls:source.referenceWalls,facilities:source.facilities,
     terrain_names:source.terrain,bounds:[0,0,W-1,W-1]});
 }

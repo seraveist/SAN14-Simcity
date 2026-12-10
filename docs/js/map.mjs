@@ -1,8 +1,27 @@
-import {W,tileXY} from './data.mjs';
+import {W,tileXY} from './data.mjs?v=4';
 
 const pitch=Math.sqrt(3)/2,dirs=Array.from({length:6},(_,i)=>[Math.cos(i*Math.PI/3),Math.sin(i*Math.PI/3)]);
 const land=['#d5d9c7','#e1dfbf','#cfb489','#e3cba0','#b9c9a9','#a6b998','#99ae91','#b0bea0','#b5b89b','#a8ae93','#9b9e89','#bba082','#abc9c4','#92b9bc','#a1c4c5','#bbae93','#ad9e86','#aba38d','#99b5a5','#9da28e','#a5a28f','#91b4b9','#c7c9b8','#c7c9b8','#82adb3'];
 const water=new Set([12,13,14,21,24]),hills=new Set([8,9,10,11,19,20]);
+const restrictionColors={
+  spacing:{tile:'#d6b998',ink:'#85613c'},
+  cap:{tile:'#ca9f92',ink:'#934e40'},
+  other:{tile:'#c8cdc1',ink:'#667560'}
+};
+
+export function drawRestriction(g,x,y,reason,radius){
+  const ink=restrictionColors[reason].ink;
+  g.beginPath();
+  if(reason==='other'){
+    g.fillStyle=ink;
+    g.arc(x,y,radius*.45,0,Math.PI*2);g.fill();
+    return;
+  }
+  g.strokeStyle=ink;g.lineWidth=radius*.5;g.lineCap='round';
+  g.moveTo(x-radius,y+radius);g.lineTo(x+radius,y-radius);
+  if(reason==='cap'){g.moveTo(x-radius,y-radius);g.lineTo(x+radius,y+radius);}
+  g.stroke();
+}
 
 export class Atlas {
   constructor(canvas,state,onPick,onHover,onCursor=onPick,onDraw=()=>{}) {
@@ -79,7 +98,7 @@ export class Atlas {
   }
   render(){if(!this.frame)this.frame=requestAnimationFrame(()=>{this.frame=0;this.draw();});}
   draw(){
-    const {board,selected,overlay,kind,who,lines,origin,active}=this.state();if(!board)return;
+    const {board,selected,overlay,lines,origin,active}=this.state();if(!board)return;
     const c=this.c,g=this.ctx,w=c.clientWidth,h=c.clientHeight,dpr=Math.min(2,devicePixelRatio||1),s=this.s;
     if(!w||!h)return;if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
     g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);g.fillStyle='#d6d9c9';g.fillRect(0,0,w,h);
@@ -89,14 +108,14 @@ export class Atlas {
     const y0=Math.max(0,Math.floor(this.cy-h/(2*s))-1),y1=Math.min(219,Math.ceil(this.cy+h/(2*s))+1);
     const overview=board.data.publicWorld&&s<8;
     if(overview){
-      const key=[overlay,overlay?kind:0,overlay?who:0,overlay?board.revision:0].join('/');
+      const key=overlay?board.revision:0;
       if(this.backKey!==key||this.backBoard!==board){
         const img=document.createElement('canvas');img.width=Math.ceil(W*pitch*5)+5;img.height=W*5+5;
         const bg=img.getContext('2d');
         board.data.tiles.forEach((tile,t)=>{
           const x=t%W,y=Math.floor(t/W),px=2.5+x*pitch*5,py=2.5+(y-.5*(x%2))*5;
-          const m=overlay&&tile[1]?board.mask(t,kind,who):0;
-          bg.fillStyle=!tile[1]?'#c9d1c7':m&32?'#ca9f92':m&256?'#d6b998':m?'#c8cdc1':land[tile[0]]||'#c8cfbd';
+          const reason=overlay&&tile[1]?board.constructionAt(t).restriction:null;
+          bg.fillStyle=!tile[1]?'#c9d1c7':reason?restrictionColors[reason].tile:land[tile[0]]||'#c8cfbd';
           bg.beginPath();for(let i=0;i<6;i++){const [dx,dy]=dirs[i],xx=px+dx*3.12,yy=py+dy*3.12;if(i)bg.lineTo(xx,yy);else bg.moveTo(xx,yy);}bg.closePath();bg.fill();
         });
         this.backKey=key;this.backBoard=board;this.back=img;
@@ -110,11 +129,11 @@ export class Atlas {
       const t=y*W+x,rec=board.data.tiles[t],terrain=rec[0],area=board.data.areas[rec[1]];
       if(!terrain)continue;
       const [px,py]=this.pixel(t),noise=((x*71+y*19+x*y*3)%17)/17;
-      const mask=overlay?board.mask(t,kind,who):0;
-      g.fillStyle=board.data.publicWorld&&!rec[1]?'#c9d1c7':mask&32?'#ca9f92':mask&256?'#d6b998':mask?'#c8cdc1':(land[terrain]||'#c8cfbd');
+      const reason=overlay&&rec[1]?board.constructionAt(t).restriction:null;
+      g.fillStyle=board.data.publicWorld&&!rec[1]?'#c9d1c7':reason?restrictionColors[reason].tile:(land[terrain]||'#c8cfbd');
       hex(px,py);g.fill();g.lineWidth=.55;g.strokeStyle='#62755735';g.stroke();
-      if(overlay&&mask&&s>=12){g.strokeStyle=mask&32?'#aa6859':mask&256?'#a37550':'#8f9a89';g.lineWidth=1;
-        g.beginPath();if(mask&256||mask&32){g.moveTo(px-2,py+2);g.lineTo(px+2,py-2);if(mask&32){g.moveTo(px-2,py-2);g.lineTo(px+2,py+2);}}else{g.moveTo(px-.6,py);g.lineTo(px+.6,py);}g.stroke();
+      if(reason&&s>=12){
+        drawRestriction(g,px,py,reason,2.4);
       }else if(s>=10&&noise>.38){
         g.strokeStyle=water.has(terrain)?'#63949466':'#65785166';g.lineWidth=.75;g.beginPath();
         if(water.has(terrain)){g.moveTo(px-r*.45,py+1);g.quadraticCurveTo(px-r*.16,py-1,px,py+.6);g.quadraticCurveTo(px+r*.22,py+1.6,px+r*.46,py-.2);}
