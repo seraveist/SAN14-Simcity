@@ -9,6 +9,7 @@ export class Board {
       if([2,3,4].includes(data.facilities[t[3]].category))this.baseUsage[t[1]]++;
     }
     this.plan=[];
+    this.removedWalls=new Set();
     this.history=[];
     this.rebuild();
   }
@@ -17,6 +18,12 @@ export class Board {
     const {tiles,areas,facilities,builders}=this.data;
     this.usage=this.baseUsage.slice();
     this.kind=Uint8Array.from(tiles,t=>t[3]); this.owner=Uint8Array.from(tiles,t=>t[4]);
+    for(const tile of this.removedWalls){
+      this.kind[tile]=0;
+      this.owner[tile]=0;
+      this.usage[tiles[tile][1]]--;
+    }
+    this.existingUsage=this.usage.slice();
     for (const {tile,kind,who} of this.plan) {
       if(!this.kind[tile]) this.usage[tiles[tile][1]]++;
       this.kind[tile]=kind; this.owner[tile]=builders[who].force;
@@ -63,9 +70,13 @@ export class Board {
     this.plan.forEach((placement,index)=>{
       if(placement.tile===tile) removed.push({placement,index});
     });
-    if(!removed.length)return false;
-    this.plan=this.plan.filter(placement=>placement.tile!==tile);
-    this.history.push({type:'remove',removed});
+    if(removed.length){
+      this.plan=this.plan.filter(placement=>placement.tile!==tile);
+      this.history.push({type:'remove',removed});
+    }else if(this.kind[tile]===9 && this.data.referenceWalls?.includes(tile)){
+      this.removedWalls.add(tile);
+      this.history.push({type:'removeWall',tile});
+    }else return false;
     this.rebuild();
     return true;
   }
@@ -73,6 +84,7 @@ export class Board {
     const action=this.history.pop();
     if(!action)return;
     if(action.type==='add')this.plan.pop();
+    else if(action.type==='removeWall')this.removedWalls.delete(action.tile);
     else for(const {placement,index} of action.removed)this.plan.splice(index,0,placement);
     this.rebuild();
   }

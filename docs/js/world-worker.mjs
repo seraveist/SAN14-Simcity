@@ -16,7 +16,8 @@ self.onmessage=({data})=>{
         bases.set(key,finder.route(from,to,[]));
       }
       const base=bases.get(key);
-      return {base,result:data.plan.length?finder.route(from,to,data.plan):base};
+      const removedWalls=data.removedWalls??[];
+      return {base,result:data.plan.length||removedWalls.length?finder.route(from,to,data.plan,removedWalls):base};
     });
     postMessage({revision:data.revision,results});
   } catch(error){postMessage({revision:data.revision,error:error.message});}
