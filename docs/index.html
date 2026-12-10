@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#203c36"><title>삼국지14 건설 지도</title>
-<link rel="icon" href="./seal.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=4">
+<link rel="icon" href="./seal.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=6">
 </head>
 <body>
 <header class="mast"><div class="mast-inner">
@@ -14,32 +14,32 @@
 <section class="workspace" aria-label="출진과 시설 배치">
 <section class="atlas">
   <div class="atlas-head"><div class="map-title"><span>작전 지도</span><h2>전국 지형도</h2></div>
-    <div class="switch"><button id="terrainLayer" aria-pressed="true">지형</button><button id="buildLayer" aria-pressed="false">건설 제한</button></div>
+    <div class="jump"><label for="region">지역 찾기</label><input id="region" list="regions" placeholder="지역명 입력" autocomplete="off"><datalist id="regions"></datalist><button id="jump">이동</button></div>
   </div>
   <div class="map-wrap" id="mapWrap">
     <canvas id="map" tabindex="0" aria-label="육각 지도. 타일을 선택해 경로를 시작하거나 시설을 건설할 수 있습니다. 방향키로 이동하고 Enter로 선택하세요."></canvas>
     <div id="tilePopup" class="tile-popup" role="dialog" aria-labelledby="popupTile" hidden>
       <div class="row"><b id="popupTile"></b><button id="closeTile" aria-label="타일 편집 닫기">✕</button></div>
+      <p id="quota"></p>
       <div id="tileActions">
         <button id="startRoute">경로 시작</button><button id="openBuild">건설</button>
         <button id="removeFacility" hidden>시설 삭제</button>
       </div>
       <div id="buildMenu" hidden>
-        <div class="row"><button id="backTile" aria-label="타일 메뉴로 돌아가기">‹ 뒤로</button><small id="quota"></small></div>
+        <button id="backTile" aria-label="타일 메뉴로 돌아가기">‹ 뒤로</button>
         <div id="allowedFacilities" class="facility-list" aria-label="건설 가능 시설"></div>
       </div>
     </div>
     <div class="map-prompt"><span id="prompt">지도에서 타일을 선택하세요</span><button id="cancel" hidden>취소</button></div><span class="north" aria-hidden="true">N<i></i></span>
     <div class="map-tools"><button id="zoomIn" aria-label="지도 확대">＋</button><button id="zoomOut" aria-label="지도 축소">−</button><button id="fit" aria-label="전국 보기" title="전국 보기">⌖</button></div>
-    <output class="map-tip" id="hover">타일을 선택하세요</output>
+    <output class="map-tip" id="hover" hidden></output>
   </div>
   <div class="map-footer"><div class="legend"><span><i class="pathkey"></i>계획 경로</span><span><i class="buildkey"></i>가상 시설</span><span><i class="buildkey chainkey"></i>철쇄</span></div>
-  <div class="legend" id="layerKey" role="group" aria-label="건설 제한 범례" hidden>
-    <span><canvas data-reason="spacing" width="28" height="28" aria-hidden="true"></canvas>시설 간격 제한</span>
-    <span><canvas data-reason="cap" width="28" height="28" aria-hidden="true"></canvas>지역 한도 소진</span>
-    <span><canvas data-reason="other" width="28" height="28" aria-hidden="true"></canvas>기타 건설 불가</span>
-  </div>
-  <div class="jump"><label for="region">지역 찾기</label><input id="region" list="regions" placeholder="지역명 입력" autocomplete="off"><datalist id="regions"></datalist><button id="jump">이동</button></div></div>
+  <div class="legend" id="layerKey" role="group" aria-label="건설 제한 범례">
+    <span><canvas data-reason="spacing" width="28" height="28" aria-hidden="true"></canvas>일부 시설 제한</span>
+    <span><canvas data-reason="other" width="28" height="28" aria-hidden="true"></canvas>건설 불가</span>
+    <span><canvas data-reason="cap" width="28" height="28" aria-hidden="true"></canvas>지역 한도 도달</span>
+  </div></div>
 </section>
 <aside class="panel">
   <section class="panel-block route-block">
@@ -57,5 +57,5 @@
 </main>
 <dialog id="dialog"><div class="row"><h2 id="dialogTitle"></h2><button id="close" aria-label="닫기">✕</button></div><div id="dialogBody"></div></dialog>
 <input type="file" id="planFile" accept=".json,application/json" hidden>
-<script type="module" src="./js/planner.mjs?v=5"></script>
+<script type="module" src="./js/planner.mjs?v=6"></script>
 </body></html>
