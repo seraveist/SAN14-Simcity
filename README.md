@@ -16,6 +16,7 @@
 
 ## 자료
 
+- [v0.1 실전 자료 검증 · 국내·중국 스크린샷과 불러올 수 있는 배치 5종](planning/v0.1-field-validation.md)
 - [새 채팅에서 이어가기 · 작업 이력과 인수인계](planning/handoff.md)
 - [기획과 화면 동작](planning/design.md)
 - [기초자료와 데이터 형식](planning/data.md)
