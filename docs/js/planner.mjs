@@ -1,4 +1,4 @@
-import {Atlas,drawRestriction} from './map.mjs?v=4';
+import {Atlas,drawRestriction} from './map.mjs?v=5';
 import {byId as el,tileXY,entries,replay} from './data.mjs?v=4';
 import {openWorld,colors,maxRoutes,passable,cityAt,validateRoutes} from './world.mjs?v=4';
 
@@ -21,9 +21,22 @@ function positionTile(){
   if(popup.hidden||state.selected==null)return;
   const [x,y]=atlas.pixel(state.selected),map=el('map');
   if(x<0||x>map.clientWidth||y<0||y>map.clientHeight){closeTile();return;}
-  const maxLeft=map.clientWidth-popup.offsetWidth-6,maxTop=map.clientHeight-popup.offsetHeight-6;
-  popup.style.left=Math.max(6,Math.min(maxLeft,x+12<=maxLeft?x+12:x-popup.offsetWidth-12))+'px';
-  popup.style.top=Math.max(6,Math.min(maxTop,y-popup.offsetHeight/2))+'px';
+  const margin=6,gap=Math.max(12,Math.ceil(atlas.s/Math.sqrt(3))+2);
+  const width=popup.offsetWidth,maxLeft=map.clientWidth-width-margin;
+  let left,top;
+  if(x+gap<=maxLeft || x-width-gap>=margin){
+    popup.style.maxHeight='';
+    left=x+gap<=maxLeft?x+gap:x-width-gap;
+    top=y-popup.offsetHeight/2;
+  }else{
+    // A wide build menu on a phone must leave the selected hex tappable.
+    const below=map.clientHeight-y>=y;
+    popup.style.maxHeight=(Math.max(y,map.clientHeight-y)-gap-margin)+'px';
+    left=x-width/2;
+    top=below?y+gap:y-gap-popup.offsetHeight;
+  }
+  popup.style.left=Math.max(margin,Math.min(maxLeft,left))+'px';
+  popup.style.top=Math.max(margin,Math.min(map.clientHeight-popup.offsetHeight-margin,top))+'px';
 }
 function openTile(){
   el('tilePopup').hidden=false;
@@ -142,7 +155,13 @@ function addRoute(from,to){
   recalculate();return true;
 }
 function pick(tile){
-  if(tile==null)return;
+  if(tile==null){closeTile();return;}
+  if(state.origin==null && state.selected===tile && !el('tilePopup').hidden){
+    closeTile(true);
+    state.selected=null;
+    atlas.render();
+    return;
+  }
   cursor(tile);
   if(state.origin==null){openTile();return;}
   if(tile===state.origin){el('prompt').textContent='출발지와 다른 목표를 선택하세요.';return;}
@@ -166,7 +185,7 @@ function bind(){
   el('backTile').onclick=openTile;
   el('cancel').onclick=cancel;window.addEventListener('keydown',e=>{if(e.key==='Escape'){closeTile(true);cancel();}});
   document.addEventListener('pointerdown',e=>{
-    if(!e.target.closest('#tilePopup'))closeTile();
+    if(!e.target.closest('#tilePopup,#map'))closeTile();
   });
   for(const [id,val] of [['terrainLayer',false],['buildLayer',true]])el(id).onclick=()=>{
     state.overlay=val;el('terrainLayer').setAttribute('aria-pressed',String(!val));el('buildLayer').setAttribute('aria-pressed',String(val));
@@ -212,7 +231,7 @@ async function start(){
   }
   el('regions').replaceChildren(...d.areas.filter(a=>a.valid).map(a=>new Option(a.name,a.name)));
   try{const stored=localStorage.getItem(storageKey)??localStorage.getItem('san14-simcity:ce-ko-1.0.2-gwangneung-v1:demo');if(stored)loadPlan(JSON.parse(stored));}catch{/* Invalid or unavailable storage. */}
-  atlas=new Atlas(el('map'),()=>state,pick,hover,cursor,positionTile);
+  atlas=new Atlas(el('map'),()=>state,pick,hover,cursor,positionTile,closeTile);
   worker=new Worker(new URL('./world-worker.mjs?v=4',import.meta.url),{type:'module'});
   const fail=msg=>{for(const l of state.lines){l.pending=false;l.error=msg;}drawList();el('prompt').textContent=msg;};
   worker.onerror=()=>fail('계산기를 시작할 수 없습니다. 페이지를 다시 열어 주세요.');
