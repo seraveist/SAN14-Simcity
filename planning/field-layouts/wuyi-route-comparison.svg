@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 592" role="img" aria-labelledby="title desc">
+<title id="title">우이 건설 후 하비 출진선 대조</title>
+<desc id="desc">두 경로는 (192,88)에서 갈라진다. 인게임은 동쪽 가도와 대하를 돌아 21칸, v0.1은 습지를 통과해 19칸이다. (190,93) 남쪽에서도 한 칸이 다르며 마지막 진입 칸은 같다.</desc>
+<rect width="820" height="592" rx="12" fill="#fcfaf4"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" fill="#283e35">
+<text x="30" y="37" font-size="24" font-weight="700">하비 → 우이 · 시설 8개 배치 후</text>
+<text x="30" y="64" font-size="15" >2026.12.10   인게임 출진선과 v0.1 예상 경로</text>
+<defs><polygon id="hex" points="17.4,0.0 8.7,15.1 -8.7,15.1 -17.4,0.0 -8.7,-15.1 8.7,-15.1"/></defs>
+<use href="#hex" x="50.0" y="126.0" fill="#d2c0a5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="50.0" y="156.1" fill="#e6c9a7" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="50.0" y="186.3" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="50.0" y="216.4" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="50.0" y="246.6" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="50.0" y="276.7" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="50.0" y="306.8" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="50.0" y="337.0" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="50.0" y="367.1" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="50.0" y="397.2" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="50.0" y="427.4" fill="#bcd4d5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="50.0" y="457.5" fill="#bcd4d5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="50.0" y="487.7" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="50.0" y="517.8" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="76.1" y="110.9" fill="#d2c0a5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="76.1" y="141.1" fill="#d2c0a5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="76.1" y="171.2" fill="#e6c9a7" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="76.1" y="201.3" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="76.1" y="231.5" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="76.1" y="261.6" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="76.1" y="291.8" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="76.1" y="321.9" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="76.1" y="352.0" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="76.1" y="382.2" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="76.1" y="412.3" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="76.1" y="442.4" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="76.1" y="472.6" fill="#bcd4d5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="76.1" y="502.7" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="102.2" y="126.0" fill="#d2c0a5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="102.2" y="156.1" fill="#e6c9a7" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="102.2" y="186.3" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="102.2" y="216.4" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="102.2" y="246.6" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="102.2" y="276.7" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="102.2" y="306.8" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="102.2" y="337.0" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="102.2" y="367.1" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="102.2" y="397.2" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="102.2" y="427.4" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="102.2" y="457.5" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="102.2" y="487.7" fill="#bcd4d5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="102.2" y="517.8" fill="#bcd4d5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="128.3" y="110.9" fill="#e6c9a7" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="128.3" y="141.1" fill="#e6c9a7" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="128.3" y="171.2" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="128.3" y="201.3" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="128.3" y="231.5" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="128.3" y="261.6" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="128.3" y="291.8" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="128.3" y="321.9" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="128.3" y="352.0" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="128.3" y="382.2" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="128.3" y="412.3" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="128.3" y="442.4" fill="#e0ceab" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="128.3" y="472.6" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="128.3" y="502.7" fill="#bcd4d5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="154.4" y="126.0" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="154.4" y="156.1" fill="#e6c9a7" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="154.4" y="186.3" fill="#e6c9a7" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="154.4" y="216.4" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="154.4" y="246.6" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="154.4" y="276.7" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="154.4" y="306.8" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="154.4" y="337.0" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="154.4" y="367.1" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="154.4" y="397.2" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="154.4" y="427.4" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="154.4" y="457.5" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="154.4" y="487.7" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="154.4" y="517.8" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="180.5" y="110.9" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="180.5" y="141.1" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="180.5" y="171.2" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="180.5" y="201.3" fill="#e6c9a7" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="180.5" y="231.5" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="180.5" y="261.6" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="180.5" y="291.8" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="180.5" y="321.9" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="180.5" y="352.0" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="180.5" y="382.2" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="180.5" y="412.3" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="180.5" y="442.4" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="180.5" y="472.6" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="180.5" y="502.7" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="206.6" y="126.0" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="206.6" y="156.1" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="206.6" y="186.3" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="206.6" y="216.4" fill="#e6c9a7" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="206.6" y="246.6" fill="#e6c9a7" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="206.6" y="276.7" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="206.6" y="306.8" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="206.6" y="337.0" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="206.6" y="367.1" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="206.6" y="397.2" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="206.6" y="427.4" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="206.6" y="457.5" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="206.6" y="487.7" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="206.6" y="517.8" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="232.7" y="110.9" fill="#b4c7ac" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="232.7" y="141.1" fill="#b4c7ac" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="232.7" y="171.2" fill="#b4c7ac" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="232.7" y="201.3" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="232.7" y="231.5" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="232.7" y="261.6" fill="#e6c9a7" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="232.7" y="291.8" fill="#ebdbbc" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="232.7" y="321.9" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="232.7" y="352.0" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="232.7" y="382.2" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="232.7" y="412.3" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="232.7" y="442.4" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="232.7" y="472.6" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="232.7" y="502.7" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="258.8" y="126.0" fill="#b4c7ac" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="258.8" y="156.1" fill="#b4c7ac" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="258.8" y="186.3" fill="#b4c7ac" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="258.8" y="216.4" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="258.8" y="246.6" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="258.8" y="276.7" fill="#e6c9a7" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="258.8" y="306.8" fill="#e6c9a7" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="258.8" y="337.0" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="258.8" y="367.1" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="258.8" y="397.2" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="258.8" y="427.4" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="258.8" y="457.5" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="258.8" y="487.7" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="258.8" y="517.8" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="284.9" y="110.9" fill="#b4c7ac" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="284.9" y="141.1" fill="#b4c7ac" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="284.9" y="171.2" fill="#b4c7ac" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="284.9" y="201.3" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="284.9" y="231.5" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="284.9" y="261.6" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="284.9" y="291.8" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="284.9" y="321.9" fill="#e6c9a7" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="284.9" y="352.0" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="284.9" y="382.2" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="284.9" y="412.3" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="284.9" y="442.4" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="284.9" y="472.6" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="284.9" y="502.7" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="311.0" y="126.0" fill="#b4c7ac" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="311.0" y="156.1" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="311.0" y="186.3" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="311.0" y="216.4" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="311.0" y="246.6" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="311.0" y="276.7" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="311.0" y="306.8" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="311.0" y="337.0" fill="#e6c9a7" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="311.0" y="367.1" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="311.0" y="397.2" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="311.0" y="427.4" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="311.0" y="457.5" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="311.0" y="487.7" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="311.0" y="517.8" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="337.1" y="110.9" fill="#b4c7ac" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="337.1" y="141.1" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="337.1" y="171.2" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="337.1" y="201.3" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="337.1" y="231.5" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="337.1" y="261.6" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="337.1" y="291.8" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="337.1" y="321.9" fill="#e6c9a7" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="337.1" y="352.0" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="337.1" y="382.2" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="337.1" y="412.3" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="337.1" y="442.4" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="337.1" y="472.6" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="337.1" y="502.7" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="363.2" y="126.0" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="363.2" y="156.1" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="363.2" y="186.3" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="363.2" y="216.4" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="363.2" y="246.6" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="363.2" y="276.7" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="363.2" y="306.8" fill="#cbdbc5" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="363.2" y="337.0" fill="#dbdbca" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="363.2" y="367.1" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="363.2" y="397.2" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="363.2" y="427.4" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="363.2" y="457.5" fill="#b6d7de" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="363.2" y="487.7" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<use href="#hex" x="363.2" y="517.8" fill="#e8e6c9" stroke="#fcfaf4" stroke-width="1"/>
+<circle cx="154.4" cy="427.4" r="6" fill="#94664c"/>
+<rect x="97.2" y="422.4" width="10" height="10" rx="2" fill="#94664c"/>
+<rect x="123.3" y="407.3" width="10" height="10" rx="2" fill="#94664c"/>
+<rect x="149.4" y="392.2" width="10" height="10" rx="2" fill="#94664c"/>
+<rect x="175.5" y="407.3" width="10" height="10" rx="2" fill="#94664c"/>
+<rect x="201.6" y="422.4" width="10" height="10" rx="2" fill="#94664c"/>
+<rect x="97.2" y="452.5" width="10" height="10" rx="2" fill="#94664c"/>
+<rect x="123.3" y="467.6" width="10" height="10" rx="2" fill="#94664c"/>
+<path d="M76.1 110.9L102.2 126.0" stroke="#4b6056" stroke-width="4" stroke-linecap="round"/>
+<path d="M102.2 126.0L128.3 141.1" stroke="#4b6056" stroke-width="4" stroke-linecap="round"/>
+<path d="M128.3 141.1L154.4 156.1" stroke="#4b6056" stroke-width="4" stroke-linecap="round"/>
+<path d="M154.4 156.1L154.4 186.3" stroke="#4b6056" stroke-width="4" stroke-linecap="round"/>
+<path d="M154.4 186.3L180.5 201.3" stroke="#4b6056" stroke-width="4" stroke-linecap="round"/>
+<path d="M154.4 457.5L128.3 442.4" stroke="#4b6056" stroke-width="4" stroke-linecap="round"/>
+<path d="M180.5 201.3L206.6 216.4" stroke="#4b6056" stroke-width="4" stroke-linecap="round"/>
+<path d="M206.6 216.4L206.6 246.6" stroke="#4b6056" stroke-width="4" stroke-linecap="round"/>
+<path d="M206.6 246.6L232.7 261.6" stroke="#4b6056" stroke-width="4" stroke-linecap="round"/>
+<path d="M232.7 261.6L258.8 276.7" stroke="#4b6056" stroke-width="4" stroke-linecap="round"/>
+<path d="M232.7 442.4L206.6 457.5" stroke="#4b6056" stroke-width="4" stroke-linecap="round"/>
+<path d="M258.8 276.7L258.8 306.8" stroke="#4b6056" stroke-width="4" stroke-linecap="round"/>
+<path d="M258.8 427.4L232.7 442.4" stroke="#4b6056" stroke-width="4" stroke-linecap="round"/>
+<path d="M180.5 472.6L154.4 457.5" stroke="#a1471d" stroke-width="5" stroke-linecap="round"/>
+<path d="M206.6 457.5L180.5 472.6" stroke="#a1471d" stroke-width="5" stroke-linecap="round"/>
+<path d="M258.8 306.8L284.9 321.9" stroke="#a1471d" stroke-width="5" stroke-linecap="round"/>
+<path d="M284.9 321.9L311.0 337.0" stroke="#a1471d" stroke-width="5" stroke-linecap="round"/>
+<path d="M284.9 412.3L258.8 427.4" stroke="#a1471d" stroke-width="5" stroke-linecap="round"/>
+<path d="M311.0 337.0L311.0 367.1" stroke="#a1471d" stroke-width="5" stroke-linecap="round"/>
+<path d="M311.0 367.1L311.0 397.2" stroke="#a1471d" stroke-width="5" stroke-linecap="round"/>
+<path d="M311.0 397.2L284.9 412.3" stroke="#a1471d" stroke-width="5" stroke-linecap="round"/>
+<path d="M180.5 442.4L154.4 457.5" stroke="#504389" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M206.6 457.5L180.5 442.4" stroke="#504389" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M258.8 306.8L258.8 337.0" stroke="#504389" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M258.8 337.0L258.8 367.1" stroke="#504389" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M258.8 367.1L258.8 397.2" stroke="#504389" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M258.8 397.2L258.8 427.4" stroke="#504389" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 4"/>
+<circle cx="76.1" cy="110.9" r="5" fill="#253f35" stroke="white" stroke-width="2"/>
+<text x="85.1" y="104.9" font-size="15" font-weight="700" stroke="#fcfaf4" stroke-width="3" paint-order="stroke">하비</text>
+<circle cx="128.3" cy="442.4" r="5" fill="#253f35" stroke="white" stroke-width="2"/>
+<text x="137.3" y="436.4" font-size="15" font-weight="700" stroke="#fcfaf4" stroke-width="3" paint-order="stroke">우이</text>
+<text x="238.8" y="304.8" font-size="19" font-weight="700" stroke="#fcfaf4" stroke-width="3" paint-order="stroke">①</text>
+<text x="219.6" y="461.5" font-size="19" font-weight="700" stroke="#fcfaf4" stroke-width="3" paint-order="stroke">②</text>
+<path d="M429.0 124.0L462.0 124.0" stroke="#a1471d" stroke-width="4" stroke-linecap="round"/>
+<text x="480" y="129" font-size="16" >인게임 21칸</text>
+<path d="M429.0 152.0L462.0 152.0" stroke="#504389" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="480" y="157" font-size="16" >공개판 19칸</text>
+<path d="M429.0 180.0L462.0 180.0" stroke="#4b6056" stroke-width="4" stroke-linecap="round"/>
+<text x="480" y="185" font-size="16" >공통 경로</text>
+<text x="426" y="244" font-size="18" font-weight="700">①  (192,88) 이후</text>
+<text x="428" y="272" font-size="14" >게임은 (194,89) 가도까지 동쪽으로 이동해</text>
+<text x="428" y="296" font-size="14" >(194,91) 대하를 거친다. 공개판은 x=192의</text>
+<text x="428" y="320" font-size="14" >습지를 따라 남하한다. (192,92)에서 합류한다.</text>
+<text x="426" y="386" font-size="18" font-weight="700">②  (190,93) 이후</text>
+<text x="428" y="414" font-size="14" >게임은 (189,94) 대하, 공개판은 (189,93)</text>
+<text x="428" y="438" font-size="14" >모래를 지난다. 두 경로 모두 (188,93)에서</text>
+<text x="428" y="462" font-size="14" >우이 거점 (187,93)으로 들어간다.</text>
+<text x="30" y="559" font-size="14" >칸 수는 인접 타일 사이의 이동 횟수다. 두 캡처에는 실제 소요일이 표시되지 않았다.</text>
+</g>
+</svg>
