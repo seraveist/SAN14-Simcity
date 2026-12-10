@@ -1,2 +1,2 @@
-docs/vendor/unicorn_x86.js -text
+tests/support/unicorn_x86.js -text
 *.gz binary

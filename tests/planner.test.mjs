@@ -6,11 +6,11 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {Board} from '../docs/js/board.mjs';
 import {exampleBoard,entries,matchCase,replay} from '../docs/js/data.mjs';
-import {loadFixture,route} from '../docs/js/route.mjs';
+import {loadFixture,route} from './support/route.mjs';
 import {openWorld,validateRoutes,cityAt,defaultBuilder} from '../docs/js/world.mjs';
 import {Pathfinder,distance} from '../docs/js/search.mjs';
 const json=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
-const ref=json('./reference.json'), catalog=json('../docs/data/routes.json'), demo=json('../docs/data/demo.json');
+const ref=json('./reference.json'), catalog=json('../docs/data/routes.json'), demo=json('./support/demo.json');
 const world=openWorld(json('../docs/data/world.json'));
 const finder=new Pathfinder(world,catalog,json('../docs/data/movement.json'));
 test('공개 지도에서 모든 CE 검산 경로를 탐색과 지형 전환 일수 계산으로 재현',()=>{
@@ -67,6 +67,43 @@ test('예제 밖의 조합은 예제 경로를 재활용하지 않고 저장 배
   assert.deepEqual(entries(replay(b.data,p)),p);assert.equal(matchCase(catalog.cases,'수춘 → 광릉',p),undefined);
   assert.throws(()=>replay(b.data,[p[0],p[0]]));assert.throws(()=>replay(b.data,[[48400,9,0]]));
 });
+test('임의 타일 삭제 후 지역 수량과 경로를 갱신하고 되돌리면 원래 배치 순서로 복원한다',()=>{
+  const original=[[22410,9,defaultBuilder],[22630,9,defaultBuilder],[22850,9,defaultBuilder]];
+  const board=replay(world.data,original);
+  const selected=22630, region=world.data.tiles[selected][1], usage=board.usage[region];
+  assert.equal(board.remove(world.data.referenceWalls[0]),false);
+  assert.equal(board.remove(selected),true);
+  assert.equal(board.remove(selected),false);
+  assert.equal(board.usage[region],usage-1);
+  assert.equal(board.mask(selected,9,defaultBuilder),0);
+  const remaining=[original[0],original[2]];
+  assert.deepEqual(entries(board),remaining);
+  assert.deepEqual(entries(replay(world.data,entries(board))),remaining);
+  const calculate=()=>finder.route(23037,22195,entries(board));
+  assert.equal(calculate().days,20);
+  board.undo();
+  assert.deepEqual(entries(board),original);
+  assert.equal(board.usage[region],usage);
+  assert.equal(calculate().days,22);
+  board.undo();
+  assert.deepEqual(entries(board),original.slice(0,2));
+});
+test('교체된 함정 타일을 삭제하고 되돌리면 중간에 배치한 다른 시설도 순서를 유지한다',()=>{
+  const tile=22630, region=world.data.tiles[tile][1];
+  const original=[[tile,11,defaultBuilder],[22410,9,defaultBuilder],[tile,5,defaultBuilder]];
+  const board=replay(world.data,original);
+  const spacing=board.spacing.slice();
+  board.remove(tile);
+  assert.deepEqual(entries(board),[original[1]]);
+  assert.equal(board.usage[region],board.baseUsage[region]);
+  assert.deepEqual(board.spacing,world.spacing);
+  board.add(tile,9,defaultBuilder);
+  board.undo();
+  board.undo();
+  assert.deepEqual(entries(board),original);
+  assert.equal(board.kind[tile],5);
+  assert.deepEqual(board.spacing,spacing);
+});
 const source=process.env.SAN14_BOARD;
 test('원본 지도 6,534,000개 건설 사유 비트 조합 일치',{skip:!source},()=>{
   const data=JSON.parse(gunzipSync(readFileSync(source)));
@@ -78,7 +115,7 @@ test('원본 지도 6,534,000개 건설 사유 비트 조합 일치',{skip:!sour
   }
 });
 test('웹 엔진이 출진 경로 전체와 소요일을 재현한다',{skip:!source||!process.env.SAN14_PREVIEW},async()=>{
-  const engine=await createRequire(import.meta.url)('../docs/vendor/unicorn_x86.js')();
+  const engine=await createRequire(import.meta.url)('./support/unicorn_x86.js')();
   const board=JSON.parse(gunzipSync(readFileSync(source))),fixture=loadFixture(gunzipSync(readFileSync(process.env.SAN14_PREVIEW)));
   for(const expected of ref.cases){
     const b=replay(board,expected.plan),actual=route(engine,fixture,ref.units[expected.route],b.plan);

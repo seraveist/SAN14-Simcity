@@ -8,7 +8,7 @@
 <body>
 <header class="mast"><div class="mast-inner">
   <div class="brand"><span class="seal" aria-hidden="true">三</span><h1>삼국지14 건설 지도</h1><span class="edition">CE 1.0.2</span></div>
-  <nav><button id="guide" class="quiet">사용 안내</button><a class="legacy" href="./local.html">개인 지도 검산 ↗</a></nav>
+  <nav><button id="guide" class="quiet">사용 안내</button></nav>
 </div></header>
 <main>
 <section class="workspace" aria-label="출진과 시설 배치">
@@ -22,6 +22,17 @@
     <div class="map-tools"><button id="zoomIn" aria-label="지도 확대">＋</button><button id="zoomOut" aria-label="지도 축소">−</button><button id="fit" aria-label="전국 보기" title="전국 보기">⌖</button></div>
     <output class="map-tip" id="hover">타일을 선택하세요</output>
   </div>
+  <section class="build-tools" aria-label="선택 타일의 시설 편집">
+    <div class="build-controls">
+      <div class="row"><h2>시설 배치</h2><button class="text-btn" id="examples">예제 배치</button></div>
+      <div class="fields"><label>설치 주체<select id="builder"></select></label><label>시설<select id="facility"></select></label></div>
+      <div class="tile-actions"><button id="place" class="primary" disabled>시설 배치</button><button id="removeFacility" disabled>배치 시설 삭제</button></div>
+    </div>
+    <div class="tile"><div class="row"><h3 id="tileTitle">타일 선택</h3><span id="coords"></span></div><p id="tileInfo">지도에서 타일을 선택하세요.</p>
+      <div id="quotaBox" hidden><div class="row quota"><span>지역 시설 수</span><b id="quota"></b></div><div class="meter"><i id="quotaBar"></i></div><small id="remaining"></small></div>
+      <ul id="reasons"></ul>
+    </div>
+  </section>
   <div class="map-footer"><div class="legend"><span><i class="pathkey"></i>계획 경로</span><span><i class="basekey"></i>기준 경로</span><span><i class="buildkey"></i>가상 시설</span></div><div id="layerKey" hidden>사선 · 간격 제한　 × · 한도 소진　 점 · 기타 불가</div>
   <div class="jump"><label for="region">지역 찾기</label><input id="region" list="regions" placeholder="지역명 입력" autocomplete="off"><datalist id="regions"></datalist><button id="jump">이동</button></div></div>
 </section>
@@ -35,13 +46,6 @@
   <section class="result"><div class="row"><h2>출진 예상</h2><span id="source" class="chip">지도 추정</span></div>
     <div class="metrics"><div><strong id="days">–</strong><span>일</span></div><div><strong id="moves">–</strong><span>칸 이동</span></div></div>
     <p id="resultNote" aria-live="polite">지도 준비 중</p><div id="unit" class="unit"></div>
-  </section>
-  <section class="panel-block"><div class="row"><h2>시설 배치</h2><button class="text-btn" id="examples">예제 배치</button></div>
-    <div class="fields"><label>설치 주체<select id="builder"></select></label><label>시설<select id="facility"></select></label></div>
-    <div class="tile"><div class="row"><h3 id="tileTitle">타일 선택</h3><span id="coords"></span></div><p id="tileInfo">지도에서 시설을 놓을 칸을 고르세요.</p>
-    <div id="quotaBox" hidden><div class="row quota"><span>지역 시설 수</span><b id="quota"></b></div><div class="meter"><i id="quotaBar"></i></div><small id="remaining"></small></div>
-    <ul id="reasons"></ul></div>
-    <button id="place" class="primary" disabled>선택 타일에 배치</button>
   </section>
   <section class="panel-block"><div class="row"><h2>배치 목록 <span id="count">0</span></h2><button class="text-btn" id="undo" disabled>되돌리기</button></div>
     <p id="empty" class="muted">아직 배치한 시설이 없습니다.</p><ol id="items"></ol>
