@@ -7,17 +7,17 @@ import {distance, neighbors, Pathfinder, profileFor} from '../docs/js/search.mjs
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const data = openWorld(read('../docs/data/world.json')).data;
-const finder = new Pathfinder({data}, read('../docs/data/movement.json'));
+const finder = new Pathfinder({data});
 const layout = name => read('../planning/field-layouts/' + name + '.json');
 const tile = (x, y) => y * W + x;
 
-// Numbers below are v0.1 route outputs for our endpoints, not observed game days.
+// Compare step counts before and after placement, and whether the tile sequence changes.
 const cases = [
-  ['15380-sando', 3, [[14, 20, 14, 20, false]]],
-  ['63305-yangyang', 4, [[14, 20, 14, 20, false]]],
-  ['63305-gongan', 11, [[10, 11, 11, 12, true], [21, 26, 21, 26, false]]],
-  ['65349-buchun', 3, [[7, 10, 7, 10, false]]],
-  ['guangling-north', 18, [[16, 23, 17, 23, true], [11, 12, 18, 22, true], [13, 14, 13, 14, true]]],
+  ['15380-sando', 3, [[20, 20, false]]],
+  ['63305-yangyang', 4, [[20, 20, false]]],
+  ['63305-gongan', 11, [[11, 12, true], [26, 26, false]]],
+  ['65349-buchun', 3, [[10, 10, false]]],
+  ['guangling-north', 18, [[23, 23, true], [12, 22, true], [14, 14, true]]],
 ];
 
 for (const [name, count, estimates] of cases) {
@@ -36,7 +36,7 @@ for (const [name, count, estimates] of cases) {
       const after = finder.route(from, to, file.plan, file.removedWalls);
       assert.ok(after.tiles.every(t => !occupied.has(t)));
       const changed = before.tiles.some((t, j) => t !== after.tiles[j]) || before.tiles.length !== after.tiles.length;
-      assert.deepEqual([before.days, before.tiles.length - 1, after.days, after.tiles.length - 1, changed], estimates[i]);
+      assert.deepEqual([before.tiles.length - 1, after.tiles.length - 1, changed], estimates[i]);
     }
   });
 }
@@ -188,20 +188,6 @@ for (const [i, observation] of tangyiTargets.entries()) {
     const end = route.indexOf(expected.at(-1));
     assert.ok(start >= 0 && end >= start);
     assert.deepEqual(route.slice(start, end + 1), expected);
-  });
-}
-
-const panzhang = tangyiTargets.find(o => o.goal[0] === 186 && o.goal[1] === 96);
-for (const observation of [...panzhang.intermediateTargets, panzhang]) {
-  if (observation.days === null) continue;
-  const [x, y] = observation.goal;
-  const goal = tile(x, y);
-  const options = [tile(185, 95), tile(185, 96), tile(186, 96)].includes(goal)
-    ? {todo: '광릉 표본을 사용하는 공개판에서 반장부대의 표시 일수가 하루 길다.'}
-    : {};
-  test('하비 반장부대 → (' + x + ',' + y + ') 출진 목록의 표시 일수 대조', options, () => {
-    const result = finder.route(wuyiStart, goal, tangyiLayout.plan, tangyiLayout.removedWalls);
-    assert.equal(result.days, observation.days);
   });
 }
 

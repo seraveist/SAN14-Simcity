@@ -1,7 +1,7 @@
 import {W,size} from './data.mjs?v=7';
 import {cityAt,passable} from './world.mjs?v=7';
 
-// Search costs and twelfths of a day measured separately in CE's march preview.
+// Terrain weights used to choose the route in CE's march preview.
 const standard = {
   cost:[0,11,7,14,18,14,17,36,14,17,19,12,18,22,14,7,7,7,7,0,0,0,0,0,14],
   heuristic:7.37028265
@@ -48,13 +48,11 @@ export function distance(a,b){
   return Math.max(Math.abs(x),Math.abs(y),Math.abs(x+y));
 }
 export class Pathfinder {
-  constructor(board,movement){
+  constructor(board){
     this.data=board.data;
     this.edges=Array.from({length:size},(_,t)=>passable(this.data,t)?neighbors(t).filter(n=>passable(this.data,n)):[]);
     this.fixed=new Set();
     this.data.tiles.forEach((tile,i)=>{if(tile[3]>2)this.fixed.add(i);});
-    this.movement=movement;
-    this.terrainIndex=new Map(movement.terrain.map((t,i)=>[t,i]));
   }
   blocks(plan,removedWalls=[]) {
     const cells=new Set(this.fixed);
@@ -77,14 +75,7 @@ export class Pathfinder {
       if(item.cost!==best[t])continue;
       if(t===src){
         const tiles=[t];while(tiles.at(-1)!==dst)tiles.push(next[tiles.at(-1)]);
-        const matrix=this.movement.transitions[sourceCity===23037?'shouchun':'standard'];
-        let sum=0;
-        for(let i=1;i<tiles.length-1;i++){
-          const from=this.terrainIndex.get(this.data.tiles[tiles[i-1]][0]);
-          const to=this.terrainIndex.get(this.data.tiles[tiles[i]][0]);
-          sum+=matrix[from][to];
-        }
-        return {tiles,days:Math.floor(sum/this.movement.ticksPerDay)};
+        return {tiles};
       }
       for(const n of this.edges[t]){
         if(blocked.has(n))continue;
