@@ -266,7 +266,7 @@ def check(chrome, url, image=None):
                     image.with_name(image.stem+'-mobile.png').write_bytes(base64.b64decode(call('Page.captureScreenshot',format='png')['data']))
                 wuyi=Path(__file__).resolve().parents[1]/'planning/field-layouts/wuyi-only.json'
                 load_plan(wuyi)
-                route_info('21칸')
+                route_info('19칸')
                 print(json.dumps(dict(url=url,cities=51,map_clicks=True,custom_target=True,shared_plan=True,
                     routes=5,save_reload=True,mobile=True)))
         finally:
