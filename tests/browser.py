@@ -212,8 +212,11 @@ def check(chrome, url, image=None):
                 js("E('undo').click()")
                 js("E('routes').lastChild.lastChild.click()")
                 wait("E('routes').children.length===4 && !E('addRoute').disabled")
-                picker=call('DOM.querySelector',nodeId=call('DOM.getDocument')['root']['nodeId'],selector='#planFile')['nodeId']
-                call('DOM.setFileInputFiles',nodeId=picker,files=[str(saved)])
+                def load_plan(file):
+                    root=call('DOM.getDocument')['root']['nodeId']
+                    picker=call('DOM.querySelector',nodeId=root,selector='#planFile')['nodeId']
+                    call('DOM.setFileInputFiles',nodeId=picker,files=[str(file)])
+                load_plan(saved)
                 wait("E('routes').children.length===5 && E('addRoute').disabled")
                 wait("E('count').textContent==='1' && !E('items').innerText.includes('측')")
                 assert js("JSON.parse(localStorage.getItem('san14-simcity:public-world:v2')).plan[0].join(',')==='22630,9'")
@@ -261,6 +264,9 @@ def check(chrome, url, image=None):
                     return E('removeFacility').textContent==='철쇄 삭제' && Array.from(pixel).join(',')==='71,44,134,255'})()""")
                 if image:
                     image.with_name(image.stem+'-mobile.png').write_bytes(base64.b64decode(call('Page.captureScreenshot',format='png')['data']))
+                wuyi=Path(__file__).resolve().parents[1]/'planning/field-layouts/wuyi-only.json'
+                load_plan(wuyi)
+                route_info('21칸')
                 print(json.dumps(dict(url=url,cities=51,map_clicks=True,custom_target=True,shared_plan=True,
                     routes=5,save_reload=True,mobile=True)))
         finally:
