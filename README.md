@@ -16,7 +16,7 @@
 
 ## 자료
 
-- [우이 C 실측: 만총 21칸·반장 19칸 비교와 다음 만총 A·B 촬영](planning/wuyi-unit-comparison.md)
+- [우이 A·B·C 실측: 만총의 습지 직진·대하 목표 우회 및 반장 경로 비교](planning/wuyi-unit-comparison.md)
 
 - [하비 → 우이의 부대 조건과 지형 전환 검증, 다음 인게임 목표 지도](planning/wuyi-route-conditions.md)
 

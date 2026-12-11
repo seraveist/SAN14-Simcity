@@ -115,6 +115,30 @@ test('장수가 확인된 반장·장사의 우이 19칸 출진선은 현재 공
     panZhang.tiles.map(([x,y]) => tile(x,y)));
 });
 
+test('만총 A 습지 13칸과 B 대하 16칸 관측은 같은 시설에서 연속된 육각 경로다', () => {
+  const blocked = finder.blocks(wuyi.plan);
+  const [a,b] = unitComparison.targetObservations;
+  assert.deepEqual([a.goal,b.goal],[[192,91],[192,92]]);
+  assert.deepEqual([a.moves,b.moves],[13,16]);
+  for (const row of [a,b]) {
+    const path=row.tiles.map(([x,y])=>tile(x,y));
+    assert.equal(path.length-1,row.moves);
+    assert.equal(path[0],wuyiStart);
+    assert.equal(path.at(-1),tile(...row.goal));
+    assert.ok(path.every(t=>!blocked.has(t)));
+    assert.ok(path.slice(1).every((t,i)=>distance(path[i],t)===1));
+  }
+  assert.deepEqual(b.tiles,manChong.tiles.slice(0,17));
+  assert.equal(a.tiles.some(([x,y])=>x===194 && y===89),false);
+  assert.equal(b.tiles.some(([x,y])=>x===194 && y===89),true);
+});
+
+test('만총 A 목표의 습지 직진 13칸은 현재 공통 탐색과 전체 순서가 같다', () => {
+  const a=unitComparison.targetObservations[0];
+  assert.deepEqual(finder.route(wuyiStart,tile(...a.goal),wuyi.plan).tiles,
+    a.tiles.map(([x,y])=>tile(x,y)));
+});
+
 test('우이 출진선 판독 자료는 두 시점 모두 인접 칸으로 연결되고 배치 시설을 피한다', () => {
   assert.deepEqual(entries(replay(data, wuyi.plan, wuyi.removedWalls)), wuyi.plan);
   assert.deepEqual(validateRoutes(data, wuyi.routes), [[tile(185, 82), tile(187, 93)]]);

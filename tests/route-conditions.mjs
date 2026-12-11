@@ -145,9 +145,9 @@ const targets = [
 }));
 const benchmark = results.find(m=>m.id==='shared');
 if (benchmark.ceMatches!==20 || benchmark.habiMatches!==5) throw Error('Shared search baseline changed');
-const pairedCases = unitComparison.observations.map(row=>({
+const pairedCases = [...unitComparison.observations,...(unitComparison.targetObservations ?? [])].map(row=>({
   id:row.id, formation:row.formation,
-  start:tile(unitComparison.start), goal:tile(unitComparison.goal),
+  start:tile(unitComparison.start), goal:tile(row.goal ?? unitComparison.goal),
   observed:row.tiles.map(tile), full:true, blocked:finder.blocks(wuyi.plan),
 }));
 const pairedUnits = models.map(model=>({

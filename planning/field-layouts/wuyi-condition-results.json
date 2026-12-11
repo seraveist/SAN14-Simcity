@@ -1722,6 +1722,24 @@
           ],
           "match": true,
           "moves": 19
+        },
+        {
+          "id": "wuyi-man-chong-A",
+          "goal": [
+            192,
+            91
+          ],
+          "match": true,
+          "moves": 13
+        },
+        {
+          "id": "wuyi-man-chong-B",
+          "goal": [
+            192,
+            92
+          ],
+          "match": false,
+          "moves": 14
         }
       ]
     },
@@ -1745,6 +1763,24 @@
           ],
           "match": false,
           "moves": 19
+        },
+        {
+          "id": "wuyi-man-chong-A",
+          "goal": [
+            192,
+            91
+          ],
+          "match": true,
+          "moves": 13
+        },
+        {
+          "id": "wuyi-man-chong-B",
+          "goal": [
+            192,
+            92
+          ],
+          "match": false,
+          "moves": 14
         }
       ]
     },
@@ -1768,6 +1804,24 @@
           ],
           "match": false,
           "moves": 21
+        },
+        {
+          "id": "wuyi-man-chong-A",
+          "goal": [
+            192,
+            91
+          ],
+          "match": true,
+          "moves": 13
+        },
+        {
+          "id": "wuyi-man-chong-B",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 16
         }
       ]
     },
@@ -1791,6 +1845,24 @@
           ],
           "match": false,
           "moves": 19
+        },
+        {
+          "id": "wuyi-man-chong-A",
+          "goal": [
+            192,
+            91
+          ],
+          "match": true,
+          "moves": 13
+        },
+        {
+          "id": "wuyi-man-chong-B",
+          "goal": [
+            192,
+            92
+          ],
+          "match": false,
+          "moves": 14
         }
       ]
     },
@@ -1814,6 +1886,24 @@
           ],
           "match": true,
           "moves": 19
+        },
+        {
+          "id": "wuyi-man-chong-A",
+          "goal": [
+            192,
+            91
+          ],
+          "match": true,
+          "moves": 13
+        },
+        {
+          "id": "wuyi-man-chong-B",
+          "goal": [
+            192,
+            92
+          ],
+          "match": false,
+          "moves": 14
         }
       ]
     },
@@ -1837,6 +1927,24 @@
           ],
           "match": false,
           "moves": 21
+        },
+        {
+          "id": "wuyi-man-chong-A",
+          "goal": [
+            192,
+            91
+          ],
+          "match": true,
+          "moves": 13
+        },
+        {
+          "id": "wuyi-man-chong-B",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 16
         }
       ]
     }
@@ -1863,6 +1971,28 @@
       "moves": 19,
       "formation": "장사",
       "model": "shared"
+    },
+    {
+      "id": "wuyi-man-chong-A",
+      "goal": [
+        192,
+        91
+      ],
+      "match": true,
+      "moves": 13,
+      "formation": "방원",
+      "model": "circleRatio"
+    },
+    {
+      "id": "wuyi-man-chong-B",
+      "goal": [
+        192,
+        92
+      ],
+      "match": true,
+      "moves": 16,
+      "formation": "방원",
+      "model": "circleRatio"
     }
   ]
 }
