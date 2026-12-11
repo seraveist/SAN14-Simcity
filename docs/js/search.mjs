@@ -1,20 +1,12 @@
 import {W,size} from './data.mjs?v=7';
 import {cityAt,passable} from './world.mjs?v=7';
 
-// Terrain weights used to choose the route in CE's march preview.
-const standard = {
-  cost:[0,11,7,14,18,14,17,36,14,17,19,12,18,22,14,7,7,7,7,0,0,0,0,0,14],
-  heuristic:7.37028265
-};
-const shouchun = {
-  cost:[0,11,7,15,18,15,17,37,15,17,20,12,18,22,14,7,7,7,7,0,0,0,0,0,14],
-  heuristic:7.51201916
-};
-// The Xiapi march previews reach the river earlier than the Guangling sample.
-const xiapi = {...standard, cost: standard.cost.slice()};
-xiapi.cost[14] = 10; // 대하
-const cityProfiles = new Map([[18225, xiapi], [23037, shouchun]]);
-export const profileFor = city => cityProfiles.get(city) ?? standard;
+// One terrain cost table applies to every origin and destination.
+const terrainCosts = Object.freeze([
+  0,11,7,14,18,14,17,36,14,17,19,12,18,22,14,7,7,7,7,0,0,0,0,0,14
+]);
+// A lower bound on every step keeps A* from overestimating the remaining cost.
+const minimumStepCost = Math.min(...terrainCosts.filter(cost => cost > 0));
 
 // CE searches back from the destination. Equal priorities leave the queue in insertion order.
 class MinQueue {
@@ -70,7 +62,7 @@ export class Pathfinder {
   search(src,dst,blocked) {
     if(!passable(this.data,src)||!passable(this.data,dst)||blocked.has(src)||blocked.has(dst))return null;
     const sourceCity=cityAt(this.data,src);
-    const {cost,heuristic}=profileFor(sourceCity),best=new Int32Array(size),next=new Int32Array(size);
+    const best=new Int32Array(size),next=new Int32Array(size);
     const destinationCity=cityAt(this.data,dst);
     best.fill(0x7fffffff);best[dst]=0;
     const queue=new MinQueue();queue.add(dst,0,0);
@@ -85,10 +77,10 @@ export class Pathfinder {
         if(blocked.has(n))continue;
         const city=cityAt(this.data,n);
         if(city!==null && city!==sourceCity && city!==destinationCity)continue;
-        const candidate=item.cost+cost[this.data.tiles[n][0]];
+        const candidate=item.cost+terrainCosts[this.data.tiles[n][0]];
         if(candidate>=best[n])continue;
         best[n]=candidate;next[n]=t;
-        queue.add(n,candidate,candidate+Math.trunc(distance(n,src)*heuristic));
+        queue.add(n,candidate,candidate+distance(n,src)*minimumStepCost);
       }
     }
     return null;

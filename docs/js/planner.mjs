@@ -251,7 +251,7 @@ async function start(){
   el('regions').replaceChildren(...d.areas.filter(a=>a.valid).map(a=>new Option(a.name,a.name)));
   try{const stored=localStorage.getItem(storageKey)??localStorage.getItem('san14-simcity:ce-ko-1.0.2-gwangneung-v1:demo');if(stored)loadPlan(JSON.parse(stored));}catch{/* Invalid or unavailable storage. */}
   atlas=new Atlas(el('map'),()=>state,pick,hover,cursor,positionTile,clearSelection);
-  worker=new Worker(new URL('./world-worker.mjs?v=9',import.meta.url),{type:'module'});
+  worker=new Worker(new URL('./world-worker.mjs?v=10',import.meta.url),{type:'module'});
   const fail=msg=>{for(const l of state.lines){l.pending=false;l.error=msg;}drawList();el('prompt').textContent=msg;};
   worker.onerror=()=>fail('계산기를 시작할 수 없습니다. 페이지를 다시 열어 주세요.');
   worker.onmessage=({data:reply})=>{
