@@ -1,0 +1,1704 @@
+{
+  "note": "이 결과는 각 시험 모델을 모든 기록에 일괄 적용한 비교다. 실제 사진의 장수·진형 귀속은 일부 미확정이다.",
+  "models": [
+    {
+      "id": "shared",
+      "description": "현재 공통 지형 비용",
+      "ceMatches": 20,
+      "habiMatches": 5,
+      "cases": [
+        {
+          "id": "CE-1",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32
+        },
+        {
+          "id": "CE-2",
+          "goal": [
+            157,
+            104
+          ],
+          "match": true,
+          "moves": 39
+        },
+        {
+          "id": "CE-3",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39
+        },
+        {
+          "id": "CE-4",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39
+        },
+        {
+          "id": "CE-5",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 40
+        },
+        {
+          "id": "CE-6",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 41
+        },
+        {
+          "id": "CE-7",
+          "goal": [
+            195,
+            100
+          ],
+          "match": false,
+          "moves": 38
+        },
+        {
+          "id": "CE-8",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32
+        },
+        {
+          "id": "CE-9",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32
+        },
+        {
+          "id": "CE-10",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 8
+        },
+        {
+          "id": "CE-11",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 5
+        },
+        {
+          "id": "CE-12",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 5
+        },
+        {
+          "id": "CE-13",
+          "goal": [
+            196,
+            110
+          ],
+          "match": true,
+          "moves": 11
+        },
+        {
+          "id": "CE-14",
+          "goal": [
+            196,
+            117
+          ],
+          "match": true,
+          "moves": 18
+        },
+        {
+          "id": "CE-15",
+          "goal": [
+            185,
+            82
+          ],
+          "match": true,
+          "moves": 23
+        },
+        {
+          "id": "CE-16",
+          "goal": [
+            162,
+            77
+          ],
+          "match": true,
+          "moves": 47
+        },
+        {
+          "id": "CE-17",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 35
+        },
+        {
+          "id": "CE-18",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 36
+        },
+        {
+          "id": "CE-19",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 34
+        },
+        {
+          "id": "CE-20",
+          "goal": [
+            167,
+            128
+          ],
+          "match": true,
+          "moves": 29
+        },
+        {
+          "id": "CE-21",
+          "goal": [
+            119,
+            99
+          ],
+          "match": true,
+          "moves": 41
+        },
+        {
+          "id": "H-0",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 12
+        },
+        {
+          "id": "H-1",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19
+        },
+        {
+          "id": "H-2",
+          "goal": [
+            192,
+            94
+          ],
+          "match": false,
+          "moves": 16
+        },
+        {
+          "id": "H-3",
+          "goal": [
+            198,
+            92
+          ],
+          "match": true,
+          "moves": 18
+        },
+        {
+          "id": "H-4",
+          "goal": [
+            179,
+            103
+          ],
+          "match": true,
+          "moves": 24
+        },
+        {
+          "id": "H-5",
+          "goal": [
+            183,
+            98
+          ],
+          "match": true,
+          "moves": 17
+        },
+        {
+          "id": "H-6",
+          "goal": [
+            186,
+            96
+          ],
+          "match": true,
+          "moves": 15
+        }
+      ]
+    },
+    {
+      "id": "water10percent",
+      "description": "대하 기동 +10%와 내림만 가정",
+      "ceMatches": 19,
+      "habiMatches": 5,
+      "cases": [
+        {
+          "id": "CE-1",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32
+        },
+        {
+          "id": "CE-2",
+          "goal": [
+            157,
+            104
+          ],
+          "match": true,
+          "moves": 39
+        },
+        {
+          "id": "CE-3",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39
+        },
+        {
+          "id": "CE-4",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39
+        },
+        {
+          "id": "CE-5",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 40
+        },
+        {
+          "id": "CE-6",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 41
+        },
+        {
+          "id": "CE-7",
+          "goal": [
+            195,
+            100
+          ],
+          "match": false,
+          "moves": 38
+        },
+        {
+          "id": "CE-8",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32
+        },
+        {
+          "id": "CE-9",
+          "goal": [
+            191,
+            123
+          ],
+          "match": false,
+          "moves": 32
+        },
+        {
+          "id": "CE-10",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 8
+        },
+        {
+          "id": "CE-11",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 5
+        },
+        {
+          "id": "CE-12",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 5
+        },
+        {
+          "id": "CE-13",
+          "goal": [
+            196,
+            110
+          ],
+          "match": true,
+          "moves": 11
+        },
+        {
+          "id": "CE-14",
+          "goal": [
+            196,
+            117
+          ],
+          "match": true,
+          "moves": 18
+        },
+        {
+          "id": "CE-15",
+          "goal": [
+            185,
+            82
+          ],
+          "match": true,
+          "moves": 23
+        },
+        {
+          "id": "CE-16",
+          "goal": [
+            162,
+            77
+          ],
+          "match": true,
+          "moves": 47
+        },
+        {
+          "id": "CE-17",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 35
+        },
+        {
+          "id": "CE-18",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 36
+        },
+        {
+          "id": "CE-19",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 34
+        },
+        {
+          "id": "CE-20",
+          "goal": [
+            167,
+            128
+          ],
+          "match": true,
+          "moves": 29
+        },
+        {
+          "id": "CE-21",
+          "goal": [
+            119,
+            99
+          ],
+          "match": true,
+          "moves": 41
+        },
+        {
+          "id": "H-0",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 12
+        },
+        {
+          "id": "H-1",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19
+        },
+        {
+          "id": "H-2",
+          "goal": [
+            192,
+            94
+          ],
+          "match": false,
+          "moves": 16
+        },
+        {
+          "id": "H-3",
+          "goal": [
+            198,
+            92
+          ],
+          "match": true,
+          "moves": 18
+        },
+        {
+          "id": "H-4",
+          "goal": [
+            179,
+            103
+          ],
+          "match": true,
+          "moves": 24
+        },
+        {
+          "id": "H-5",
+          "goal": [
+            183,
+            98
+          ],
+          "match": true,
+          "moves": 17
+        },
+        {
+          "id": "H-6",
+          "goal": [
+            186,
+            96
+          ],
+          "match": true,
+          "moves": 15
+        }
+      ]
+    },
+    {
+      "id": "circleRatio",
+      "description": "육상 비용에 장사18/방원13 비율을 적용하고 반올림한 가설",
+      "ceMatches": 19,
+      "habiMatches": 7,
+      "cases": [
+        {
+          "id": "CE-1",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32
+        },
+        {
+          "id": "CE-2",
+          "goal": [
+            157,
+            104
+          ],
+          "match": true,
+          "moves": 39
+        },
+        {
+          "id": "CE-3",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39
+        },
+        {
+          "id": "CE-4",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39
+        },
+        {
+          "id": "CE-5",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 40
+        },
+        {
+          "id": "CE-6",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 41
+        },
+        {
+          "id": "CE-7",
+          "goal": [
+            195,
+            100
+          ],
+          "match": false,
+          "moves": 38
+        },
+        {
+          "id": "CE-8",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32
+        },
+        {
+          "id": "CE-9",
+          "goal": [
+            191,
+            123
+          ],
+          "match": false,
+          "moves": 32
+        },
+        {
+          "id": "CE-10",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 8
+        },
+        {
+          "id": "CE-11",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 5
+        },
+        {
+          "id": "CE-12",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 5
+        },
+        {
+          "id": "CE-13",
+          "goal": [
+            196,
+            110
+          ],
+          "match": true,
+          "moves": 11
+        },
+        {
+          "id": "CE-14",
+          "goal": [
+            196,
+            117
+          ],
+          "match": true,
+          "moves": 18
+        },
+        {
+          "id": "CE-15",
+          "goal": [
+            185,
+            82
+          ],
+          "match": true,
+          "moves": 23
+        },
+        {
+          "id": "CE-16",
+          "goal": [
+            162,
+            77
+          ],
+          "match": true,
+          "moves": 47
+        },
+        {
+          "id": "CE-17",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 35
+        },
+        {
+          "id": "CE-18",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 36
+        },
+        {
+          "id": "CE-19",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 34
+        },
+        {
+          "id": "CE-20",
+          "goal": [
+            167,
+            128
+          ],
+          "match": true,
+          "moves": 29
+        },
+        {
+          "id": "CE-21",
+          "goal": [
+            119,
+            99
+          ],
+          "match": true,
+          "moves": 41
+        },
+        {
+          "id": "H-0",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 12
+        },
+        {
+          "id": "H-1",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21
+        },
+        {
+          "id": "H-2",
+          "goal": [
+            192,
+            94
+          ],
+          "match": true,
+          "moves": 18
+        },
+        {
+          "id": "H-3",
+          "goal": [
+            198,
+            92
+          ],
+          "match": true,
+          "moves": 18
+        },
+        {
+          "id": "H-4",
+          "goal": [
+            179,
+            103
+          ],
+          "match": true,
+          "moves": 24
+        },
+        {
+          "id": "H-5",
+          "goal": [
+            183,
+            98
+          ],
+          "match": true,
+          "moves": 17
+        },
+        {
+          "id": "H-6",
+          "goal": [
+            186,
+            96
+          ],
+          "match": true,
+          "moves": 15
+        }
+      ]
+    },
+    {
+      "id": "transitions",
+      "description": "기존 표본의 현재 지형→다음 지형 비용",
+      "ceMatches": 21,
+      "habiMatches": 4,
+      "cases": [
+        {
+          "id": "CE-1",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32
+        },
+        {
+          "id": "CE-2",
+          "goal": [
+            157,
+            104
+          ],
+          "match": true,
+          "moves": 39
+        },
+        {
+          "id": "CE-3",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39
+        },
+        {
+          "id": "CE-4",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39
+        },
+        {
+          "id": "CE-5",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 40
+        },
+        {
+          "id": "CE-6",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 41
+        },
+        {
+          "id": "CE-7",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 42
+        },
+        {
+          "id": "CE-8",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32
+        },
+        {
+          "id": "CE-9",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32
+        },
+        {
+          "id": "CE-10",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 8
+        },
+        {
+          "id": "CE-11",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 5
+        },
+        {
+          "id": "CE-12",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 5
+        },
+        {
+          "id": "CE-13",
+          "goal": [
+            196,
+            110
+          ],
+          "match": true,
+          "moves": 11
+        },
+        {
+          "id": "CE-14",
+          "goal": [
+            196,
+            117
+          ],
+          "match": true,
+          "moves": 18
+        },
+        {
+          "id": "CE-15",
+          "goal": [
+            185,
+            82
+          ],
+          "match": true,
+          "moves": 23
+        },
+        {
+          "id": "CE-16",
+          "goal": [
+            162,
+            77
+          ],
+          "match": true,
+          "moves": 47
+        },
+        {
+          "id": "CE-17",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 35
+        },
+        {
+          "id": "CE-18",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 36
+        },
+        {
+          "id": "CE-19",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 34
+        },
+        {
+          "id": "CE-20",
+          "goal": [
+            167,
+            128
+          ],
+          "match": true,
+          "moves": 29
+        },
+        {
+          "id": "CE-21",
+          "goal": [
+            119,
+            99
+          ],
+          "match": true,
+          "moves": 41
+        },
+        {
+          "id": "H-0",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 12
+        },
+        {
+          "id": "H-1",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19
+        },
+        {
+          "id": "H-2",
+          "goal": [
+            192,
+            94
+          ],
+          "match": false,
+          "moves": 16
+        },
+        {
+          "id": "H-3",
+          "goal": [
+            198,
+            92
+          ],
+          "match": true,
+          "moves": 18
+        },
+        {
+          "id": "H-4",
+          "goal": [
+            179,
+            103
+          ],
+          "match": true,
+          "moves": 24
+        },
+        {
+          "id": "H-5",
+          "goal": [
+            183,
+            98
+          ],
+          "match": true,
+          "moves": 17
+        },
+        {
+          "id": "H-6",
+          "goal": [
+            186,
+            96
+          ],
+          "match": true,
+          "moves": 15
+        }
+      ]
+    },
+    {
+      "id": "transitionSand",
+      "description": "전환 표의 모래 진입 비용을 2 줄인 미검증 후보",
+      "ceMatches": 21,
+      "habiMatches": 5,
+      "cases": [
+        {
+          "id": "CE-1",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32
+        },
+        {
+          "id": "CE-2",
+          "goal": [
+            157,
+            104
+          ],
+          "match": true,
+          "moves": 39
+        },
+        {
+          "id": "CE-3",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39
+        },
+        {
+          "id": "CE-4",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39
+        },
+        {
+          "id": "CE-5",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 40
+        },
+        {
+          "id": "CE-6",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 41
+        },
+        {
+          "id": "CE-7",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 42
+        },
+        {
+          "id": "CE-8",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32
+        },
+        {
+          "id": "CE-9",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32
+        },
+        {
+          "id": "CE-10",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 8
+        },
+        {
+          "id": "CE-11",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 5
+        },
+        {
+          "id": "CE-12",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 5
+        },
+        {
+          "id": "CE-13",
+          "goal": [
+            196,
+            110
+          ],
+          "match": true,
+          "moves": 11
+        },
+        {
+          "id": "CE-14",
+          "goal": [
+            196,
+            117
+          ],
+          "match": true,
+          "moves": 18
+        },
+        {
+          "id": "CE-15",
+          "goal": [
+            185,
+            82
+          ],
+          "match": true,
+          "moves": 23
+        },
+        {
+          "id": "CE-16",
+          "goal": [
+            162,
+            77
+          ],
+          "match": true,
+          "moves": 47
+        },
+        {
+          "id": "CE-17",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 35
+        },
+        {
+          "id": "CE-18",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 36
+        },
+        {
+          "id": "CE-19",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 34
+        },
+        {
+          "id": "CE-20",
+          "goal": [
+            167,
+            128
+          ],
+          "match": true,
+          "moves": 29
+        },
+        {
+          "id": "CE-21",
+          "goal": [
+            119,
+            99
+          ],
+          "match": true,
+          "moves": 41
+        },
+        {
+          "id": "H-0",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 12
+        },
+        {
+          "id": "H-1",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19
+        },
+        {
+          "id": "H-2",
+          "goal": [
+            192,
+            94
+          ],
+          "match": false,
+          "moves": 16
+        },
+        {
+          "id": "H-3",
+          "goal": [
+            198,
+            92
+          ],
+          "match": true,
+          "moves": 18
+        },
+        {
+          "id": "H-4",
+          "goal": [
+            179,
+            103
+          ],
+          "match": true,
+          "moves": 24
+        },
+        {
+          "id": "H-5",
+          "goal": [
+            183,
+            98
+          ],
+          "match": true,
+          "moves": 17
+        },
+        {
+          "id": "H-6",
+          "goal": [
+            186,
+            96
+          ],
+          "match": true,
+          "moves": 15
+        }
+      ]
+    },
+    {
+      "id": "fitted28",
+      "description": "모래 -2, 대하 -4, 평지↔모래 +4의 미검증 적합 후보",
+      "ceMatches": 21,
+      "habiMatches": 7,
+      "cases": [
+        {
+          "id": "CE-1",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32
+        },
+        {
+          "id": "CE-2",
+          "goal": [
+            157,
+            104
+          ],
+          "match": true,
+          "moves": 39
+        },
+        {
+          "id": "CE-3",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39
+        },
+        {
+          "id": "CE-4",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39
+        },
+        {
+          "id": "CE-5",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 40
+        },
+        {
+          "id": "CE-6",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 41
+        },
+        {
+          "id": "CE-7",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 42
+        },
+        {
+          "id": "CE-8",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32
+        },
+        {
+          "id": "CE-9",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32
+        },
+        {
+          "id": "CE-10",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 8
+        },
+        {
+          "id": "CE-11",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 5
+        },
+        {
+          "id": "CE-12",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 5
+        },
+        {
+          "id": "CE-13",
+          "goal": [
+            196,
+            110
+          ],
+          "match": true,
+          "moves": 11
+        },
+        {
+          "id": "CE-14",
+          "goal": [
+            196,
+            117
+          ],
+          "match": true,
+          "moves": 18
+        },
+        {
+          "id": "CE-15",
+          "goal": [
+            185,
+            82
+          ],
+          "match": true,
+          "moves": 23
+        },
+        {
+          "id": "CE-16",
+          "goal": [
+            162,
+            77
+          ],
+          "match": true,
+          "moves": 47
+        },
+        {
+          "id": "CE-17",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 35
+        },
+        {
+          "id": "CE-18",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 36
+        },
+        {
+          "id": "CE-19",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 34
+        },
+        {
+          "id": "CE-20",
+          "goal": [
+            167,
+            128
+          ],
+          "match": true,
+          "moves": 29
+        },
+        {
+          "id": "CE-21",
+          "goal": [
+            119,
+            99
+          ],
+          "match": true,
+          "moves": 41
+        },
+        {
+          "id": "H-0",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 12
+        },
+        {
+          "id": "H-1",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21
+        },
+        {
+          "id": "H-2",
+          "goal": [
+            192,
+            94
+          ],
+          "match": true,
+          "moves": 18
+        },
+        {
+          "id": "H-3",
+          "goal": [
+            198,
+            92
+          ],
+          "match": true,
+          "moves": 18
+        },
+        {
+          "id": "H-4",
+          "goal": [
+            179,
+            103
+          ],
+          "match": true,
+          "moves": 24
+        },
+        {
+          "id": "H-5",
+          "goal": [
+            183,
+            98
+          ],
+          "match": true,
+          "moves": 17
+        },
+        {
+          "id": "H-6",
+          "goal": [
+            186,
+            96
+          ],
+          "match": true,
+          "moves": 15
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "label": "A",
+      "goal": [
+        192,
+        91
+      ],
+      "terrain": "습지",
+      "predictions": [
+        {
+          "model": "shared",
+          "moves": 13,
+          "eastRoad": false,
+          "finalRiver": false
+        },
+        {
+          "model": "circleRatio",
+          "moves": 13,
+          "eastRoad": false,
+          "finalRiver": false
+        },
+        {
+          "model": "fitted28",
+          "moves": 13,
+          "eastRoad": false,
+          "finalRiver": false
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "goal": [
+        192,
+        92
+      ],
+      "terrain": "대하",
+      "predictions": [
+        {
+          "model": "shared",
+          "moves": 14,
+          "eastRoad": false,
+          "finalRiver": false
+        },
+        {
+          "model": "circleRatio",
+          "moves": 16,
+          "eastRoad": true,
+          "finalRiver": false
+        },
+        {
+          "model": "fitted28",
+          "moves": 16,
+          "eastRoad": true,
+          "finalRiver": false
+        }
+      ]
+    },
+    {
+      "label": "C",
+      "goal": [
+        187,
+        93
+      ],
+      "terrain": "마을",
+      "predictions": [
+        {
+          "model": "shared",
+          "moves": 19,
+          "eastRoad": false,
+          "finalRiver": false
+        },
+        {
+          "model": "circleRatio",
+          "moves": 21,
+          "eastRoad": true,
+          "finalRiver": true
+        },
+        {
+          "model": "fitted28",
+          "moves": 21,
+          "eastRoad": true,
+          "finalRiver": true
+        }
+      ]
+    },
+    {
+      "label": "D",
+      "goal": [
+        189,
+        93
+      ],
+      "terrain": "모래",
+      "predictions": [
+        {
+          "model": "shared",
+          "moves": 17,
+          "eastRoad": false,
+          "finalRiver": false
+        },
+        {
+          "model": "circleRatio",
+          "moves": 19,
+          "eastRoad": true,
+          "finalRiver": false
+        },
+        {
+          "model": "fitted28",
+          "moves": 19,
+          "eastRoad": true,
+          "finalRiver": false
+        }
+      ]
+    }
+  ],
+  "shouchunCosts": [
+    {
+      "path": "current",
+      "moves": 38,
+      "staticCost": 349,
+      "transitionCost": 355,
+      "forestTiles": [
+        [
+          177,
+          105
+        ],
+        [
+          178,
+          104
+        ]
+      ]
+    },
+    {
+      "path": "observed",
+      "moves": 42,
+      "staticCost": 350,
+      "transitionCost": 350,
+      "forestTiles": []
+    }
+  ]
+}

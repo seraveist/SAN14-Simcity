@@ -16,6 +16,8 @@
 
 ## 자료
 
+- [하비 → 우이의 부대 조건과 지형 전환 검증, 다음 인게임 목표 지도](planning/wuyi-route-conditions.md)
+
 - [도시별 예외 제거와 공통 경로 탐색 검토](planning/unified-routing.md)
 
 - [v0.1 실전 자료 검증 · 국내·중국 스크린샷과 불러올 수 있는 배치 5종](planning/v0.1-field-validation.md)

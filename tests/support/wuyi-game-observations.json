@@ -1,5 +1,16 @@
 {
   "date": "2026-12-10",
+  "unitContext": {
+    "clarifiedAt": "2026-12-11",
+    "source": "사용자: 선박은 같고, 몇 개는 만총·방원으로 검증됨. 인원은 1천 명 동일",
+    "commonShip": "몽충",
+    "commonTroops": 1000,
+    "observedConfigurations": [
+      {"officer": "반장", "formation": "장사"},
+      {"officer": "만총", "formation": "방원"}
+    ],
+    "attribution": "(186,96)의 unit만 사진으로 확인됨. 나머지 사진의 장수·진형 귀속은 미확정이며, 비용 적합 여부로 사후 배정하지 않음"
+  },
   "source": "하비 출발 인게임 출진 미리보기 스크린샷의 노란 선을 육각칸으로 판독",
   "before": {
     "imageTime": "23:32:19",
