@@ -1994,5 +1994,115 @@
       "formation": "방원",
       "model": "circleRatio"
     }
+  ],
+  "mobilityOnly": [
+    {
+      "id": "wuyi-man-chong",
+      "goal": [
+        187,
+        93
+      ],
+      "match": true,
+      "moves": 21,
+      "landMobility": 15
+    },
+    {
+      "id": "wuyi-pan-zhang",
+      "goal": [
+        187,
+        93
+      ],
+      "match": true,
+      "moves": 19,
+      "landMobility": 21
+    },
+    {
+      "id": "wuyi-man-chong-A",
+      "goal": [
+        192,
+        91
+      ],
+      "match": true,
+      "moves": 13,
+      "landMobility": 15
+    },
+    {
+      "id": "wuyi-man-chong-B",
+      "goal": [
+        192,
+        92
+      ],
+      "match": true,
+      "moves": 16,
+      "landMobility": 15
+    }
+  ],
+  "navalSensitivity": [
+    {
+      "landMobility": 15,
+      "navalCostScale": 1,
+      "cases": [
+        {
+          "id": "wuyi-man-chong",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21
+        },
+        {
+          "id": "wuyi-man-chong-A",
+          "goal": [
+            192,
+            91
+          ],
+          "match": true,
+          "moves": 13
+        },
+        {
+          "id": "wuyi-man-chong-B",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 16
+        }
+      ]
+    },
+    {
+      "landMobility": 15,
+      "navalCostScale": 1.1,
+      "cases": [
+        {
+          "id": "wuyi-man-chong",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19
+        },
+        {
+          "id": "wuyi-man-chong-A",
+          "goal": [
+            192,
+            91
+          ],
+          "match": true,
+          "moves": 13
+        },
+        {
+          "id": "wuyi-man-chong-B",
+          "goal": [
+            192,
+            92
+          ],
+          "match": false,
+          "moves": 14
+        }
+      ]
+    }
   ]
 }

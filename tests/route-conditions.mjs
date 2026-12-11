@@ -146,7 +146,7 @@ const targets = [
 const benchmark = results.find(m=>m.id==='shared');
 if (benchmark.ceMatches!==20 || benchmark.habiMatches!==5) throw Error('Shared search baseline changed');
 const pairedCases = [...unitComparison.observations,...(unitComparison.targetObservations ?? [])].map(row=>({
-  id:row.id, formation:row.formation,
+  id:row.id, formation:row.formation, landMobility:row.landMobility,
   start:tile(unitComparison.start), goal:tile(row.goal ?? unitComparison.goal),
   observed:row.tiles.map(tile), full:true, blocked:finder.blocks(wuyi.plan),
 }));
@@ -160,6 +160,20 @@ const formationHypothesis = pairedCases.map(c=>{
   const model=models.find(m=>m.id===(c.formation==='방원'?'circleRatio':'shared'));
   return {...compare(c,run(model,c.start,c.goal,c.blocked)),formation:c.formation,model:model.id};
 });
+// Numeric experiment: no formation, officer, city or goal enters the cost function.
+// The public table is normalized to the observed reference land mobility 21.
+// Naval speed is unmeasured: scale 1 and scale 1.1 are alternative assumptions.
+const mobilityCost = (landMobility,navalCostScale=1) => terrain =>
+  Math.round(costs[terrain]*([14,24].includes(terrain)?navalCostScale:21/landMobility));
+const mobilityOnly = pairedCases.map(c=>({
+  ...compare(c,search(c.start,c.goal,c.blocked,mobilityCost(c.landMobility))),
+  landMobility:c.landMobility,
+}));
+const navalSensitivity = [1,1.1].map(navalCostScale=>({
+  landMobility:15,navalCostScale,
+  cases:pairedCases.filter(c=>c.landMobility===15).map(c=>
+    compare(c,search(c.start,c.goal,c.blocked,mobilityCost(c.landMobility,navalCostScale)))),
+}));
 const shouchun = cases[6];
 const currentPath = finder.search(shouchun.start,shouchun.goal,shouchun.blocked).tiles;
 const sum = (path,step) => path.slice(0,-1).reduce((value,t,i) =>
@@ -171,6 +185,6 @@ const shouchunCosts = [currentPath,shouchun.observed].map((path,i)=>({
 }));
 console.log(JSON.stringify({
   note:'이 결과는 각 시험 모델을 모든 기록에 일괄 적용한 비교다. 실제 사진의 장수·진형 귀속은 일부 미확정이다.',
-  models:results, targets, shouchunCosts, pairedUnits, formationHypothesis,
+  models:results, targets, shouchunCosts, pairedUnits, formationHypothesis, mobilityOnly, navalSensitivity,
 },null,2));
 
