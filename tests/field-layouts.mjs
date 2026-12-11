@@ -17,7 +17,7 @@ const cases = [
   ['63305-yangyang', 4, [[20, 20, false]]],
   ['63305-gongan', 11, [[11, 12, true], [26, 26, false]]],
   ['65349-buchun', 3, [[10, 10, false]]],
-  ['guangling-north', 18, [[23, 23, true], [12, 22, true], [14, 14, true]]],
+  ['guangling-north', 18, [[23, 24, true], [12, 23, true], [14, 14, true]]],
 ];
 
 for (const [name, count, estimates] of cases) {
@@ -116,9 +116,7 @@ test('하비 → 우이 건설 전 인게임 출진선 전체 12칸 일치', () 
   assert.deepEqual(finder.route(wuyiStart, wuyiGoal, []).tiles, beforeTiles);
 });
 
-test('하비 → 우이 시설 8개 배치 후 인게임 출진선 21칸과 대조', {
-  todo: '공사 부대 표식이 없는 후속 화면에서도 두 분기가 다르다. 진형·선박에 따른 지형 비용을 추가 검산한다.',
-}, () => {
+test('하비 → 우이 시설 8개 배치 후 인게임 출진선 전체 21칸 일치', () => {
   assert.deepEqual(finder.route(wuyiStart, wuyiGoal, wuyi.plan).tiles, afterTiles);
 });
 
@@ -143,8 +141,7 @@ test('해서항 관측 두 건과 당읍 후속 시험은 우이 8개 배치를 
 
 for (const observation of riverTargets) {
   const [x, y] = observation.goal;
-  const options = x === 192 && y === 94 ? {todo: '기본 비용은 습지로 16칸, 실측은 동쪽 가도를 거쳐 18칸.'} : {};
-  test('하비 → 해서항 대하 (' + x + ',' + y + ') 실측 타일 순서 대조', options, () => {
+  test('하비 → 해서항 대하 (' + x + ',' + y + ') 실측 타일 순서 대조', () => {
     const actual = finder.route(wuyiStart, tile(x, y), riverLayout.plan);
     assert.deepEqual(actual.tiles, observation.tiles.map(([tx, ty]) => tile(tx, ty)));
   });

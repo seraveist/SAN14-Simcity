@@ -10,7 +10,11 @@ const shouchun = {
   cost:[0,11,7,15,18,15,17,37,15,17,20,12,18,22,14,7,7,7,7,0,0,0,0,0,14],
   heuristic:7.51201916
 };
-export const profileFor = src => src===23037 ? shouchun : standard;
+// The Xiapi march previews reach the river earlier than the Guangling sample.
+const xiapi = {...standard, cost: standard.cost.slice()};
+xiapi.cost[14] = 10; // 대하
+const cityProfiles = new Map([[18225, xiapi], [23037, shouchun]]);
+export const profileFor = city => cityProfiles.get(city) ?? standard;
 
 // CE searches back from the destination. Equal priorities leave the queue in insertion order.
 class MinQueue {
