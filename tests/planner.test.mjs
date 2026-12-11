@@ -12,6 +12,7 @@ import {loadFixture,route} from './support/route.mjs';
 import {openWorld,validateRoutes,cityAt} from '../docs/js/world.mjs';
 import {Pathfinder,distance} from '../docs/js/search.mjs';
 import {Atlas} from '../docs/js/map.mjs';
+import {createProfile} from '../docs/js/mobility.mjs';
 const json=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
 const ref=json('./reference.json'), catalog=json('./support/routes.json'), demo=json('./support/demo.json');
 const world=openWorld(json('../docs/data/world.json'));
@@ -21,12 +22,13 @@ test('공개 지도에 전국 도시와 지역을 불러온다',()=>{
   assert.equal(world.data.areas.filter(a=>a.valid).length,343);
 });
 for(const r of [...ref.cases,...catalog.checks]){
-  const options = r.name === '토성 6개'
-    ? {todo: '공통 지형 비용에서 38칸. 수춘 출발 토성 6개 관측 42칸이 미해결이다.'} : {};
-  test('공통 탐색으로 CE 경로 대조 '+(r.name??r.tiles.at(-1)),options,()=>{
-    const s=r.tiles[0],d=r.tiles.at(-1),expected={tiles:r.tiles};
-    assert.deepEqual(finder.search(s,d,finder.blocks(r.plan)),expected);
-    assert.deepEqual(finder.route(s,d,r.plan),expected);
+  test('공통 탐색으로 CE 경로 대조 '+(r.name??r.tiles.at(-1)),()=>{
+    const s=r.tiles[0],d=r.tiles.at(-1);
+    // Recorded units: old Ravi policy Lv3, old Xiahou Yuan policy Lv2.
+    const unit={formation:6,ship:12,policyLevel:s===22195?3:2};
+    const actual=finder.search(s,d,finder.blocks(r.plan),createProfile(unit));
+    assert.deepEqual(actual.tiles,r.tiles);
+    assert.deepEqual(finder.route(s,d,r.plan,[],unit),actual);
   });
 }
 test('모든 도시에서 임의 타일 이동 및 도시 다섯 쌍의 공유 시설 재탐색',()=>{

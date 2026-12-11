@@ -1,0 +1,55 @@
+{
+  "legacy": {
+    "3001-6": {
+      "formation": 6,
+      "ship": 12,
+      "policyLevel": 3,
+      "navalPolicyLevel": 0,
+      "traits": []
+    },
+    "114-6": {
+      "formation": 6,
+      "ship": 12,
+      "policyLevel": 2,
+      "navalPolicyLevel": 0,
+      "traits": []
+    }
+  },
+  "wuyi": {
+    "842-4": {
+      "formation": 4,
+      "ship": 12,
+      "policyLevel": 5,
+      "navalPolicyLevel": 0,
+      "traits": []
+    },
+    "781-6": {
+      "formation": 6,
+      "ship": 12,
+      "policyLevel": 5,
+      "navalPolicyLevel": 0,
+      "traits": []
+    },
+    "3001-4": {
+      "formation": 4,
+      "ship": 12,
+      "policyLevel": 5,
+      "navalPolicyLevel": 0,
+      "traits": []
+    },
+    "618-7": {
+      "formation": 7,
+      "ship": 12,
+      "policyLevel": 5,
+      "navalPolicyLevel": 0,
+      "traits": []
+    },
+    "189-6": {
+      "formation": 6,
+      "ship": 12,
+      "policyLevel": 5,
+      "navalPolicyLevel": 0,
+      "traits": []
+    }
+  }
+}

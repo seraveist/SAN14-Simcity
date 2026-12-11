@@ -1,0 +1,4469 @@
+{
+  "build": "CE KO 1.0.2",
+  "mode": "departure preview, original function 0x2b2550 with flags 0,0",
+  "conditions": "Policy aggregate level and age supplied in the offline emulator; all trait aggregation, lookup tables, clamp and float arithmetic execute original instructions.",
+  "cases": [
+    {
+      "form": 1,
+      "policyLevel": 0,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 14.933334350585938
+    },
+    {
+      "form": 1,
+      "policyLevel": 1,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 102,
+      "effectTotal": 0,
+      "speed": 15.232000350952148
+    },
+    {
+      "form": 1,
+      "policyLevel": 2,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 104,
+      "effectTotal": 0,
+      "speed": 15.530668258666992
+    },
+    {
+      "form": 1,
+      "policyLevel": 3,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 106,
+      "effectTotal": 0,
+      "speed": 15.829334259033203
+    },
+    {
+      "form": 1,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 16.426666259765625
+    },
+    {
+      "form": 1,
+      "policyLevel": 10,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 120,
+      "effectTotal": 0,
+      "speed": 17.920000076293945
+    },
+    {
+      "form": 2,
+      "policyLevel": 0,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 21.33333396911621
+    },
+    {
+      "form": 2,
+      "policyLevel": 1,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 102,
+      "effectTotal": 0,
+      "speed": 21.760000228881836
+    },
+    {
+      "form": 2,
+      "policyLevel": 2,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 104,
+      "effectTotal": 0,
+      "speed": 22.18666648864746
+    },
+    {
+      "form": 2,
+      "policyLevel": 3,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 106,
+      "effectTotal": 0,
+      "speed": 22.61333465576172
+    },
+    {
+      "form": 2,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 23.46666717529297
+    },
+    {
+      "form": 2,
+      "policyLevel": 10,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 120,
+      "effectTotal": 0,
+      "speed": 25.60000228881836
+    },
+    {
+      "form": 3,
+      "policyLevel": 0,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 12.80000114440918
+    },
+    {
+      "form": 3,
+      "policyLevel": 1,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 102,
+      "effectTotal": 0,
+      "speed": 13.056000709533691
+    },
+    {
+      "form": 3,
+      "policyLevel": 2,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 104,
+      "effectTotal": 0,
+      "speed": 13.312000274658203
+    },
+    {
+      "form": 3,
+      "policyLevel": 3,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 106,
+      "effectTotal": 0,
+      "speed": 13.568000793457031
+    },
+    {
+      "form": 3,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 14.080000877380371
+    },
+    {
+      "form": 3,
+      "policyLevel": 10,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 120,
+      "effectTotal": 0,
+      "speed": 15.360000610351562
+    },
+    {
+      "form": 4,
+      "policyLevel": 0,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 13.866667747497559
+    },
+    {
+      "form": 4,
+      "policyLevel": 1,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 102,
+      "effectTotal": 0,
+      "speed": 14.144001007080078
+    },
+    {
+      "form": 4,
+      "policyLevel": 2,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 104,
+      "effectTotal": 0,
+      "speed": 14.421334266662598
+    },
+    {
+      "form": 4,
+      "policyLevel": 3,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 106,
+      "effectTotal": 0,
+      "speed": 14.698667526245117
+    },
+    {
+      "form": 4,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 15.253334045410156
+    },
+    {
+      "form": 4,
+      "policyLevel": 10,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 120,
+      "effectTotal": 0,
+      "speed": 16.64000129699707
+    },
+    {
+      "form": 5,
+      "policyLevel": 0,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 17.066667556762695
+    },
+    {
+      "form": 5,
+      "policyLevel": 1,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 102,
+      "effectTotal": 0,
+      "speed": 17.408000946044922
+    },
+    {
+      "form": 5,
+      "policyLevel": 2,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 104,
+      "effectTotal": 0,
+      "speed": 17.74933433532715
+    },
+    {
+      "form": 5,
+      "policyLevel": 3,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 106,
+      "effectTotal": 0,
+      "speed": 18.090665817260742
+    },
+    {
+      "form": 5,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 18.773334503173828
+    },
+    {
+      "form": 5,
+      "policyLevel": 10,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 120,
+      "effectTotal": 0,
+      "speed": 20.48000144958496
+    },
+    {
+      "form": 6,
+      "policyLevel": 0,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 19.200000762939453
+    },
+    {
+      "form": 6,
+      "policyLevel": 1,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 102,
+      "effectTotal": 0,
+      "speed": 19.584001541137695
+    },
+    {
+      "form": 6,
+      "policyLevel": 2,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 104,
+      "effectTotal": 0,
+      "speed": 19.968000411987305
+    },
+    {
+      "form": 6,
+      "policyLevel": 3,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 106,
+      "effectTotal": 0,
+      "speed": 20.352001190185547
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 6,
+      "policyLevel": 10,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 120,
+      "effectTotal": 0,
+      "speed": 23.040000915527344
+    },
+    {
+      "form": 7,
+      "policyLevel": 0,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 7,
+      "policyLevel": 1,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 102,
+      "effectTotal": 0,
+      "speed": 28.288002014160156
+    },
+    {
+      "form": 7,
+      "policyLevel": 2,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 104,
+      "effectTotal": 0,
+      "speed": 28.842668533325195
+    },
+    {
+      "form": 7,
+      "policyLevel": 3,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 106,
+      "effectTotal": 0,
+      "speed": 29.397335052490234
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 7,
+      "policyLevel": 10,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 120,
+      "effectTotal": 0,
+      "speed": 33.28000259399414
+    },
+    {
+      "form": 8,
+      "policyLevel": 0,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 9.600000381469727
+    },
+    {
+      "form": 8,
+      "policyLevel": 1,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 102,
+      "effectTotal": 0,
+      "speed": 9.792000770568848
+    },
+    {
+      "form": 8,
+      "policyLevel": 2,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 104,
+      "effectTotal": 0,
+      "speed": 9.984000205993652
+    },
+    {
+      "form": 8,
+      "policyLevel": 3,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 106,
+      "effectTotal": 0,
+      "speed": 10.176000595092773
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 8,
+      "policyLevel": 10,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 120,
+      "effectTotal": 0,
+      "speed": 11.520000457763672
+    },
+    {
+      "form": 9,
+      "policyLevel": 0,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 10.666666984558105
+    },
+    {
+      "form": 9,
+      "policyLevel": 1,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 102,
+      "effectTotal": 0,
+      "speed": 10.880000114440918
+    },
+    {
+      "form": 9,
+      "policyLevel": 2,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 104,
+      "effectTotal": 0,
+      "speed": 11.09333324432373
+    },
+    {
+      "form": 9,
+      "policyLevel": 3,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 106,
+      "effectTotal": 0,
+      "speed": 11.30666732788086
+    },
+    {
+      "form": 9,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 11.733333587646484
+    },
+    {
+      "form": 9,
+      "policyLevel": 10,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 120,
+      "effectTotal": 0,
+      "speed": 12.80000114440918
+    },
+    {
+      "form": 10,
+      "policyLevel": 0,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 12.80000114440918
+    },
+    {
+      "form": 10,
+      "policyLevel": 1,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 102,
+      "effectTotal": 0,
+      "speed": 13.056000709533691
+    },
+    {
+      "form": 10,
+      "policyLevel": 2,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 104,
+      "effectTotal": 0,
+      "speed": 13.312000274658203
+    },
+    {
+      "form": 10,
+      "policyLevel": 3,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 106,
+      "effectTotal": 0,
+      "speed": 13.568000793457031
+    },
+    {
+      "form": 10,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 14.080000877380371
+    },
+    {
+      "form": 10,
+      "policyLevel": 10,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 120,
+      "effectTotal": 0,
+      "speed": 15.360000610351562
+    },
+    {
+      "form": 11,
+      "policyLevel": 0,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 10.666666984558105
+    },
+    {
+      "form": 11,
+      "policyLevel": 1,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 103,
+      "effectTotal": 0,
+      "speed": 10.98666763305664
+    },
+    {
+      "form": 11,
+      "policyLevel": 2,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 105,
+      "effectTotal": 0,
+      "speed": 11.200000762939453
+    },
+    {
+      "form": 11,
+      "policyLevel": 3,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 107,
+      "effectTotal": 0,
+      "speed": 11.413333892822266
+    },
+    {
+      "form": 11,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 12.266667366027832
+    },
+    {
+      "form": 11,
+      "policyLevel": 10,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 150,
+      "effectTotal": 0,
+      "speed": 16.0
+    },
+    {
+      "form": 12,
+      "policyLevel": 0,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 21.33333396911621
+    },
+    {
+      "form": 12,
+      "policyLevel": 1,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 103,
+      "effectTotal": 0,
+      "speed": 21.97333526611328
+    },
+    {
+      "form": 12,
+      "policyLevel": 2,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 105,
+      "effectTotal": 0,
+      "speed": 22.400001525878906
+    },
+    {
+      "form": 12,
+      "policyLevel": 3,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 107,
+      "effectTotal": 0,
+      "speed": 22.82666778564453
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 12,
+      "policyLevel": 10,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 150,
+      "effectTotal": 0,
+      "speed": 32.0
+    },
+    {
+      "form": 13,
+      "policyLevel": 0,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 32.0
+    },
+    {
+      "form": 13,
+      "policyLevel": 1,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 103,
+      "effectTotal": 0,
+      "speed": 32.96000289916992
+    },
+    {
+      "form": 13,
+      "policyLevel": 2,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 105,
+      "effectTotal": 0,
+      "speed": 33.60000228881836
+    },
+    {
+      "form": 13,
+      "policyLevel": 3,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 107,
+      "effectTotal": 0,
+      "speed": 34.2400016784668
+    },
+    {
+      "form": 13,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 36.80000305175781
+    },
+    {
+      "form": 13,
+      "policyLevel": 10,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 150,
+      "effectTotal": 0,
+      "speed": 48.000003814697266
+    },
+    {
+      "form": 14,
+      "policyLevel": 0,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 14,
+      "policyLevel": 1,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 14,
+      "policyLevel": 2,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 14,
+      "policyLevel": 3,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 14,
+      "policyLevel": 10,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 2,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 2,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 2,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 2,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 3,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 3,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 3,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 3,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 4,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 4,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 4,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 4,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 5,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 31.68000030517578
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 5,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 5,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 5,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 41.60000228881836
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 6,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 31.68000030517578
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 6,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 6,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 6,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 41.60000228881836
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 7,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 7,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 7,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 7,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 8,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 31.68000030517578
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 8,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 8,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 8,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 41.60000228881836
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 9,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 31.68000030517578
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 9,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 9,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 9,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 41.60000228881836
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 10,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 31.68000030517578
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 10,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 10,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 10,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 41.60000228881836
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 11,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 31.68000030517578
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 11,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 11,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 11,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 41.60000228881836
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 12,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 12,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 12,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 12,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 13,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 13,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 13,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 13,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 14,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 14,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 14,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 14,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 15,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 15,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 15,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 15,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 16,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 16,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 16,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 16,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 17,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 17,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 17,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 17,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 18,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 7,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 18,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 30.506668090820312
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 18,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 14,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 18,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 100,
+      "effectTotal": 0,
+      "speed": 27.733335494995117
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        4
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        4
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        4
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        4
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        4
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        4
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        14
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        14
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        14
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        14
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        14
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        14
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        19
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        19
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        19
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        19
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        19
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        19
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        65
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        65
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        65
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        65
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        65
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        65
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        68
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        68
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        68
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        68
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        68
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        68
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        69
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        69
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        69
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        69
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        69
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        69
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        70
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        70
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        70
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        70
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        70
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        70
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        97
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        97
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        97
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        97
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        97
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        97
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 4,
+      "speed": 25.34400177001953
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 4,
+      "speed": 12.672000885009766
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 4,
+      "speed": 29.44000244140625
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 4,
+      "speed": 25.34400177001953
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 4,
+      "speed": 12.672000885009766
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 4,
+      "speed": 29.44000244140625
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        159
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        159
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        159
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        159
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        159
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        159
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        160
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        160
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        160
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        160
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        160
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        160
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        161
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        161
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        161
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        161
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        161
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        161
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        166
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 9,
+      "speed": 30.624000549316406
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        166
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 9,
+      "speed": 15.312000274658203
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        166
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 9,
+      "speed": 35.57333755493164
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        166
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 9,
+      "speed": 30.624000549316406
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        166
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 9,
+      "speed": 15.312000274658203
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        166
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 9,
+      "speed": 35.57333755493164
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        167
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        167
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        167
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        167
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        167
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        167
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        172
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        172
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        172
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        172
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        172
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        172
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 4,
+      "speed": 25.34400177001953
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 4,
+      "speed": 12.672000885009766
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 4,
+      "speed": 29.44000244140625
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 4,
+      "speed": 25.34400177001953
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 4,
+      "speed": 12.672000885009766
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 4,
+      "speed": 29.44000244140625
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        188
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        188
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        188
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        188
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        188
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        188
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        198
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 6,
+      "speed": 27.45599937438965
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        198
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 6,
+      "speed": 13.727999687194824
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        198
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 6,
+      "speed": 31.893335342407227
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        198
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 6,
+      "speed": 27.45599937438965
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        198
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 6,
+      "speed": 13.727999687194824
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        198
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 6,
+      "speed": 31.893335342407227
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        207
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        207
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        207
+      ],
+      "active": false,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        207
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 8,
+      "policyLevel": 5,
+      "traits": [
+        207
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 10.5600004196167
+    },
+    {
+      "form": 12,
+      "policyLevel": 5,
+      "traits": [
+        207
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 115,
+      "effectTotal": 0,
+      "speed": 24.533334732055664
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 49,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 49,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144,
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 49,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 50,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 50,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144,
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 50,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 59,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 59,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144,
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 59,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 4,
+      "speed": 25.34400177001953
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 4,
+      "speed": 25.34400177001953
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144,
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 4,
+      "speed": 25.34400177001953
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 64,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 4,
+      "speed": 25.34400177001953
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 64,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 4,
+      "speed": 25.34400177001953
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144,
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 64,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 4,
+      "speed": 25.34400177001953
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 65,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 5,
+      "speed": 26.400001525878906
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 65,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 5,
+      "speed": 26.400001525878906
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144,
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 65,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 5,
+      "speed": 26.400001525878906
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 69,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 5,
+      "speed": 26.400001525878906
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 69,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 5,
+      "speed": 26.400001525878906
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144,
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 69,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 5,
+      "speed": 26.400001525878906
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 70,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 6,
+      "speed": 27.45599937438965
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 70,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 6,
+      "speed": 27.45599937438965
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144,
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 70,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 6,
+      "speed": 27.45599937438965
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 79,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 6,
+      "speed": 27.45599937438965
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 79,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 6,
+      "speed": 27.45599937438965
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144,
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 79,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 6,
+      "speed": 27.45599937438965
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 80,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 7,
+      "speed": 28.512001037597656
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 80,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 7,
+      "speed": 28.512001037597656
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144,
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 80,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 7,
+      "speed": 28.512001037597656
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 89,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 7,
+      "speed": 28.512001037597656
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 89,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 7,
+      "speed": 28.512001037597656
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144,
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 89,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 7,
+      "speed": 28.512001037597656
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 90,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 8,
+      "speed": 29.56800079345703
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 90,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 8,
+      "speed": 29.56800079345703
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144,
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 90,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 8,
+      "speed": 29.56800079345703
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 100,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 8,
+      "speed": 29.56800079345703
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 100,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 8,
+      "speed": 29.56800079345703
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144,
+        177
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 100,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 8,
+      "speed": 29.56800079345703
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        4,
+        166
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 9,
+      "speed": 30.624000549316406
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        4,
+        161
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        19,
+        167
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        4,
+        166,
+        198
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 15,
+      "speed": 31.68000030517578
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        144,
+        166
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 13,
+      "speed": 31.68000030517578
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        68,
+        70,
+        161
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 5,
+      "policyLevel": 5,
+      "traits": [],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": false,
+      "crane": true,
+      "policyPercent": 110,
+      "effectTotal": 0,
+      "speed": 21.1200008392334
+    },
+    {
+      "form": 6,
+      "policyLevel": 5,
+      "traits": [
+        188
+      ],
+      "active": true,
+      "terrain": 1,
+      "age": 60,
+      "confused": true,
+      "crane": false,
+      "policyPercent": 110,
+      "effectTotal": 8,
+      "speed": 29.56800079345703
+    }
+  ]
+}

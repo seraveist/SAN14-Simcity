@@ -76,8 +76,9 @@ class CostTrace(Engine):
             self.call(0x2b2550, self.work+0x2000, form, 0, 0, self.hexes+32*tile)
             speed = float32(self.vm.reg_read(UC_X86_REG_XMM0))
             terrain[str(kind)] = {'raw': raw, 'speed': speed, 'flags': flags}
-        # The heuristic samples ordinary road terrain with no target-hex modifier.
-        self.call(0x2b2550, self.work+0x2000, self.q(self.root+0x77428+8*formation), 0, 0, 0)
+        # Native search supplies a temporary ROAD hex, not the officer's source hex.
+        road = next(i for i, row in enumerate(board) if row[0] == 2)
+        self.call(0x2b2550, self.work+0x2000, self.q(self.root+0x77428+8*formation), 0, 0, self.hexes+32*road)
         base_speed = float32(self.vm.reg_read(UC_X86_REG_XMM0))
         return {'baseSpeed': base_speed, 'heuristic': self.heuristic, 'terrain': terrain}
 

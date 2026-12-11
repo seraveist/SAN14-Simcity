@@ -206,7 +206,7 @@ def check(chrome, url, image=None):
                 while not list(downloads.glob('*.json')) and time.monotonic()<end:time.sleep(.08)
                 saved=next(downloads.glob('*.json'))
                 plan=json.loads(saved.read_text(encoding='utf8'))
-                assert plan['version']==4 and len(plan['routes'])==5 and plan['removedWalls']==[22180] and [22629,22410] in plan['routes']
+                assert plan['version']==5 and len(plan['routes'])==len(plan['units'])==5 and plan['removedWalls']==[22180] and [22629,22410] in plan['routes']
                 # Import a previous public save that assigned this facility to a city.
                 saved.write_text(json.dumps(dict(plan,version=3,plan=[[22630,9,2]])),encoding='utf8')
                 js("E('undo').click()")
@@ -267,8 +267,55 @@ def check(chrome, url, image=None):
                 wuyi=Path(__file__).resolve().parents[1]/'planning/field-layouts/wuyi-only.json'
                 load_plan(wuyi)
                 route_info('19칸')
+                js("E('unitSettings').open=true")
+                def unit_value(id,value):
+                    js("E(%s).value=%s;E(%s).dispatchEvent(new Event('change'))"%(json.dumps(id),json.dumps(value),json.dumps(id)))
+                unit_value('unitFormation',4)
+                route_info('21칸')
+                unit_value('unitFormation',7)
+                route_info('18칸')
+                assert js("E('unitMobility').textContent.includes('30.507') && E('unitMobility').textContent.includes('21.333')")
+                unit_value('unitNavalPolicy',5)
+                wait("E('unitMobility').textContent.includes('24.533')")
+                unit_value('unitNavalPolicy',0)
+                js("[...E('unitTraits').querySelectorAll('input')].find(i=>i.value==='166').click()")
+                wait("E('unitMobility').textContent.includes('+45%')")
+                js("[...E('unitTraits').querySelectorAll('input')].find(i=>i.value==='198').click()")
+                wait("E('unitMobility').textContent.includes('+50%')")
+                assert js("JSON.parse(localStorage.getItem('san14-simcity:public-world:v2')).units[0].traits.join(',')==='166,198'")
+                call('Page.reload')
+                wait("document.getElementById('unitFormation')?.value==='7'")
+                js("window.E=id=>document.getElementById(id)")
+                assert js("[...E('unitTraits').querySelectorAll('input')].find(i=>i.value==='166').checked && [...E('unitTraits').querySelectorAll('input')].find(i=>i.value==='198').checked")
+                js("E('originCity').value=22195;E('targetCity').value=27251;E('addRoute').click()")
+                wait("E('routes').children.length===2 && !E('routes').textContent.includes('계산 중')")
+                unit_value('unitFormation',4)
+                units=js("JSON.parse(localStorage.getItem('san14-simcity:public-world:v2')).units")
+                assert [u['formation'] for u in units]==[7,4]
+                js("E('routes').firstChild.firstChild.click()")
+                assert js("E('unitFormation').value==='7'")
+                for trait in ['166','198','177']:
+                    js("[...E('unitTraits').querySelectorAll('input')].find(i=>i.value==="+json.dumps(trait)+").click()")
+                unit_value('unitAge',65)
+                wait("!E('unitAgeLabel').hidden && E('unitMobility').textContent.includes('+25%')")
+                js("[...E('unitTraits').querySelectorAll('input')].find(i=>i.value==='144').click()")
+                wait("E('unitMobility').textContent.includes('+25%')")
+                current=js("JSON.parse(localStorage.getItem('san14-simcity:public-world:v2'))")
+                invalid=Path(profile)/'invalid-unit.json'
+                bad=json.loads(json.dumps(current));bad['units'][0]['formation']=999
+                invalid.write_text(json.dumps(bad),encoding='utf8');load_plan(invalid)
+                wait("E('dialog').open && E('dialogTitle').textContent==='배치 불러오기 실패'")
+                assert js("JSON.parse(localStorage.getItem('san14-simcity:public-world:v2')).units[0].formation===7")
+                js("E('close').click()")
+                restored=Path(profile)/'unit-save.json';restored.write_text(json.dumps(current),encoding='utf8')
+                unit_value('unitFormation',6);load_plan(restored)
+                wait("E('unitFormation').value==='7' && !E('routes').textContent.includes('계산 중')")
+                assert js("E('unitAge').value==='65' && E('unitMobility').textContent.includes('+25%')")
+                if image:
+                    js("E('unitSettings').open=true;E('unitSettings').scrollIntoView({block:'center'})")
+                    image.with_name(image.stem+'-units.png').write_bytes(base64.b64decode(call('Page.captureScreenshot',format='png')['data']))
                 print(json.dumps(dict(url=url,cities=51,map_clicks=True,custom_target=True,shared_plan=True,
-                    routes=5,save_reload=True,mobile=True)))
+                    routes=5,save_reload=True,mobile=True,unit_settings=True)))
         finally:
             proc.terminate()
             proc.wait(timeout=10)

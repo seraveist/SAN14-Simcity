@@ -30,6 +30,11 @@
       "name": "build_board.py",
       "bytes": 8624,
       "sha256": "bbf9e6516e95f5ad52b3e9f4154e8a5418a94b929bedc83990a35a6ed339ad3f"
+    },
+    {
+      "name": "mobility_317.bin.gz",
+      "bytes": 168918,
+      "sha256": "1070201f1eef4eab1a707f275c80142968f15da7e21889512da7a3e29954491d"
     }
   ],
   "codeDigests64": {
@@ -40,5 +45,6 @@
     "0x2b2550": "7222b288fc438ae0848cd90a111d1d563887e8dc4959785d2f249e7bc19fb0ed"
   },
   "liveTimestamp": "0x6ad06f53",
-  "offlineReplayIdentical": true
+  "offlineReplayIdentical": true,
+  "mobilityCases": 317
 }

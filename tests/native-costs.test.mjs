@@ -5,9 +5,11 @@ import {nativeSearch,heuristicFactor} from './support/native-cost-search.mjs';
 import {finder,data} from './route-conditions.mjs';
 import {Pathfinder,distance} from '../docs/js/search.mjs';
 import {cityAt} from '../docs/js/world.mjs';
+import {createProfile} from '../docs/js/mobility.mjs';
 
 const read=file=>JSON.parse(readFileSync(new URL(file,import.meta.url),'utf8'));
 const legacy=read('./support/ce-native-legacy.json'), wuyi=read('./support/ce-native-wuyi.json');
+const settings=read('./support/native-units.json');
 for(const suite of [legacy,wuyi]){
   for(const row of suite.cases){
     test('원본 비용과 경로 전체 일치 '+row.id,()=>{
@@ -15,6 +17,10 @@ for(const suite of [legacy,wuyi]){
       assert.equal(heuristicFactor(input),input.heuristic);
       const actual=nativeSearch(finder,input,row.native.tiles[0],row.native.tiles.at(-1),finder.blocks(row.plan));
       assert.deepEqual(actual,{tiles:row.native.tiles,cost:row.native.cost});
+      const unit=settings[suite.suite][row.profile],calculated=createProfile(unit);
+      assert.equal(calculated.baseSpeed,input.baseSpeed);
+      for(const [id,value] of Object.entries(input.terrain))assert.deepEqual(calculated.terrain[id],{raw:value.raw,speed:value.speed});
+      assert.deepEqual(finder.route(row.native.tiles[0],row.native.tiles.at(-1),row.plan,[],unit),actual);
     });
   }
 }

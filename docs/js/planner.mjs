@@ -1,8 +1,9 @@
 import {Atlas,drawRestriction} from './map.mjs?v=7';
 import {byId as el,tileXY,entries,replay} from './data.mjs?v=7';
 import {openWorld,colors,maxRoutes,passable,cityAt,validateRoutes} from './world.mjs?v=7';
+import {formations,ships,previewTraits,normalizeUnit,createProfile,traitTotal} from './mobility.mjs?v=11';
 
-const state={board:null,selected:null,origin:null,lines:[],active:-1};
+const state={board:null,selected:null,origin:null,lines:[],active:-1,newUnit:normalizeUnit()};
 const storageKey='san14-simcity:public-world:v2';
 let atlas,worker,revision=0;
 const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
@@ -113,27 +114,57 @@ function hover(tile){
   el('hover').hidden=!t?.[0]||!el('tilePopup').hidden;
   if(!el('hover').hidden)el('hover').textContent=state.board.data.areas[t[1]].name+' · '+state.board.data.terrain_names[t[0]]+'  ('+tileXY(tile).join(', ')+')';
 }
-function makeLine(from,to) {
+function makeLine(from,to,unit=state.newUnit) {
   const slot=colors.findIndex((_,i)=>!state.lines.some(l=>l.slot===i));
-  return {from,to,slot,color:colors[slot],result:null,pending:true};
+  return {from,to,unit:normalizeUnit(unit),slot,color:colors[slot],result:null,pending:true};
 }
 function planFile(){
   const removedWalls=[...state.board.removedWalls];
-  return {version:4,map:'ce-world-1',routes:state.lines.map(l=>[l.from,l.to]),plan:entries(state.board),removedWalls};
+  return {version:5,map:'ce-world-1',routes:state.lines.map(l=>[l.from,l.to]),units:state.lines.map(l=>l.unit),newUnit:state.newUnit,plan:entries(state.board),removedWalls};
 }
 function loadPlan(p){
   let routes;
   if(p?.version===1 && p.map==='ce-ko-1.0.2-gwangneung-v1' && p.mode==='demo' && typeof p.route==='string'){
     routes=[p.route.split(' → ').map(name=>data().cities.find(city=>city.name===name)?.center)];
-  } else if((p?.version===2||[3,4].includes(p?.version)&&Array.isArray(p.removedWalls)) && p.map==='ce-world-1') routes=p.routes;
+  } else if((p?.version===2||[3,4,5].includes(p?.version)&&Array.isArray(p.removedWalls)) && p.map==='ce-world-1') routes=p.routes;
   else throw new Error('전국 지도용 배치 파일을 선택하세요.');
   const checked=validateRoutes(data(),routes),b=replay(data(),p.plan,p.version>=3?p.removedWalls:[]);
+  if(p.version===5&&(!Array.isArray(p.units)||p.units.length!==checked.length))throw new Error('경로별 부대 조건을 확인하세요.');
+  const units=checked.map((_,i)=>normalizeUnit(p.version===5?p.units[i]:undefined));
+  const nextUnit=normalizeUnit(p.version===5?p.newUnit:undefined);
   closeTile();
   state.board=b;state.lines=[];
-  for(const [from,to] of checked)state.lines.push(makeLine(from,to));
+  state.newUnit=nextUnit;
+  for(const [i,[from,to]] of checked.entries())state.lines.push(makeLine(from,to,units[i]));
   state.active=state.lines[0]?.slot??-1;state.origin=null;state.selected=null;
 }
 function remember(){try{localStorage.setItem(storageKey,JSON.stringify(planFile()));}catch{/* Private browsing. */}}
+function unitControls(){
+  const line=state.lines.find(l=>l.slot===state.active),unit=line?.unit??state.newUnit;
+  if(line)state.newUnit=normalizeUnit(unit);
+  el('unitFormation').value=unit.formation;el('unitShip').value=unit.ship;
+  el('unitPolicy').value=unit.policyLevel;el('unitNavalPolicy').value=unit.navalPolicyLevel;
+  el('unitAge').value=unit.age;el('unitConfused').checked=unit.confused;el('unitCrane').checked=unit.crane;
+  for(const input of el('unitTraits').querySelectorAll('input'))input.checked=unit.traits.includes(Number(input.value));
+  el('unitAgeLabel').hidden=!unit.traits.some(id=>id===144||id===177);
+  el('unitConfusedLabel').hidden=!unit.traits.includes(188);
+  el('unitCraneLabel').hidden=unit.formation!==5;
+  const form=formations.find(f=>f[0]===unit.formation)[1],ship=ships.find(f=>f[0]===unit.ship)[1];
+  el('unitSummary').textContent='부대 조건 · '+form+' / '+ship+' · 강화 Lv'+unit.policyLevel;
+  el('unitTarget').textContent=line?'선택 경로 '+(line.slot+1)+'에 적용합니다. 새 경로도 같은 조건으로 추가됩니다.':'새 경로에 적용할 조건입니다.';
+  const profile=createProfile(unit),percent=traitTotal(unit)*5;
+  el('unitMobility').textContent='실효 기동 · 육상 '+profile.baseSpeed.toFixed(3)+' / 수상 '+profile.terrain[14].speed.toFixed(3)+(percent?' · 개성 +'+percent+'%':'');
+}
+function editUnit(){
+  if(!el('unitAge').checkValidity()){el('unitAge').reportValidity();return;}
+  const unit=normalizeUnit({formation:Number(el('unitFormation').value),ship:Number(el('unitShip').value),
+    policyLevel:Number(el('unitPolicy').value),navalPolicyLevel:Number(el('unitNavalPolicy').value),
+    traits:[...el('unitTraits').querySelectorAll('input:checked')].map(i=>Number(i.value)),age:Number(el('unitAge').value),
+    confused:el('unitConfused').checked,crane:el('unitCrane').checked});
+  const line=state.lines.find(l=>l.slot===state.active);
+  if(line)line.unit=unit;
+  state.newUnit=normalizeUnit(unit);recalculate();
+}
 function prompt(){
   el('prompt').textContent=state.origin!=null?label(state.origin)+' 출발 · 목표 도시나 타일을 누르세요':
     state.lines.length===maxRoutes?'경로 5개 설정됨 · 타일을 눌러 시설을 배치하세요':'지도에서 타일을 선택하세요';
@@ -159,13 +190,13 @@ function drawList(){
   });
   el('routes').replaceChildren(...rows);
   el('routeCount').textContent=state.lines.length+' / '+maxRoutes;
-  prompt();atlas.render();
+  unitControls();prompt();atlas.render();
 }
 function recalculate(){
   revision++;
   for(const l of state.lines){l.pending=true;l.result=null;l.error=null;}
   drawList();detail();remember();
-  worker.postMessage({revision,routes:state.lines.map(l=>[l.from,l.to]),plan:entries(state.board),removedWalls:[...state.board.removedWalls]});
+  worker.postMessage({revision,routes:state.lines.map(l=>[l.from,l.to]),units:state.lines.map(l=>l.unit),plan:entries(state.board),removedWalls:[...state.board.removedWalls]});
 }
 function addRoute(from,to){
   const routes=state.lines.map(l=>[l.from,l.to]);
@@ -245,13 +276,20 @@ async function start(){
   const d=data(),cities=[...d.cities].sort((a,b)=>a.name.localeCompare(b.name,'ko'));
   for(const id of ['originCity','targetCity'])el(id).replaceChildren(...cities.map(c=>new Option(c.name,c.center)));
   el('originCity').value=23037;el('targetCity').value=22195;
+  for(const [id,options] of [['unitFormation',formations],['unitShip',ships]])el(id).replaceChildren(...options.map(([value,name])=>new Option(name,value)));
+  for(const id of ['unitPolicy','unitNavalPolicy'])el(id).replaceChildren(...Array.from({length:11},(_,i)=>new Option(i?'Lv'+i:'없음',i)));
+  for(const [id,name] of previewTraits){
+    const label=node('label'),input=node('input');input.type='checkbox';input.value=id;
+    label.className='check';label.append(input,document.createTextNode(name));el('unitTraits').append(label);
+  }
+  for(const input of el('unitSettings').querySelectorAll('input,select'))input.onchange=editUnit;
   for(const icon of el('layerKey').querySelectorAll('canvas')){
     drawRestriction(icon.getContext('2d'),icon.width/2,icon.height/2,icon.dataset.reason,8);
   }
   el('regions').replaceChildren(...d.areas.filter(a=>a.valid).map(a=>new Option(a.name,a.name)));
   try{const stored=localStorage.getItem(storageKey)??localStorage.getItem('san14-simcity:ce-ko-1.0.2-gwangneung-v1:demo');if(stored)loadPlan(JSON.parse(stored));}catch{/* Invalid or unavailable storage. */}
   atlas=new Atlas(el('map'),()=>state,pick,hover,cursor,positionTile,clearSelection);
-  worker=new Worker(new URL('./world-worker.mjs?v=10',import.meta.url),{type:'module'});
+  worker=new Worker(new URL('./world-worker.mjs?v=11',import.meta.url),{type:'module'});
   const fail=msg=>{for(const l of state.lines){l.pending=false;l.error=msg;}drawList();el('prompt').textContent=msg;};
   worker.onerror=()=>fail('계산기를 시작할 수 없습니다. 페이지를 다시 열어 주세요.');
   worker.onmessage=({data:reply})=>{

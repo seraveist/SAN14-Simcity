@@ -631,4 +631,13 @@ dialog ol {
 #routes i { display:grid; place-items:center; min-width:18px; height:18px; font-size:11px; font-style:normal; color:white; background:var(--route-color); border-radius:50%; }
 #routes button:last-child { padding:4px 8px; }
 .route-block .primary { margin-top:8px; }
+.unit-settings { margin-top:12px; border-top:1px solid #c8d0bf; padding-top:10px; font-size:12px; }
+.unit-settings summary { cursor:pointer; font-weight:600; line-height:1.6; }
+.unit-settings .fields { margin-top:8px; }
+.unit-settings .muted { font-size:11px; line-height:1.6; margin:8px 0; }
+.unit-settings fieldset { display:flex; flex-wrap:wrap; gap:6px 14px; border:1px solid #c8d0bf; margin:10px 0; padding:8px; }
+.unit-settings .check { display:flex; align-items:center; gap:5px; font-size:12px; margin:2px 0; }
+.unit-settings input[type=checkbox] { width:16px; height:16px; margin:0; }
+.unit-settings input[type=number] { width:100%; min-width:0; }
+.unit-settings .unit-mobility { color:#254b3d; line-height:1.6; margin:9px 0; }
 @media(max-width:620px){.map-prompt{font-size:10px;}.mast-inner nav{gap:4px;}}

@@ -2,7 +2,11 @@
 
 삼국지14 CE 한국어판 1.0.2용 건설·침공로 시뮬레이터다. 전국 220 × 220 타일, 51개 도시, 343개 지역에서 건설과 경로를 계획할 수 있다. 현재 공개판의 소스와 배포 이력은 `main`의 `docs/`에서 확인한다. [공개 지도](https://seraveist.github.io/SAN14-Simcity/) · [배포 소스 이력](https://github.com/seraveist/SAN14-Simcity/commits/main/docs)
 
-## 현재 인수인계 — 2026-12-11
+## 최신 후속 작업 — 2026-12-11
+
+Windows 원본 환경을 복구하고 정책·개성 계산과 공통 탐색을 제품에 적용했다. [최신 인수인계](local-codex-handoff.md)와 [실효 기동 적용 보고서](ce-mobility-integration.md)를 먼저 읽는다. 기동 317조건·원본 경로 31건을 검증했으며, 경로별 부대 조건과 저장 버전 5를 지원한다.
+
+## 이전 인수인계 — Windows 복구 전
 
 **로컬 Codex는 [최종 인수인계](local-codex-handoff.md)를 먼저 읽는다.** 이어받을 브랜치는 `research/wuyi-route-conditions`다. 마지막 수식 연구 커밋은 `6aefd22`, 확인한 공개판 main은 `610698e`이며 연구 브랜치의 `docs/`는 공개판과 같다.
 

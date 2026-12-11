@@ -1,12 +1,6 @@
 import {W,size} from './data.mjs?v=7';
 import {cityAt,passable} from './world.mjs?v=7';
-
-// One terrain cost table applies to every origin and destination.
-const terrainCosts = Object.freeze([
-  0,11,7,14,18,14,17,36,14,17,19,12,18,22,14,7,7,7,7,0,0,0,0,0,14
-]);
-// A lower bound on every step keeps A* from overestimating the remaining cost.
-const minimumStepCost = Math.min(...terrainCosts.filter(cost => cost > 0));
+import {createProfile,edgeCost,heuristicFactor} from './mobility.mjs?v=11';
 
 // CE searches back from the destination. Equal priorities leave the queue in insertion order.
 class MinQueue {
@@ -59,11 +53,13 @@ export class Pathfinder {
     }
     return cells;
   }
-  search(src,dst,blocked) {
+  search(src,dst,blocked,profile=createProfile()) {
     if(!passable(this.data,src)||!passable(this.data,dst)||blocked.has(src)||blocked.has(dst))return null;
     const sourceCity=cityAt(this.data,src);
     const best=new Int32Array(size),next=new Int32Array(size);
     const destinationCity=cityAt(this.data,dst);
+    const factor=heuristicFactor(profile);
+    const costs=Object.fromEntries(Object.entries(profile.terrain).map(([id,input])=>[id,edgeCost(input)]));
     best.fill(0x7fffffff);best[dst]=0;
     const queue=new MinQueue();queue.add(dst,0,0);
     while(queue.items.length){
@@ -71,21 +67,24 @@ export class Pathfinder {
       if(item.cost!==best[t])continue;
       if(t===src){
         const tiles=[t];while(tiles.at(-1)!==dst)tiles.push(next[tiles.at(-1)]);
-        return {tiles};
+        return {tiles,cost:item.cost};
       }
       for(const n of this.edges[t]){
         if(blocked.has(n))continue;
         const city=cityAt(this.data,n);
         if(city!==null && city!==sourceCity && city!==destinationCity)continue;
-        const candidate=item.cost+terrainCosts[this.data.tiles[n][0]];
+        const step=costs[this.data.tiles[n][0]];
+        if(step===undefined)throw new Error('지형 이동 조건이 없습니다.');
+        const candidate=item.cost+step;
         if(candidate>=best[n])continue;
         best[n]=candidate;next[n]=t;
-        queue.add(n,candidate,candidate+distance(n,src)*minimumStepCost);
+        const estimate=Math.trunc(Math.fround(Math.fround(distance(n,src))*factor));
+        queue.add(n,candidate,candidate+estimate);
       }
     }
     return null;
   }
-  route(src,dst,plan,removedWalls=[]) {
-    return this.search(src,dst,this.blocks(plan,removedWalls));
+  route(src,dst,plan,removedWalls=[],unit) {
+    return this.search(src,dst,this.blocks(plan,removedWalls),createProfile(unit));
   }
 }

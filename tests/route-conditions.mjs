@@ -54,7 +54,7 @@ class Queue {
   }
 }
 
-function search(start,goal,blocked,stepCost) {
+function search(start,goal,blocked,stepCost,heuristic=1) {
   if (blocked.has(start) || blocked.has(goal)) return null;
   const startCity = cityAt(data,start), goalCity = cityAt(data,goal);
   const best = new Float64Array(data.tiles.length);
@@ -79,7 +79,7 @@ function search(start,goal,blocked,stepCost) {
       best[predecessor] = cost;
       next[predecessor] = current.tile;
       // All tested edge costs are >= 1, so this estimate is admissible.
-      queue.add(predecessor,cost,cost+distance(predecessor,start));
+      queue.add(predecessor,cost,cost+distance(predecessor,start)*heuristic);
     }
   }
   return null;
@@ -118,10 +118,8 @@ function compare(observation,path) {
     observation.observed.every((t,i)=>path[offset+i]===t);
   return {id:observation.id, goal:xy(observation.goal), match, moves:path ? path.length-1 : null};
 }
-// Keep the baseline identical to the public engine, including its heuristic.
-const run = (model,start,goal,blocked) => model.id === 'shared'
-  ? finder.search(start,goal,blocked)?.tiles ?? null
-  : search(start,goal,blocked,model.step);
+// Freeze the pre-native research baseline; the product now has unit-aware costs.
+const run = (model,start,goal,blocked) => search(start,goal,blocked,model.step,model.id==='shared'?7:1);
 const results = models.map(model => {
   const rows = cases.map(c=>compare(c,run(model,c.start,c.goal,c.blocked)));
   return {
@@ -177,7 +175,7 @@ const navalSensitivity = [1,1.1].map(navalCostScale=>({
     compare(c,search(c.start,c.goal,c.blocked,mobilityCost(c.landMobility,navalCostScale)))),
 }));
 const shouchun = cases[6];
-const currentPath = finder.search(shouchun.start,shouchun.goal,shouchun.blocked).tiles;
+const currentPath = search(shouchun.start,shouchun.goal,shouchun.blocked,models[0].step,7);
 const sum = (path,step) => path.slice(0,-1).reduce((value,t,i) =>
   value+step(data.tiles[t][0],data.tiles[path[i+1]][0]),0);
 // These later observations are independent checks of the unchanged numeric model.

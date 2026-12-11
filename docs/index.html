@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#203c36"><title>삼국지14 건설 지도</title>
-<link rel="icon" href="./seal.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=7">
+<link rel="icon" href="./seal.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=11">
 </head>
 <body>
 <header class="mast"><div class="mast-inner">
@@ -48,6 +48,19 @@
     <div class="fields"><label>출발 도시<select id="originCity"></select></label><label>목표 도시<select id="targetCity"></select></label></div>
     <button class="primary" id="addRoute">도시 간 경로 추가</button>
     <ol id="routes" aria-label="설정한 경로"></ol>
+    <details id="unitSettings" class="unit-settings">
+      <summary id="unitSummary">부대 조건</summary>
+      <p id="unitTarget" class="muted"></p>
+      <div class="fields"><label>육상 진형<select id="unitFormation"></select></label><label>선박<select id="unitShip"></select></label></div>
+      <div class="fields"><label>진형 강화 적용 Lv<select id="unitPolicy"></select></label><label>수군 강화 적용 Lv<select id="unitNavalPolicy"></select></label></div>
+      <p class="muted">삼군강화 등을 반영한 게임의 적용 레벨을 선택하세요.</p>
+      <fieldset id="unitTraits"><legend>미리보기에 반영되는 개성</legend></fieldset>
+      <div class="fields"><label id="unitAgeLabel" hidden>장수 연령<input id="unitAge" type="number" min="0" max="150" step="1" value="60"></label></div>
+      <label id="unitConfusedLabel" class="check" hidden><input id="unitConfused" type="checkbox">위보 상태 · 경망 발동</label>
+      <label id="unitCraneLabel" class="check" hidden><input id="unitCrane" type="checkbox">학익 기본 기동 +2 보정</label>
+      <p id="unitMobility" class="unit-mobility" aria-live="polite"></p>
+      <p class="muted">질주·수전·산전 등 조건부 개성은 게임의 출진 미리보기에서 제외됩니다. 이동 중 발동 효과와는 다를 수 있습니다.</p>
+    </details>
   </section>
   <section class="panel-block"><div class="row"><h2>배치 목록 <span id="count">0</span></h2><button class="text-btn" id="undo" disabled>되돌리기</button></div>
     <p id="empty" class="muted">아직 배치한 시설이 없습니다.</p><ol id="items"></ol>
@@ -58,5 +71,5 @@
 </main>
 <dialog id="dialog"><div class="row"><h2 id="dialogTitle"></h2><button id="close" aria-label="닫기">✕</button></div><div id="dialogBody"></div></dialog>
 <input type="file" id="planFile" accept=".json,application/json" hidden>
-<script type="module" src="./js/planner.mjs?v=10"></script>
+<script type="module" src="./js/planner.mjs?v=11"></script>
 </body></html>
