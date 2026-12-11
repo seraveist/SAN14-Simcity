@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-11",
+  "files": [
+    {
+      "name": "SAN14CE_KO.exe",
+      "bytes": 30620640,
+      "sha256": "782cf229a56cdde2b95399e0e7536740b3f5e96bea702679365e4dad061abdce"
+    },
+    {
+      "name": "board.json.gz",
+      "bytes": 34220,
+      "sha256": "ff40c2af584f6af5a803b1bbd1a0b4b64c13f5d19df2db590731fcf6fef5f8e2"
+    },
+    {
+      "name": "preview.bin.gz",
+      "bytes": 482644,
+      "sha256": "8ac604191969f67267cbc1e104b4d79194a4167f83b4da277ff189405022f84a"
+    },
+    {
+      "name": "wuyi_costs_full.bin.gz",
+      "bytes": 322571,
+      "sha256": "99fb69aca8afe7fbac02641fa4ad4cbac851e6ffdad745f817ef94063eda5081"
+    },
+    {
+      "name": "check_wall_preview.py",
+      "bytes": 10680,
+      "sha256": "7684baf04317b22c8b3fca0b82e238b409170702d280d9056a54ccc7b2cc527c"
+    },
+    {
+      "name": "build_board.py",
+      "bytes": 8624,
+      "sha256": "bbf9e6516e95f5ad52b3e9f4154e8a5418a94b929bedc83990a35a6ed339ad3f"
+    }
+  ],
+  "codeDigests64": {
+    "0x355070": "b0d76de0919cf649972830b828aa09cf52f140144a599c941eabed18814dd1ea",
+    "0x7c5000": "ca9205be7f647eb135f716dd7c08ce7ca625e1a478670d0fd1d25bba54ebc8bb",
+    "0x184d60": "cb6e1a919f4238c12248d6c2ffacc04c90f842f885939cc7888645453f39e7a4",
+    "0x187880": "aa1d9a39b673b78df722221875457f0498a972862c06dc2ba8af6fc9096bcfc7",
+    "0x2b2550": "7222b288fc438ae0848cd90a111d1d563887e8dc4959785d2f249e7bc19fb0ed"
+  },
+  "liveTimestamp": "0x6ad06f53",
+  "offlineReplayIdentical": true
+}

@@ -16,7 +16,9 @@
 
 ## 자료
 
-- **[로컬 Codex 최종 인수인계 · 원본 게임 메모리와 파일 분석부터 이어가기](planning/local-codex-handoff.md)** — `research/wuyi-route-conditions` 브랜치의 최신 상태와 복구 순서.
+- **[CE 원본 경로 검증 · 실제 기동과 탐색 순서로 31건 재현](planning/ce-native-route-review.md)** — 현재 장합 미리보기 18칸·12일, 기존 수춘 토성 6개 42칸 확인. 연구용 계산과 공개 엔진의 적용 범위를 구분한다.
+
+- **[로컬 Codex 최종 인수인계](planning/local-codex-handoff.md)** — `research/wuyi-route-conditions` 브랜치의 최신 상태와 재현 자료.
 
 - [기동력별 수식 검토: 단순 역비례식의 충돌과 225조건 비교](planning/mobility-cost-review.md)
 

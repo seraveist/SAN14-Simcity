@@ -219,7 +219,7 @@ const shouchunCosts = [currentPath,shouchun.observed].map((path,i)=>({
   staticCost:sum(path,models[0].step), transitionCost:sum(path,transition),
   forestTiles:path.filter(t=>data.tiles[t][0]===5).map(xy),
 }));
-export {data, finder, cases, pairedCases, traitFreeCases, search, compare, costs, transition, tile, xy, sum};
+export {data, finder, cases, pairedCases, traitFreeCases, search, compare, costs, transition, tile, xy, sum, Queue};
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) console.log(JSON.stringify({
   note:'이 결과는 각 시험 모델을 모든 기록에 일괄 적용한 비교다. 실제 사진의 장수·진형 귀속은 일부 미확정이다.',
