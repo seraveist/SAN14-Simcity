@@ -1700,5 +1700,169 @@
       "transitionCost": 350,
       "forestTiles": []
     }
+  ],
+  "pairedUnits": [
+    {
+      "model": "shared",
+      "cases": [
+        {
+          "id": "wuyi-man-chong",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19
+        },
+        {
+          "id": "wuyi-pan-zhang",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19
+        }
+      ]
+    },
+    {
+      "model": "water10percent",
+      "cases": [
+        {
+          "id": "wuyi-man-chong",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19
+        },
+        {
+          "id": "wuyi-pan-zhang",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19
+        }
+      ]
+    },
+    {
+      "model": "circleRatio",
+      "cases": [
+        {
+          "id": "wuyi-man-chong",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21
+        },
+        {
+          "id": "wuyi-pan-zhang",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 21
+        }
+      ]
+    },
+    {
+      "model": "transitions",
+      "cases": [
+        {
+          "id": "wuyi-man-chong",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19
+        },
+        {
+          "id": "wuyi-pan-zhang",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19
+        }
+      ]
+    },
+    {
+      "model": "transitionSand",
+      "cases": [
+        {
+          "id": "wuyi-man-chong",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19
+        },
+        {
+          "id": "wuyi-pan-zhang",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19
+        }
+      ]
+    },
+    {
+      "model": "fitted28",
+      "cases": [
+        {
+          "id": "wuyi-man-chong",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21
+        },
+        {
+          "id": "wuyi-pan-zhang",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 21
+        }
+      ]
+    }
+  ],
+  "formationHypothesis": [
+    {
+      "id": "wuyi-man-chong",
+      "goal": [
+        187,
+        93
+      ],
+      "match": true,
+      "moves": 21,
+      "formation": "방원",
+      "model": "circleRatio"
+    },
+    {
+      "id": "wuyi-pan-zhang",
+      "goal": [
+        187,
+        93
+      ],
+      "match": true,
+      "moves": 19,
+      "formation": "장사",
+      "model": "shared"
+    }
   ]
 }

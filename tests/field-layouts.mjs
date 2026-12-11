@@ -92,6 +92,28 @@ const wuyi = layout('wuyi-only');
 const [wuyiStart, wuyiGoal] = wuyi.routes[0];
 const beforeTiles = wuyiObserved.before.tiles.map(([x, y]) => tile(x, y));
 const afterTiles = wuyiObserved.after.tiles.map(([x, y]) => tile(x, y));
+const unitComparison = read('./support/wuyi-unit-comparison.json');
+const [manChong, panZhang] = unitComparison.observations;
+
+test('만총·반장으로 확인된 우이 두 출진선은 같은 시설을 피하며 각각 21칸·19칸이다', () => {
+  const blocked = finder.blocks(wuyi.plan);
+  for (const row of unitComparison.observations) {
+    const path = row.tiles.map(([x,y]) => tile(x,y));
+    assert.equal(path[0], wuyiStart);
+    assert.equal(path.at(-1), wuyiGoal);
+    assert.equal(path.length-1, row.moves);
+    assert.ok(path.every(t => !blocked.has(t)));
+    assert.ok(path.slice(1).every((t,i) => distance(path[i],t) === 1));
+  }
+  assert.deepEqual(manChong.tiles, wuyiObserved.after.tiles);
+  assert.ok(panZhang.tiles.some(([x,y]) => x===192 && y===91));
+  assert.ok(panZhang.tiles.some(([x,y]) => x===189 && y===93));
+});
+
+test('장수가 확인된 반장·장사의 우이 19칸 출진선은 현재 공통 탐색과 전체 순서가 같다', () => {
+  assert.deepEqual(finder.route(wuyiStart,wuyiGoal,wuyi.plan).tiles,
+    panZhang.tiles.map(([x,y]) => tile(x,y)));
+});
 
 test('우이 출진선 판독 자료는 두 시점 모두 인접 칸으로 연결되고 배치 시설을 피한다', () => {
   assert.deepEqual(entries(replay(data, wuyi.plan, wuyi.removedWalls)), wuyi.plan);
@@ -116,10 +138,11 @@ test('하비 → 우이 건설 전 인게임 출진선 전체 12칸 일치', () 
   assert.deepEqual(finder.route(wuyiStart, wuyiGoal, []).tiles, beforeTiles);
 });
 
-test('하비 → 우이 시설 8개 배치 후 인게임 출진선 전체 21칸 대조', {
-  todo: '공통 지형 비용에서 19칸. 관측 21칸의 두 분기가 미해결이다.',
+test('만총·방원으로 재확인한 하비 → 우이 시설 8개 배치 후 21칸 대조', {
+  todo: '공통 비용은 반장 19칸과 일치한다. 만총 21칸에는 부대 조건별 비용이 필요하다.',
 }, () => {
-  assert.deepEqual(finder.route(wuyiStart, wuyiGoal, wuyi.plan).tiles, afterTiles);
+  assert.deepEqual(finder.route(wuyiStart, wuyiGoal, wuyi.plan).tiles,
+    manChong.tiles.map(([x,y]) => tile(x,y)));
 });
 
 const riverLayout = layout('wuyi-haixi-checks');

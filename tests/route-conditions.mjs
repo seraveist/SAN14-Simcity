@@ -9,6 +9,7 @@ const finder = new Pathfinder(board);
 const {data} = board;
 const movement = read('../docs/data/movement.json');
 const recorded = read('./support/wuyi-game-observations.json');
+const unitComparison = read('./support/wuyi-unit-comparison.json');
 const reference = read('./reference.json');
 const extra = read('./support/routes.json');
 const layout = name => read('../planning/field-layouts/' + name + '.json');
@@ -144,6 +145,21 @@ const targets = [
 }));
 const benchmark = results.find(m=>m.id==='shared');
 if (benchmark.ceMatches!==20 || benchmark.habiMatches!==5) throw Error('Shared search baseline changed');
+const pairedCases = unitComparison.observations.map(row=>({
+  id:row.id, formation:row.formation,
+  start:tile(unitComparison.start), goal:tile(unitComparison.goal),
+  observed:row.tiles.map(tile), full:true, blocked:finder.blocks(wuyi.plan),
+}));
+const pairedUnits = models.map(model=>({
+  model:model.id,
+  cases:pairedCases.map(c=>compare(c,run(model,c.start,c.goal,c.blocked))),
+}));
+// Research hypothesis only: select the generic cost function by the supplied formation.
+// This is not selected by city, goal, officer name or the path that best matches a photo.
+const formationHypothesis = pairedCases.map(c=>{
+  const model=models.find(m=>m.id===(c.formation==='방원'?'circleRatio':'shared'));
+  return {...compare(c,run(model,c.start,c.goal,c.blocked)),formation:c.formation,model:model.id};
+});
 const shouchun = cases[6];
 const currentPath = finder.search(shouchun.start,shouchun.goal,shouchun.blocked).tiles;
 const sum = (path,step) => path.slice(0,-1).reduce((value,t,i) =>
@@ -155,6 +171,6 @@ const shouchunCosts = [currentPath,shouchun.observed].map((path,i)=>({
 }));
 console.log(JSON.stringify({
   note:'이 결과는 각 시험 모델을 모든 기록에 일괄 적용한 비교다. 실제 사진의 장수·진형 귀속은 일부 미확정이다.',
-  models:results, targets, shouchunCosts,
+  models:results, targets, shouchunCosts, pairedUnits, formationHypothesis,
 },null,2));
 
