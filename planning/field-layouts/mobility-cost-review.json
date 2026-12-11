@@ -1,0 +1,6506 @@
+{
+  "note": "Research selection is not independent validation. Old CE mobility is not recorded: m=21 is a fixed comparison assumption, never selected by city. Mixed historical Habi units are not assigned profiles retrospectively.",
+  "baseline": {
+    "ce": 20,
+    "habi": 5
+  },
+  "counts": {
+    "models": 225,
+    "confirmedObservations": 9,
+    "contextualObservations": 1
+  },
+  "families": {
+    "inverse": {
+      "models": 4,
+      "bestConfirmed": 8,
+      "bestCE": 20
+    },
+    "publishedConsumption": {
+      "models": 120,
+      "bestConfirmed": 8,
+      "bestCE": 20
+    },
+    "transition": {
+      "models": 12,
+      "bestConfirmed": 6,
+      "bestCE": 21
+    },
+    "constantChange": {
+      "models": 5,
+      "bestConfirmed": 8,
+      "bestCE": 20
+    },
+    "slowEntry": {
+      "models": 12,
+      "bestConfirmed": 8,
+      "bestCE": 19
+    },
+    "nonlinearSensitivity": {
+      "models": 67,
+      "bestConfirmed": 8,
+      "bestCE": 20
+    },
+    "wetSensitivity": {
+      "models": 5,
+      "bestConfirmed": 9,
+      "bestCE": 20
+    }
+  },
+  "candidates": [
+    {
+      "id": "power-0.5",
+      "confirmed": 6,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.51",
+      "confirmed": 6,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.52",
+      "confirmed": 6,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.53",
+      "confirmed": 6,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.54",
+      "confirmed": 6,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.55",
+      "confirmed": 6,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.56",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.57",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.58",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.59",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.6",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.61",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.62",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.63",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.64",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.65",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.66",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.67",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.68",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.69",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.7",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.71",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.72",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.73",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.74",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.75",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.76",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.77",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.78",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.79",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.8",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-0.81",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-0.82",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-0.83",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-0.84",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-0.85",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-0.86",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-0.87",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-0.88",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-0.89",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-0.9",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-0.91",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "power-0.92",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-0.93",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-0.94",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-0.95",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-0.96",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-0.97",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-0.98",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-0.99",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "power-1",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "offset-0",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "offset-1",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "offset-2",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "offset-3",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "offset-4",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "offset-5",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "offset-6",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "offset-7",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "offset-8",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "offset-9",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "offset-10",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "offset-11",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "offset-12",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "offset-13",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "offset-14",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "offset-15",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "wet-plus-0",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "wet-plus-1",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-19"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "wet-plus-2",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-19"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "wet-plus-3",
+      "confirmed": 9,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-19"
+      ],
+      "failedObservations": []
+    },
+    {
+      "id": "wet-plus-4",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-19"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110354",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "scaled-floor",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "raw120-floor-water20",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "raw120-floor-water20-source",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "raw120-floor-water20-destination",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "raw120-floor-water21",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "raw120-floor-water21-source",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "raw120-floor-water21-destination",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "raw120-floor-water22",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water22-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water22-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water23",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water23-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water23-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water24",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water24-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water24-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water25",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 17,
+      "ceLost": [
+        "CE-9",
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water25-source",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 17,
+      "ceLost": [
+        "CE-9",
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water25-destination",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 17,
+      "ceLost": [
+        "CE-9",
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water26",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 17,
+      "ceLost": [
+        "CE-9",
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water26-source",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 17,
+      "ceLost": [
+        "CE-9",
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water26-destination",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 17,
+      "ceLost": [
+        "CE-9",
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water27",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 17,
+      "ceLost": [
+        "CE-9",
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water27-source",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 17,
+      "ceLost": [
+        "CE-9",
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water27-destination",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 17,
+      "ceLost": [
+        "CE-9",
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water28",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 17,
+      "ceLost": [
+        "CE-9",
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110354",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water28-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 17,
+      "ceLost": [
+        "CE-9",
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110354",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water28-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 17,
+      "ceLost": [
+        "CE-9",
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110354",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water30",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 17,
+      "ceLost": [
+        "CE-9",
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110354",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water30-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 17,
+      "ceLost": [
+        "CE-9",
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110354",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-floor-water30-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 17,
+      "ceLost": [
+        "CE-9",
+        "CE-19",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110354",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "scaled-round",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "raw120-round-water20",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "raw120-round-water20-source",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "raw120-round-water20-destination",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "raw120-round-water21",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "raw120-round-water21-source",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "raw120-round-water21-destination",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "raw120-round-water22",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water22-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water22-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water23",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water23-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water23-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water24",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water24-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water24-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water25",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water25-source",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water25-destination",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water26",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water26-source",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water26-destination",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water27",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water27-source",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water27-destination",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water28",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water28-source",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water28-destination",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water30",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water30-source",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-round-water30-destination",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "scaled-ceil",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water20",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water20-source",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water20-destination",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water21",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water21-source",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water21-destination",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water22",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water22-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water22-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water23",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water23-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water23-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water24",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water24-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water24-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water25",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water25-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water25-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water26",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water26-source",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water26-destination",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water27",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water27-source",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water27-destination",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water28",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water28-source",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water28-destination",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water30",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110354",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water30-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110354",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-ceil-water30-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110354",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "scaled-exact",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "raw120-exact-water20",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "raw120-exact-water20-source",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "raw120-exact-water20-destination",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-man-chong",
+        "wuyi-man-chong-B",
+        "wuyi-trait-free-110329",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110415"
+      ]
+    },
+    {
+      "id": "raw120-exact-water21",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "raw120-exact-water21-source",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "raw120-exact-water21-destination",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "raw120-exact-water22",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water22-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water22-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water23",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water23-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water23-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water24",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water24-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water24-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water25",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water25-source",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water25-destination",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water26",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water26-source",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water26-destination",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water27",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water27-source",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water27-destination",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water28",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water28-source",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water28-destination",
+      "confirmed": 7,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water30",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110354",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water30-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110354",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "raw120-exact-water30-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-9",
+        "CE-21"
+      ],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110354",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "scaled-change0.5",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "scaled-change1",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "scaled-change2",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-16"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "scaled-change3",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-16"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "scaled-change4",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-16"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "transition-floor-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 21,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "transition-floor-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 21,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "transition-floor-either",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 21,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "scaled-slow-entry0.25-floor",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-19"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "scaled-slow-entry0.5-floor",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-19"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "scaled-slow-entry1-floor",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-16",
+        "CE-19"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "transition-round-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 21,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "transition-round-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 21,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "transition-round-either",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 21,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "scaled-slow-entry0.25-round",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-19"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "scaled-slow-entry0.5-round",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-19"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "scaled-slow-entry1-round",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-16",
+        "CE-19"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "transition-ceil-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 21,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "transition-ceil-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 21,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "transition-ceil-either",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 21,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "scaled-slow-entry0.25-ceil",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-19"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "scaled-slow-entry0.5-ceil",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-19"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "scaled-slow-entry1-ceil",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-16",
+        "CE-19"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "transition-exact-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 21,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "transition-exact-destination",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 21,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "transition-exact-either",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 21,
+      "ceLost": [],
+      "failedObservations": [
+        "wuyi-pan-zhang",
+        "wuyi-trait-free-110343",
+        "wuyi-trait-free-110447"
+      ]
+    },
+    {
+      "id": "scaled-slow-entry0.25-exact",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-19"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "scaled-slow-entry0.5-exact",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 19,
+      "ceLost": [
+        "CE-19"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    },
+    {
+      "id": "scaled-slow-entry1-exact",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-16",
+        "CE-19"
+      ],
+      "failedObservations": [
+        "wuyi-trait-free-110343"
+      ]
+    }
+  ],
+  "detailed": [
+    {
+      "id": "power-0.75",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "observations": [
+        {
+          "id": "wuyi-man-chong",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19,
+          "observedMoves": 21,
+          "observedCost": 242,
+          "predictedCost": 242,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-pan-zhang",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 201,
+          "predictedCost": 201,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        },
+        {
+          "id": "wuyi-man-chong-A",
+          "goal": [
+            192,
+            91
+          ],
+          "match": true,
+          "moves": 13,
+          "observedMoves": 13,
+          "observedCost": 145,
+          "predictedCost": 145,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-man-chong-B",
+          "goal": [
+            192,
+            92
+          ],
+          "match": false,
+          "moves": 14,
+          "observedMoves": 16,
+          "observedCost": 168,
+          "predictedCost": 168,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110329",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19,
+          "observedMoves": 21,
+          "observedCost": 242,
+          "predictedCost": 242,
+          "identityEvidence": "context",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110343",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 161,
+          "predictedCost": 161,
+          "identityEvidence": "screen",
+          "landMobility": 30
+        },
+        {
+          "id": "wuyi-trait-free-110354",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "observedMoves": 14,
+          "observedCost": 131,
+          "predictedCost": 131,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        },
+        {
+          "id": "wuyi-trait-free-110359",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "observedMoves": 14,
+          "observedCost": 97,
+          "predictedCost": 97,
+          "identityEvidence": "screen",
+          "landMobility": 30
+        },
+        {
+          "id": "wuyi-trait-free-110415",
+          "goal": [
+            192,
+            92
+          ],
+          "match": false,
+          "moves": 14,
+          "observedMoves": 16,
+          "observedCost": 168,
+          "predictedCost": 168,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110447",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 201,
+          "predictedCost": 201,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        }
+      ],
+      "ceCases": [
+        {
+          "id": "CE-1",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 384,
+          "predictedCost": 384
+        },
+        {
+          "id": "CE-2",
+          "goal": [
+            157,
+            104
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 295,
+          "predictedCost": 295
+        },
+        {
+          "id": "CE-3",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 295,
+          "predictedCost": 295
+        },
+        {
+          "id": "CE-4",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 295,
+          "predictedCost": 295
+        },
+        {
+          "id": "CE-5",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 40,
+          "observedMoves": 40,
+          "observedCost": 310,
+          "predictedCost": 310
+        },
+        {
+          "id": "CE-6",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 41,
+          "observedMoves": 41,
+          "observedCost": 325,
+          "predictedCost": 325
+        },
+        {
+          "id": "CE-7",
+          "goal": [
+            195,
+            100
+          ],
+          "match": false,
+          "moves": 38,
+          "observedMoves": 42,
+          "observedCost": 350,
+          "predictedCost": 349
+        },
+        {
+          "id": "CE-8",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 384,
+          "predictedCost": 384
+        },
+        {
+          "id": "CE-9",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 388,
+          "predictedCost": 388
+        },
+        {
+          "id": "CE-10",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 8,
+          "observedMoves": 8,
+          "observedCost": 64,
+          "predictedCost": 64
+        },
+        {
+          "id": "CE-11",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 5,
+          "observedMoves": 5,
+          "observedCost": 35,
+          "predictedCost": 35
+        },
+        {
+          "id": "CE-12",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 5,
+          "observedMoves": 5,
+          "observedCost": 39,
+          "predictedCost": 39
+        },
+        {
+          "id": "CE-13",
+          "goal": [
+            196,
+            110
+          ],
+          "match": true,
+          "moves": 11,
+          "observedMoves": 11,
+          "observedCost": 109,
+          "predictedCost": 109
+        },
+        {
+          "id": "CE-14",
+          "goal": [
+            196,
+            117
+          ],
+          "match": true,
+          "moves": 18,
+          "observedMoves": 18,
+          "observedCost": 211,
+          "predictedCost": 211
+        },
+        {
+          "id": "CE-15",
+          "goal": [
+            185,
+            82
+          ],
+          "match": true,
+          "moves": 23,
+          "observedMoves": 23,
+          "observedCost": 209,
+          "predictedCost": 209
+        },
+        {
+          "id": "CE-16",
+          "goal": [
+            162,
+            77
+          ],
+          "match": true,
+          "moves": 47,
+          "observedMoves": 47,
+          "observedCost": 392,
+          "predictedCost": 392
+        },
+        {
+          "id": "CE-17",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 35,
+          "observedMoves": 35,
+          "observedCost": 267,
+          "predictedCost": 267
+        },
+        {
+          "id": "CE-18",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 36,
+          "observedMoves": 36,
+          "observedCost": 278,
+          "predictedCost": 278
+        },
+        {
+          "id": "CE-19",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 34,
+          "observedMoves": 34,
+          "observedCost": 282,
+          "predictedCost": 282
+        },
+        {
+          "id": "CE-20",
+          "goal": [
+            167,
+            128
+          ],
+          "match": true,
+          "moves": 29,
+          "observedMoves": 29,
+          "observedCost": 203,
+          "predictedCost": 203
+        },
+        {
+          "id": "CE-21",
+          "goal": [
+            119,
+            99
+          ],
+          "match": true,
+          "moves": 41,
+          "observedMoves": 41,
+          "observedCost": 335,
+          "predictedCost": 335
+        }
+      ],
+      "legacyHabi": [
+        {
+          "id": "H-0",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 12,
+          "observedMoves": 12,
+          "observedCost": 146,
+          "predictedCost": 146
+        },
+        {
+          "id": "H-1",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19,
+          "observedMoves": 21,
+          "observedCost": 207,
+          "predictedCost": 201
+        },
+        {
+          "id": "H-2",
+          "goal": [
+            192,
+            94
+          ],
+          "match": false,
+          "moves": 16,
+          "observedMoves": 18,
+          "observedCost": 165,
+          "predictedCost": 159
+        },
+        {
+          "id": "H-3",
+          "goal": [
+            198,
+            92
+          ],
+          "match": true,
+          "moves": 18,
+          "observedMoves": 18,
+          "observedCost": 147,
+          "predictedCost": 147
+        },
+        {
+          "id": "H-4",
+          "goal": [
+            179,
+            103
+          ],
+          "match": true,
+          "moves": 24,
+          "observedMoves": 21,
+          "observedCost": 283,
+          "predictedCost": 311
+        },
+        {
+          "id": "H-5",
+          "goal": [
+            183,
+            98
+          ],
+          "match": true,
+          "moves": 17,
+          "observedMoves": 15,
+          "observedCost": 215,
+          "predictedCost": 229
+        },
+        {
+          "id": "H-6",
+          "goal": [
+            186,
+            96
+          ],
+          "match": true,
+          "moves": 15,
+          "observedMoves": 13,
+          "observedCost": 190,
+          "predictedCost": 204
+        }
+      ]
+    },
+    {
+      "id": "offset-7",
+      "confirmed": 5,
+      "context": 0,
+      "ceMatches": 20,
+      "ceLost": [],
+      "observations": [
+        {
+          "id": "wuyi-man-chong",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19,
+          "observedMoves": 21,
+          "observedCost": 242,
+          "predictedCost": 242,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-pan-zhang",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 201,
+          "predictedCost": 201,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        },
+        {
+          "id": "wuyi-man-chong-A",
+          "goal": [
+            192,
+            91
+          ],
+          "match": true,
+          "moves": 13,
+          "observedMoves": 13,
+          "observedCost": 145,
+          "predictedCost": 145,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-man-chong-B",
+          "goal": [
+            192,
+            92
+          ],
+          "match": false,
+          "moves": 14,
+          "observedMoves": 16,
+          "observedCost": 168,
+          "predictedCost": 168,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110329",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19,
+          "observedMoves": 21,
+          "observedCost": 242,
+          "predictedCost": 242,
+          "identityEvidence": "context",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110343",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 161,
+          "predictedCost": 161,
+          "identityEvidence": "screen",
+          "landMobility": 30
+        },
+        {
+          "id": "wuyi-trait-free-110354",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "observedMoves": 14,
+          "observedCost": 131,
+          "predictedCost": 131,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        },
+        {
+          "id": "wuyi-trait-free-110359",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "observedMoves": 14,
+          "observedCost": 97,
+          "predictedCost": 97,
+          "identityEvidence": "screen",
+          "landMobility": 30
+        },
+        {
+          "id": "wuyi-trait-free-110415",
+          "goal": [
+            192,
+            92
+          ],
+          "match": false,
+          "moves": 14,
+          "observedMoves": 16,
+          "observedCost": 168,
+          "predictedCost": 168,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110447",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 201,
+          "predictedCost": 201,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        }
+      ],
+      "ceCases": [
+        {
+          "id": "CE-1",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 384,
+          "predictedCost": 384
+        },
+        {
+          "id": "CE-2",
+          "goal": [
+            157,
+            104
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 295,
+          "predictedCost": 295
+        },
+        {
+          "id": "CE-3",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 295,
+          "predictedCost": 295
+        },
+        {
+          "id": "CE-4",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 295,
+          "predictedCost": 295
+        },
+        {
+          "id": "CE-5",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 40,
+          "observedMoves": 40,
+          "observedCost": 310,
+          "predictedCost": 310
+        },
+        {
+          "id": "CE-6",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 41,
+          "observedMoves": 41,
+          "observedCost": 325,
+          "predictedCost": 325
+        },
+        {
+          "id": "CE-7",
+          "goal": [
+            195,
+            100
+          ],
+          "match": false,
+          "moves": 38,
+          "observedMoves": 42,
+          "observedCost": 350,
+          "predictedCost": 349
+        },
+        {
+          "id": "CE-8",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 384,
+          "predictedCost": 384
+        },
+        {
+          "id": "CE-9",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 388,
+          "predictedCost": 388
+        },
+        {
+          "id": "CE-10",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 8,
+          "observedMoves": 8,
+          "observedCost": 64,
+          "predictedCost": 64
+        },
+        {
+          "id": "CE-11",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 5,
+          "observedMoves": 5,
+          "observedCost": 35,
+          "predictedCost": 35
+        },
+        {
+          "id": "CE-12",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 5,
+          "observedMoves": 5,
+          "observedCost": 39,
+          "predictedCost": 39
+        },
+        {
+          "id": "CE-13",
+          "goal": [
+            196,
+            110
+          ],
+          "match": true,
+          "moves": 11,
+          "observedMoves": 11,
+          "observedCost": 109,
+          "predictedCost": 109
+        },
+        {
+          "id": "CE-14",
+          "goal": [
+            196,
+            117
+          ],
+          "match": true,
+          "moves": 18,
+          "observedMoves": 18,
+          "observedCost": 211,
+          "predictedCost": 211
+        },
+        {
+          "id": "CE-15",
+          "goal": [
+            185,
+            82
+          ],
+          "match": true,
+          "moves": 23,
+          "observedMoves": 23,
+          "observedCost": 209,
+          "predictedCost": 209
+        },
+        {
+          "id": "CE-16",
+          "goal": [
+            162,
+            77
+          ],
+          "match": true,
+          "moves": 47,
+          "observedMoves": 47,
+          "observedCost": 392,
+          "predictedCost": 392
+        },
+        {
+          "id": "CE-17",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 35,
+          "observedMoves": 35,
+          "observedCost": 267,
+          "predictedCost": 267
+        },
+        {
+          "id": "CE-18",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 36,
+          "observedMoves": 36,
+          "observedCost": 278,
+          "predictedCost": 278
+        },
+        {
+          "id": "CE-19",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 34,
+          "observedMoves": 34,
+          "observedCost": 282,
+          "predictedCost": 282
+        },
+        {
+          "id": "CE-20",
+          "goal": [
+            167,
+            128
+          ],
+          "match": true,
+          "moves": 29,
+          "observedMoves": 29,
+          "observedCost": 203,
+          "predictedCost": 203
+        },
+        {
+          "id": "CE-21",
+          "goal": [
+            119,
+            99
+          ],
+          "match": true,
+          "moves": 41,
+          "observedMoves": 41,
+          "observedCost": 335,
+          "predictedCost": 335
+        }
+      ],
+      "legacyHabi": [
+        {
+          "id": "H-0",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 12,
+          "observedMoves": 12,
+          "observedCost": 146,
+          "predictedCost": 146
+        },
+        {
+          "id": "H-1",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19,
+          "observedMoves": 21,
+          "observedCost": 207,
+          "predictedCost": 201
+        },
+        {
+          "id": "H-2",
+          "goal": [
+            192,
+            94
+          ],
+          "match": false,
+          "moves": 16,
+          "observedMoves": 18,
+          "observedCost": 165,
+          "predictedCost": 159
+        },
+        {
+          "id": "H-3",
+          "goal": [
+            198,
+            92
+          ],
+          "match": true,
+          "moves": 18,
+          "observedMoves": 18,
+          "observedCost": 147,
+          "predictedCost": 147
+        },
+        {
+          "id": "H-4",
+          "goal": [
+            179,
+            103
+          ],
+          "match": true,
+          "moves": 24,
+          "observedMoves": 21,
+          "observedCost": 283,
+          "predictedCost": 311
+        },
+        {
+          "id": "H-5",
+          "goal": [
+            183,
+            98
+          ],
+          "match": true,
+          "moves": 17,
+          "observedMoves": 15,
+          "observedCost": 215,
+          "predictedCost": 229
+        },
+        {
+          "id": "H-6",
+          "goal": [
+            186,
+            96
+          ],
+          "match": true,
+          "moves": 15,
+          "observedMoves": 13,
+          "observedCost": 190,
+          "predictedCost": 204
+        }
+      ]
+    },
+    {
+      "id": "wet-plus-3",
+      "confirmed": 9,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-9",
+        "CE-19"
+      ],
+      "observations": [
+        {
+          "id": "wuyi-man-chong",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21,
+          "observedMoves": 21,
+          "observedCost": 263,
+          "predictedCost": 263,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-pan-zhang",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 210,
+          "predictedCost": 210,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        },
+        {
+          "id": "wuyi-man-chong-A",
+          "goal": [
+            192,
+            91
+          ],
+          "match": true,
+          "moves": 13,
+          "observedMoves": 13,
+          "observedCost": 168,
+          "predictedCost": 168,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-man-chong-B",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 16,
+          "observedMoves": 16,
+          "observedCost": 187,
+          "predictedCost": 187,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110329",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21,
+          "observedMoves": 21,
+          "observedCost": 263,
+          "predictedCost": 263,
+          "identityEvidence": "context",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110343",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 162,
+          "predictedCost": 162,
+          "identityEvidence": "screen",
+          "landMobility": 30
+        },
+        {
+          "id": "wuyi-trait-free-110354",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "observedMoves": 14,
+          "observedCost": 140,
+          "predictedCost": 140,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        },
+        {
+          "id": "wuyi-trait-free-110359",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "observedMoves": 14,
+          "observedCost": 100,
+          "predictedCost": 100,
+          "identityEvidence": "screen",
+          "landMobility": 30
+        },
+        {
+          "id": "wuyi-trait-free-110415",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 16,
+          "observedMoves": 16,
+          "observedCost": 187,
+          "predictedCost": 187,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110447",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 210,
+          "predictedCost": 210,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        }
+      ],
+      "ceCases": [
+        {
+          "id": "CE-1",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 387,
+          "predictedCost": 387
+        },
+        {
+          "id": "CE-2",
+          "goal": [
+            157,
+            104
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 301,
+          "predictedCost": 301
+        },
+        {
+          "id": "CE-3",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 301,
+          "predictedCost": 301
+        },
+        {
+          "id": "CE-4",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 301,
+          "predictedCost": 301
+        },
+        {
+          "id": "CE-5",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 40,
+          "observedMoves": 40,
+          "observedCost": 316,
+          "predictedCost": 316
+        },
+        {
+          "id": "CE-6",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 41,
+          "observedMoves": 41,
+          "observedCost": 331,
+          "predictedCost": 331
+        },
+        {
+          "id": "CE-7",
+          "goal": [
+            195,
+            100
+          ],
+          "match": false,
+          "moves": 38,
+          "observedMoves": 42,
+          "observedCost": 362,
+          "predictedCost": 352
+        },
+        {
+          "id": "CE-8",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 387,
+          "predictedCost": 387
+        },
+        {
+          "id": "CE-9",
+          "goal": [
+            191,
+            123
+          ],
+          "match": false,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 394,
+          "predictedCost": 393
+        },
+        {
+          "id": "CE-10",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 8,
+          "observedMoves": 8,
+          "observedCost": 64,
+          "predictedCost": 64
+        },
+        {
+          "id": "CE-11",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 5,
+          "observedMoves": 5,
+          "observedCost": 35,
+          "predictedCost": 35
+        },
+        {
+          "id": "CE-12",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 5,
+          "observedMoves": 5,
+          "observedCost": 39,
+          "predictedCost": 39
+        },
+        {
+          "id": "CE-13",
+          "goal": [
+            196,
+            110
+          ],
+          "match": true,
+          "moves": 11,
+          "observedMoves": 11,
+          "observedCost": 109,
+          "predictedCost": 109
+        },
+        {
+          "id": "CE-14",
+          "goal": [
+            196,
+            117
+          ],
+          "match": true,
+          "moves": 18,
+          "observedMoves": 18,
+          "observedCost": 214,
+          "predictedCost": 214
+        },
+        {
+          "id": "CE-15",
+          "goal": [
+            185,
+            82
+          ],
+          "match": true,
+          "moves": 23,
+          "observedMoves": 23,
+          "observedCost": 212,
+          "predictedCost": 212
+        },
+        {
+          "id": "CE-16",
+          "goal": [
+            162,
+            77
+          ],
+          "match": true,
+          "moves": 47,
+          "observedMoves": 47,
+          "observedCost": 395,
+          "predictedCost": 395
+        },
+        {
+          "id": "CE-17",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 35,
+          "observedMoves": 35,
+          "observedCost": 273,
+          "predictedCost": 273
+        },
+        {
+          "id": "CE-18",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 36,
+          "observedMoves": 36,
+          "observedCost": 284,
+          "predictedCost": 284
+        },
+        {
+          "id": "CE-19",
+          "goal": [
+            190,
+            105
+          ],
+          "match": false,
+          "moves": 36,
+          "observedMoves": 34,
+          "observedCost": 294,
+          "predictedCost": 288
+        },
+        {
+          "id": "CE-20",
+          "goal": [
+            167,
+            128
+          ],
+          "match": true,
+          "moves": 29,
+          "observedMoves": 29,
+          "observedCost": 203,
+          "predictedCost": 203
+        },
+        {
+          "id": "CE-21",
+          "goal": [
+            119,
+            99
+          ],
+          "match": true,
+          "moves": 41,
+          "observedMoves": 41,
+          "observedCost": 335,
+          "predictedCost": 335
+        }
+      ],
+      "legacyHabi": [
+        {
+          "id": "H-0",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 12,
+          "observedMoves": 12,
+          "observedCost": 152,
+          "predictedCost": 152
+        },
+        {
+          "id": "H-1",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19,
+          "observedMoves": 21,
+          "observedCost": 210,
+          "predictedCost": 210
+        },
+        {
+          "id": "H-2",
+          "goal": [
+            192,
+            94
+          ],
+          "match": false,
+          "moves": 16,
+          "observedMoves": 18,
+          "observedCost": 168,
+          "predictedCost": 168
+        },
+        {
+          "id": "H-3",
+          "goal": [
+            198,
+            92
+          ],
+          "match": true,
+          "moves": 18,
+          "observedMoves": 18,
+          "observedCost": 147,
+          "predictedCost": 147
+        },
+        {
+          "id": "H-4",
+          "goal": [
+            179,
+            103
+          ],
+          "match": true,
+          "moves": 24,
+          "observedMoves": 21,
+          "observedCost": 289,
+          "predictedCost": 317
+        },
+        {
+          "id": "H-5",
+          "goal": [
+            183,
+            98
+          ],
+          "match": true,
+          "moves": 17,
+          "observedMoves": 15,
+          "observedCost": 221,
+          "predictedCost": 235
+        },
+        {
+          "id": "H-6",
+          "goal": [
+            186,
+            96
+          ],
+          "match": true,
+          "moves": 15,
+          "observedMoves": 13,
+          "observedCost": 196,
+          "predictedCost": 210
+        }
+      ]
+    },
+    {
+      "id": "raw120-floor-water21",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 18,
+      "ceLost": [
+        "CE-19",
+        "CE-21"
+      ],
+      "observations": [
+        {
+          "id": "wuyi-man-chong",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21,
+          "observedMoves": 21,
+          "observedCost": 312,
+          "predictedCost": 312,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-pan-zhang",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 236,
+          "predictedCost": 236,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        },
+        {
+          "id": "wuyi-man-chong-A",
+          "goal": [
+            192,
+            91
+          ],
+          "match": true,
+          "moves": 13,
+          "observedMoves": 13,
+          "observedCost": 192,
+          "predictedCost": 192,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-man-chong-B",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 16,
+          "observedMoves": 16,
+          "observedCost": 220,
+          "predictedCost": 220,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110329",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21,
+          "observedMoves": 21,
+          "observedCost": 312,
+          "predictedCost": 312,
+          "identityEvidence": "context",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110343",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 18,
+          "observedMoves": 19,
+          "observedCost": 186,
+          "predictedCost": 184,
+          "identityEvidence": "screen",
+          "landMobility": 30
+        },
+        {
+          "id": "wuyi-trait-free-110354",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "observedMoves": 14,
+          "observedCost": 151,
+          "predictedCost": 151,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        },
+        {
+          "id": "wuyi-trait-free-110359",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "observedMoves": 14,
+          "observedCost": 111,
+          "predictedCost": 111,
+          "identityEvidence": "screen",
+          "landMobility": 30
+        },
+        {
+          "id": "wuyi-trait-free-110415",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 16,
+          "observedMoves": 16,
+          "observedCost": 220,
+          "predictedCost": 220,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110447",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 236,
+          "predictedCost": 236,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        }
+      ],
+      "ceCases": [
+        {
+          "id": "CE-1",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 482,
+          "predictedCost": 482
+        },
+        {
+          "id": "CE-2",
+          "goal": [
+            157,
+            104
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 338,
+          "predictedCost": 338
+        },
+        {
+          "id": "CE-3",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 338,
+          "predictedCost": 338
+        },
+        {
+          "id": "CE-4",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 338,
+          "predictedCost": 338
+        },
+        {
+          "id": "CE-5",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 40,
+          "observedMoves": 40,
+          "observedCost": 354,
+          "predictedCost": 354
+        },
+        {
+          "id": "CE-6",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 41,
+          "observedMoves": 41,
+          "observedCost": 370,
+          "predictedCost": 370
+        },
+        {
+          "id": "CE-7",
+          "goal": [
+            195,
+            100
+          ],
+          "match": false,
+          "moves": 43,
+          "observedMoves": 42,
+          "observedCost": 400,
+          "predictedCost": 398
+        },
+        {
+          "id": "CE-8",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 482,
+          "predictedCost": 482
+        },
+        {
+          "id": "CE-9",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 486,
+          "predictedCost": 486
+        },
+        {
+          "id": "CE-10",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 8,
+          "observedMoves": 8,
+          "observedCost": 72,
+          "predictedCost": 72
+        },
+        {
+          "id": "CE-11",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 5,
+          "observedMoves": 5,
+          "observedCost": 40,
+          "predictedCost": 40
+        },
+        {
+          "id": "CE-12",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 5,
+          "observedMoves": 5,
+          "observedCost": 44,
+          "predictedCost": 44
+        },
+        {
+          "id": "CE-13",
+          "goal": [
+            196,
+            110
+          ],
+          "match": true,
+          "moves": 11,
+          "observedMoves": 11,
+          "observedCost": 120,
+          "predictedCost": 120
+        },
+        {
+          "id": "CE-14",
+          "goal": [
+            196,
+            117
+          ],
+          "match": true,
+          "moves": 18,
+          "observedMoves": 18,
+          "observedCost": 243,
+          "predictedCost": 243
+        },
+        {
+          "id": "CE-15",
+          "goal": [
+            185,
+            82
+          ],
+          "match": true,
+          "moves": 23,
+          "observedMoves": 23,
+          "observedCost": 240,
+          "predictedCost": 240
+        },
+        {
+          "id": "CE-16",
+          "goal": [
+            162,
+            77
+          ],
+          "match": true,
+          "moves": 47,
+          "observedMoves": 47,
+          "observedCost": 449,
+          "predictedCost": 449
+        },
+        {
+          "id": "CE-17",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 35,
+          "observedMoves": 35,
+          "observedCost": 306,
+          "predictedCost": 306
+        },
+        {
+          "id": "CE-18",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 36,
+          "observedMoves": 36,
+          "observedCost": 318,
+          "predictedCost": 318
+        },
+        {
+          "id": "CE-19",
+          "goal": [
+            190,
+            105
+          ],
+          "match": false,
+          "moves": 36,
+          "observedMoves": 34,
+          "observedCost": 324,
+          "predictedCost": 322
+        },
+        {
+          "id": "CE-20",
+          "goal": [
+            167,
+            128
+          ],
+          "match": true,
+          "moves": 29,
+          "observedMoves": 29,
+          "observedCost": 232,
+          "predictedCost": 232
+        },
+        {
+          "id": "CE-21",
+          "goal": [
+            119,
+            99
+          ],
+          "match": false,
+          "moves": 41,
+          "observedMoves": 41,
+          "observedCost": 408,
+          "predictedCost": 400
+        }
+      ],
+      "legacyHabi": [
+        {
+          "id": "H-0",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 12,
+          "observedMoves": 12,
+          "observedCost": 170,
+          "predictedCost": 169
+        },
+        {
+          "id": "H-1",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19,
+          "observedMoves": 21,
+          "observedCost": 244,
+          "predictedCost": 236
+        },
+        {
+          "id": "H-2",
+          "goal": [
+            192,
+            94
+          ],
+          "match": false,
+          "moves": 16,
+          "observedMoves": 18,
+          "observedCost": 193,
+          "predictedCost": 185
+        },
+        {
+          "id": "H-3",
+          "goal": [
+            198,
+            92
+          ],
+          "match": true,
+          "moves": 18,
+          "observedMoves": 18,
+          "observedCost": 171,
+          "predictedCost": 171
+        },
+        {
+          "id": "H-4",
+          "goal": [
+            179,
+            103
+          ],
+          "match": true,
+          "moves": 24,
+          "observedMoves": 21,
+          "observedCost": 322,
+          "predictedCost": 355
+        },
+        {
+          "id": "H-5",
+          "goal": [
+            183,
+            98
+          ],
+          "match": true,
+          "moves": 17,
+          "observedMoves": 15,
+          "observedCost": 244,
+          "predictedCost": 260
+        },
+        {
+          "id": "H-6",
+          "goal": [
+            186,
+            96
+          ],
+          "match": true,
+          "moves": 15,
+          "observedMoves": 13,
+          "observedCost": 215,
+          "predictedCost": 231
+        }
+      ]
+    },
+    {
+      "id": "scaled-round",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "observations": [
+        {
+          "id": "wuyi-man-chong",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21,
+          "observedMoves": 21,
+          "observedCost": 259,
+          "predictedCost": 259,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-pan-zhang",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 201,
+          "predictedCost": 201,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        },
+        {
+          "id": "wuyi-man-chong-A",
+          "goal": [
+            192,
+            91
+          ],
+          "match": true,
+          "moves": 13,
+          "observedMoves": 13,
+          "observedCost": 160,
+          "predictedCost": 160,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-man-chong-B",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 16,
+          "observedMoves": 16,
+          "observedCost": 183,
+          "predictedCost": 183,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110329",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21,
+          "observedMoves": 21,
+          "observedCost": 259,
+          "predictedCost": 259,
+          "identityEvidence": "context",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110343",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 18,
+          "observedMoves": 19,
+          "observedCost": 156,
+          "predictedCost": 155,
+          "identityEvidence": "screen",
+          "landMobility": 30
+        },
+        {
+          "id": "wuyi-trait-free-110354",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "observedMoves": 14,
+          "observedCost": 131,
+          "predictedCost": 131,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        },
+        {
+          "id": "wuyi-trait-free-110359",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "observedMoves": 14,
+          "observedCost": 94,
+          "predictedCost": 94,
+          "identityEvidence": "screen",
+          "landMobility": 30
+        },
+        {
+          "id": "wuyi-trait-free-110415",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 16,
+          "observedMoves": 16,
+          "observedCost": 183,
+          "predictedCost": 183,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110447",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 201,
+          "predictedCost": 201,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        }
+      ],
+      "ceCases": [
+        {
+          "id": "CE-1",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 384,
+          "predictedCost": 384
+        },
+        {
+          "id": "CE-2",
+          "goal": [
+            157,
+            104
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 295,
+          "predictedCost": 295
+        },
+        {
+          "id": "CE-3",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 295,
+          "predictedCost": 295
+        },
+        {
+          "id": "CE-4",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 295,
+          "predictedCost": 295
+        },
+        {
+          "id": "CE-5",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 40,
+          "observedMoves": 40,
+          "observedCost": 310,
+          "predictedCost": 310
+        },
+        {
+          "id": "CE-6",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 41,
+          "observedMoves": 41,
+          "observedCost": 325,
+          "predictedCost": 325
+        },
+        {
+          "id": "CE-7",
+          "goal": [
+            195,
+            100
+          ],
+          "match": false,
+          "moves": 38,
+          "observedMoves": 42,
+          "observedCost": 350,
+          "predictedCost": 349
+        },
+        {
+          "id": "CE-8",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 384,
+          "predictedCost": 384
+        },
+        {
+          "id": "CE-9",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 388,
+          "predictedCost": 388
+        },
+        {
+          "id": "CE-10",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 8,
+          "observedMoves": 8,
+          "observedCost": 64,
+          "predictedCost": 64
+        },
+        {
+          "id": "CE-11",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 5,
+          "observedMoves": 5,
+          "observedCost": 35,
+          "predictedCost": 35
+        },
+        {
+          "id": "CE-12",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 5,
+          "observedMoves": 5,
+          "observedCost": 39,
+          "predictedCost": 39
+        },
+        {
+          "id": "CE-13",
+          "goal": [
+            196,
+            110
+          ],
+          "match": true,
+          "moves": 11,
+          "observedMoves": 11,
+          "observedCost": 109,
+          "predictedCost": 109
+        },
+        {
+          "id": "CE-14",
+          "goal": [
+            196,
+            117
+          ],
+          "match": true,
+          "moves": 18,
+          "observedMoves": 18,
+          "observedCost": 211,
+          "predictedCost": 211
+        },
+        {
+          "id": "CE-15",
+          "goal": [
+            185,
+            82
+          ],
+          "match": true,
+          "moves": 23,
+          "observedMoves": 23,
+          "observedCost": 209,
+          "predictedCost": 209
+        },
+        {
+          "id": "CE-16",
+          "goal": [
+            162,
+            77
+          ],
+          "match": true,
+          "moves": 47,
+          "observedMoves": 47,
+          "observedCost": 392,
+          "predictedCost": 392
+        },
+        {
+          "id": "CE-17",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 35,
+          "observedMoves": 35,
+          "observedCost": 267,
+          "predictedCost": 267
+        },
+        {
+          "id": "CE-18",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 36,
+          "observedMoves": 36,
+          "observedCost": 278,
+          "predictedCost": 278
+        },
+        {
+          "id": "CE-19",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 34,
+          "observedMoves": 34,
+          "observedCost": 282,
+          "predictedCost": 282
+        },
+        {
+          "id": "CE-20",
+          "goal": [
+            167,
+            128
+          ],
+          "match": true,
+          "moves": 29,
+          "observedMoves": 29,
+          "observedCost": 203,
+          "predictedCost": 203
+        },
+        {
+          "id": "CE-21",
+          "goal": [
+            119,
+            99
+          ],
+          "match": true,
+          "moves": 41,
+          "observedMoves": 41,
+          "observedCost": 335,
+          "predictedCost": 335
+        }
+      ],
+      "legacyHabi": [
+        {
+          "id": "H-0",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 12,
+          "observedMoves": 12,
+          "observedCost": 146,
+          "predictedCost": 146
+        },
+        {
+          "id": "H-1",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19,
+          "observedMoves": 21,
+          "observedCost": 207,
+          "predictedCost": 201
+        },
+        {
+          "id": "H-2",
+          "goal": [
+            192,
+            94
+          ],
+          "match": false,
+          "moves": 16,
+          "observedMoves": 18,
+          "observedCost": 165,
+          "predictedCost": 159
+        },
+        {
+          "id": "H-3",
+          "goal": [
+            198,
+            92
+          ],
+          "match": true,
+          "moves": 18,
+          "observedMoves": 18,
+          "observedCost": 147,
+          "predictedCost": 147
+        },
+        {
+          "id": "H-4",
+          "goal": [
+            179,
+            103
+          ],
+          "match": true,
+          "moves": 24,
+          "observedMoves": 21,
+          "observedCost": 283,
+          "predictedCost": 311
+        },
+        {
+          "id": "H-5",
+          "goal": [
+            183,
+            98
+          ],
+          "match": true,
+          "moves": 17,
+          "observedMoves": 15,
+          "observedCost": 215,
+          "predictedCost": 229
+        },
+        {
+          "id": "H-6",
+          "goal": [
+            186,
+            96
+          ],
+          "match": true,
+          "moves": 15,
+          "observedMoves": 13,
+          "observedCost": 190,
+          "predictedCost": 204
+        }
+      ]
+    },
+    {
+      "id": "scaled-change1",
+      "confirmed": 8,
+      "context": 1,
+      "ceMatches": 20,
+      "ceLost": [],
+      "observations": [
+        {
+          "id": "wuyi-man-chong",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21,
+          "observedMoves": 21,
+          "observedCost": 264,
+          "predictedCost": 264,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-pan-zhang",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 206,
+          "predictedCost": 206,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        },
+        {
+          "id": "wuyi-man-chong-A",
+          "goal": [
+            192,
+            91
+          ],
+          "match": true,
+          "moves": 13,
+          "observedMoves": 13,
+          "observedCost": 162,
+          "predictedCost": 162,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-man-chong-B",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 16,
+          "observedMoves": 16,
+          "observedCost": 186,
+          "predictedCost": 186,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110329",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21,
+          "observedMoves": 21,
+          "observedCost": 264,
+          "predictedCost": 264,
+          "identityEvidence": "context",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110343",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 161,
+          "predictedCost": 160,
+          "identityEvidence": "screen",
+          "landMobility": 30
+        },
+        {
+          "id": "wuyi-trait-free-110354",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "observedMoves": 14,
+          "observedCost": 134,
+          "predictedCost": 134,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        },
+        {
+          "id": "wuyi-trait-free-110359",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "observedMoves": 14,
+          "observedCost": 97,
+          "predictedCost": 97,
+          "identityEvidence": "screen",
+          "landMobility": 30
+        },
+        {
+          "id": "wuyi-trait-free-110415",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 16,
+          "observedMoves": 16,
+          "observedCost": 186,
+          "predictedCost": 186,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110447",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 206,
+          "predictedCost": 206,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        }
+      ],
+      "ceCases": [
+        {
+          "id": "CE-1",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 392,
+          "predictedCost": 392
+        },
+        {
+          "id": "CE-2",
+          "goal": [
+            157,
+            104
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 299,
+          "predictedCost": 299
+        },
+        {
+          "id": "CE-3",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 299,
+          "predictedCost": 299
+        },
+        {
+          "id": "CE-4",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 299,
+          "predictedCost": 299
+        },
+        {
+          "id": "CE-5",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 40,
+          "observedMoves": 40,
+          "observedCost": 316,
+          "predictedCost": 316
+        },
+        {
+          "id": "CE-6",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 41,
+          "observedMoves": 41,
+          "observedCost": 331,
+          "predictedCost": 331
+        },
+        {
+          "id": "CE-7",
+          "goal": [
+            195,
+            100
+          ],
+          "match": false,
+          "moves": 38,
+          "observedMoves": 42,
+          "observedCost": 358,
+          "predictedCost": 357
+        },
+        {
+          "id": "CE-8",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 392,
+          "predictedCost": 392
+        },
+        {
+          "id": "CE-9",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 396,
+          "predictedCost": 396
+        },
+        {
+          "id": "CE-10",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 8,
+          "observedMoves": 8,
+          "observedCost": 67,
+          "predictedCost": 67
+        },
+        {
+          "id": "CE-11",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 5,
+          "observedMoves": 5,
+          "observedCost": 37,
+          "predictedCost": 37
+        },
+        {
+          "id": "CE-12",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 5,
+          "observedMoves": 5,
+          "observedCost": 41,
+          "predictedCost": 41
+        },
+        {
+          "id": "CE-13",
+          "goal": [
+            196,
+            110
+          ],
+          "match": true,
+          "moves": 11,
+          "observedMoves": 11,
+          "observedCost": 112,
+          "predictedCost": 112
+        },
+        {
+          "id": "CE-14",
+          "goal": [
+            196,
+            117
+          ],
+          "match": true,
+          "moves": 18,
+          "observedMoves": 18,
+          "observedCost": 216,
+          "predictedCost": 216
+        },
+        {
+          "id": "CE-15",
+          "goal": [
+            185,
+            82
+          ],
+          "match": true,
+          "moves": 23,
+          "observedMoves": 23,
+          "observedCost": 215,
+          "predictedCost": 215
+        },
+        {
+          "id": "CE-16",
+          "goal": [
+            162,
+            77
+          ],
+          "match": true,
+          "moves": 47,
+          "observedMoves": 47,
+          "observedCost": 403,
+          "predictedCost": 403
+        },
+        {
+          "id": "CE-17",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 35,
+          "observedMoves": 35,
+          "observedCost": 271,
+          "predictedCost": 271
+        },
+        {
+          "id": "CE-18",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 36,
+          "observedMoves": 36,
+          "observedCost": 282,
+          "predictedCost": 282
+        },
+        {
+          "id": "CE-19",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 34,
+          "observedMoves": 34,
+          "observedCost": 287,
+          "predictedCost": 287
+        },
+        {
+          "id": "CE-20",
+          "goal": [
+            167,
+            128
+          ],
+          "match": true,
+          "moves": 29,
+          "observedMoves": 29,
+          "observedCost": 207,
+          "predictedCost": 207
+        },
+        {
+          "id": "CE-21",
+          "goal": [
+            119,
+            99
+          ],
+          "match": true,
+          "moves": 41,
+          "observedMoves": 41,
+          "observedCost": 346,
+          "predictedCost": 346
+        }
+      ],
+      "legacyHabi": [
+        {
+          "id": "H-0",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 12,
+          "observedMoves": 12,
+          "observedCost": 151,
+          "predictedCost": 151
+        },
+        {
+          "id": "H-1",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19,
+          "observedMoves": 21,
+          "observedCost": 212,
+          "predictedCost": 206
+        },
+        {
+          "id": "H-2",
+          "goal": [
+            192,
+            94
+          ],
+          "match": false,
+          "moves": 16,
+          "observedMoves": 18,
+          "observedCost": 168,
+          "predictedCost": 162
+        },
+        {
+          "id": "H-3",
+          "goal": [
+            198,
+            92
+          ],
+          "match": true,
+          "moves": 18,
+          "observedMoves": 18,
+          "observedCost": 150,
+          "predictedCost": 150
+        },
+        {
+          "id": "H-4",
+          "goal": [
+            179,
+            103
+          ],
+          "match": true,
+          "moves": 24,
+          "observedMoves": 21,
+          "observedCost": 294,
+          "predictedCost": 323
+        },
+        {
+          "id": "H-5",
+          "goal": [
+            183,
+            98
+          ],
+          "match": true,
+          "moves": 17,
+          "observedMoves": 15,
+          "observedCost": 222,
+          "predictedCost": 237
+        },
+        {
+          "id": "H-6",
+          "goal": [
+            186,
+            96
+          ],
+          "match": true,
+          "moves": 15,
+          "observedMoves": 13,
+          "observedCost": 197,
+          "predictedCost": 212
+        }
+      ]
+    },
+    {
+      "id": "transition-round-source",
+      "confirmed": 6,
+      "context": 1,
+      "ceMatches": 21,
+      "ceLost": [],
+      "observations": [
+        {
+          "id": "wuyi-man-chong",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21,
+          "observedMoves": 21,
+          "observedCost": 258,
+          "predictedCost": 258,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-pan-zhang",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 202,
+          "predictedCost": 201,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        },
+        {
+          "id": "wuyi-man-chong-A",
+          "goal": [
+            192,
+            91
+          ],
+          "match": true,
+          "moves": 13,
+          "observedMoves": 13,
+          "observedCost": 175,
+          "predictedCost": 175,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-man-chong-B",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 16,
+          "observedMoves": 16,
+          "observedCost": 191,
+          "predictedCost": 191,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110329",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21,
+          "observedMoves": 21,
+          "observedCost": 258,
+          "predictedCost": 258,
+          "identityEvidence": "context",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110343",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 157,
+          "predictedCost": 156,
+          "identityEvidence": "screen",
+          "landMobility": 30
+        },
+        {
+          "id": "wuyi-trait-free-110354",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "observedMoves": 14,
+          "observedCost": 137,
+          "predictedCost": 137,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        },
+        {
+          "id": "wuyi-trait-free-110359",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "observedMoves": 14,
+          "observedCost": 98,
+          "predictedCost": 98,
+          "identityEvidence": "screen",
+          "landMobility": 30
+        },
+        {
+          "id": "wuyi-trait-free-110415",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 16,
+          "observedMoves": 16,
+          "observedCost": 191,
+          "predictedCost": 191,
+          "identityEvidence": "screen",
+          "landMobility": 15
+        },
+        {
+          "id": "wuyi-trait-free-110447",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19,
+          "observedMoves": 19,
+          "observedCost": 202,
+          "predictedCost": 201,
+          "identityEvidence": "screen",
+          "landMobility": 21
+        }
+      ],
+      "ceCases": [
+        {
+          "id": "CE-1",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 387,
+          "predictedCost": 387
+        },
+        {
+          "id": "CE-2",
+          "goal": [
+            157,
+            104
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 295,
+          "predictedCost": 295
+        },
+        {
+          "id": "CE-3",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 295,
+          "predictedCost": 295
+        },
+        {
+          "id": "CE-4",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 39,
+          "observedMoves": 39,
+          "observedCost": 295,
+          "predictedCost": 295
+        },
+        {
+          "id": "CE-5",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 40,
+          "observedMoves": 40,
+          "observedCost": 310,
+          "predictedCost": 310
+        },
+        {
+          "id": "CE-6",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 41,
+          "observedMoves": 41,
+          "observedCost": 325,
+          "predictedCost": 325
+        },
+        {
+          "id": "CE-7",
+          "goal": [
+            195,
+            100
+          ],
+          "match": true,
+          "moves": 42,
+          "observedMoves": 42,
+          "observedCost": 350,
+          "predictedCost": 350
+        },
+        {
+          "id": "CE-8",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 387,
+          "predictedCost": 387
+        },
+        {
+          "id": "CE-9",
+          "goal": [
+            191,
+            123
+          ],
+          "match": true,
+          "moves": 32,
+          "observedMoves": 32,
+          "observedCost": 391,
+          "predictedCost": 391
+        },
+        {
+          "id": "CE-10",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 8,
+          "observedMoves": 8,
+          "observedCost": 64,
+          "predictedCost": 64
+        },
+        {
+          "id": "CE-11",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 5,
+          "observedMoves": 5,
+          "observedCost": 39,
+          "predictedCost": 39
+        },
+        {
+          "id": "CE-12",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 5,
+          "observedMoves": 5,
+          "observedCost": 43,
+          "predictedCost": 43
+        },
+        {
+          "id": "CE-13",
+          "goal": [
+            196,
+            110
+          ],
+          "match": true,
+          "moves": 11,
+          "observedMoves": 11,
+          "observedCost": 115,
+          "predictedCost": 115
+        },
+        {
+          "id": "CE-14",
+          "goal": [
+            196,
+            117
+          ],
+          "match": true,
+          "moves": 18,
+          "observedMoves": 18,
+          "observedCost": 217,
+          "predictedCost": 217
+        },
+        {
+          "id": "CE-15",
+          "goal": [
+            185,
+            82
+          ],
+          "match": true,
+          "moves": 23,
+          "observedMoves": 23,
+          "observedCost": 209,
+          "predictedCost": 209
+        },
+        {
+          "id": "CE-16",
+          "goal": [
+            162,
+            77
+          ],
+          "match": true,
+          "moves": 47,
+          "observedMoves": 47,
+          "observedCost": 392,
+          "predictedCost": 392
+        },
+        {
+          "id": "CE-17",
+          "goal": [
+            190,
+            101
+          ],
+          "match": true,
+          "moves": 35,
+          "observedMoves": 35,
+          "observedCost": 271,
+          "predictedCost": 271
+        },
+        {
+          "id": "CE-18",
+          "goal": [
+            190,
+            100
+          ],
+          "match": true,
+          "moves": 36,
+          "observedMoves": 36,
+          "observedCost": 282,
+          "predictedCost": 282
+        },
+        {
+          "id": "CE-19",
+          "goal": [
+            190,
+            105
+          ],
+          "match": true,
+          "moves": 34,
+          "observedMoves": 34,
+          "observedCost": 282,
+          "predictedCost": 282
+        },
+        {
+          "id": "CE-20",
+          "goal": [
+            167,
+            128
+          ],
+          "match": true,
+          "moves": 29,
+          "observedMoves": 29,
+          "observedCost": 203,
+          "predictedCost": 203
+        },
+        {
+          "id": "CE-21",
+          "goal": [
+            119,
+            99
+          ],
+          "match": true,
+          "moves": 41,
+          "observedMoves": 41,
+          "observedCost": 341,
+          "predictedCost": 341
+        }
+      ],
+      "legacyHabi": [
+        {
+          "id": "H-0",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 12,
+          "observedMoves": 12,
+          "observedCost": 150,
+          "predictedCost": 149
+        },
+        {
+          "id": "H-1",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19,
+          "observedMoves": 21,
+          "observedCost": 207,
+          "predictedCost": 201
+        },
+        {
+          "id": "H-2",
+          "goal": [
+            192,
+            94
+          ],
+          "match": false,
+          "moves": 16,
+          "observedMoves": 18,
+          "observedCost": 171,
+          "predictedCost": 165
+        },
+        {
+          "id": "H-3",
+          "goal": [
+            198,
+            92
+          ],
+          "match": true,
+          "moves": 18,
+          "observedMoves": 18,
+          "observedCost": 153,
+          "predictedCost": 153
+        },
+        {
+          "id": "H-4",
+          "goal": [
+            179,
+            103
+          ],
+          "match": true,
+          "moves": 24,
+          "observedMoves": 21,
+          "observedCost": 299,
+          "predictedCost": 328
+        },
+        {
+          "id": "H-5",
+          "goal": [
+            183,
+            98
+          ],
+          "match": true,
+          "moves": 17,
+          "observedMoves": 15,
+          "observedCost": 229,
+          "predictedCost": 243
+        },
+        {
+          "id": "H-6",
+          "goal": [
+            186,
+            96
+          ],
+          "match": true,
+          "moves": 15,
+          "observedMoves": 13,
+          "observedCost": 203,
+          "predictedCost": 217
+        }
+      ]
+    }
+  ]
+}

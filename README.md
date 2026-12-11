@@ -16,6 +16,8 @@
 
 ## 자료
 
+- [기동력별 수식 검토: 단순 역비례식의 충돌과 225조건 비교](planning/mobility-cost-review.md)
+
 - [진형과 기동력 구분: 관련 개성 없는 15·21·30 비교와 장합 경로의 미해결 차이](planning/formation-vs-mobility.md)
 
 - [우이 A·B·C 실측: 만총의 습지 직진·대하 목표 우회 및 반장 경로 비교](planning/wuyi-unit-comparison.md)

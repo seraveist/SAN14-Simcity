@@ -1,6 +1,7 @@
 // Research runner. Run from the repository with node tests/route-conditions.mjs.
 // Every model uses the same search and applies its costs at every coordinate.
 import fs from 'node:fs';
+import {pathToFileURL} from 'node:url';
 import {Pathfinder, distance} from '../docs/js/search.mjs';
 import {openWorld, cityAt} from '../docs/js/world.mjs';
 const read = file => JSON.parse(fs.readFileSync(new URL(file, import.meta.url), 'utf8'));
@@ -218,7 +219,9 @@ const shouchunCosts = [currentPath,shouchun.observed].map((path,i)=>({
   staticCost:sum(path,models[0].step), transitionCost:sum(path,transition),
   forestTiles:path.filter(t=>data.tiles[t][0]===5).map(xy),
 }));
-console.log(JSON.stringify({
+export {data, finder, cases, pairedCases, traitFreeCases, search, compare, costs, transition, tile, xy, sum};
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) console.log(JSON.stringify({
   note:'이 결과는 각 시험 모델을 모든 기록에 일괄 적용한 비교다. 실제 사진의 장수·진형 귀속은 일부 미확정이다.',
   models:results, targets, shouchunCosts, pairedUnits, formationHypothesis, mobilityOnly, navalSensitivity,
   traitFreeSummary, traitFreeMobility, traitFreeRounding,
