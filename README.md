@@ -16,7 +16,7 @@
 
 ## 자료
 
-- [진형과 기동력 구분: 실제 기동 21/15 재검사와 수상 비용의 미확인 부분](planning/formation-vs-mobility.md)
+- [진형과 기동력 구분: 관련 개성 없는 15·21·30 비교와 장합 경로의 미해결 차이](planning/formation-vs-mobility.md)
 
 - [우이 A·B·C 실측: 만총의 습지 직진·대하 목표 우회 및 반장 경로 비교](planning/wuyi-unit-comparison.md)
 

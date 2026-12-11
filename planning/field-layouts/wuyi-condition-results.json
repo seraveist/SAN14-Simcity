@@ -2104,5 +2104,1294 @@
         }
       ]
     }
+  ],
+  "traitFreeSummary": [
+    {
+      "identityEvidence": "screen",
+      "total": 5,
+      "matches": 4
+    },
+    {
+      "identityEvidence": "context",
+      "total": 1,
+      "matches": 1
+    }
+  ],
+  "traitFreeMobility": [
+    {
+      "id": "wuyi-trait-free-110329",
+      "goal": [
+        187,
+        93
+      ],
+      "match": true,
+      "moves": 21,
+      "officer": "라비",
+      "formation": "방원",
+      "landMobility": 15,
+      "target": "C",
+      "identityEvidence": "context",
+      "observedMoves": 21,
+      "observedCost": 259,
+      "predictedCost": 259,
+      "observedTiles": [
+        [
+          185,
+          82
+        ],
+        [
+          186,
+          82
+        ],
+        [
+          187,
+          83
+        ],
+        [
+          188,
+          83
+        ],
+        [
+          188,
+          84
+        ],
+        [
+          189,
+          85
+        ],
+        [
+          190,
+          85
+        ],
+        [
+          190,
+          86
+        ],
+        [
+          191,
+          87
+        ],
+        [
+          192,
+          87
+        ],
+        [
+          192,
+          88
+        ],
+        [
+          193,
+          89
+        ],
+        [
+          194,
+          89
+        ],
+        [
+          194,
+          90
+        ],
+        [
+          194,
+          91
+        ],
+        [
+          193,
+          92
+        ],
+        [
+          192,
+          92
+        ],
+        [
+          191,
+          93
+        ],
+        [
+          190,
+          93
+        ],
+        [
+          189,
+          94
+        ],
+        [
+          188,
+          93
+        ],
+        [
+          187,
+          93
+        ]
+      ],
+      "predictedTiles": [
+        [
+          185,
+          82
+        ],
+        [
+          186,
+          82
+        ],
+        [
+          187,
+          83
+        ],
+        [
+          188,
+          83
+        ],
+        [
+          188,
+          84
+        ],
+        [
+          189,
+          85
+        ],
+        [
+          190,
+          85
+        ],
+        [
+          190,
+          86
+        ],
+        [
+          191,
+          87
+        ],
+        [
+          192,
+          87
+        ],
+        [
+          192,
+          88
+        ],
+        [
+          193,
+          89
+        ],
+        [
+          194,
+          89
+        ],
+        [
+          194,
+          90
+        ],
+        [
+          194,
+          91
+        ],
+        [
+          193,
+          92
+        ],
+        [
+          192,
+          92
+        ],
+        [
+          191,
+          93
+        ],
+        [
+          190,
+          93
+        ],
+        [
+          189,
+          94
+        ],
+        [
+          188,
+          93
+        ],
+        [
+          187,
+          93
+        ]
+      ],
+      "firstDifference": null
+    },
+    {
+      "id": "wuyi-trait-free-110343",
+      "goal": [
+        187,
+        93
+      ],
+      "match": false,
+      "moves": 18,
+      "officer": "장합",
+      "formation": "추행",
+      "landMobility": 30,
+      "target": "C",
+      "identityEvidence": "screen",
+      "observedMoves": 19,
+      "observedCost": 156,
+      "predictedCost": 155,
+      "observedTiles": [
+        [
+          185,
+          82
+        ],
+        [
+          186,
+          82
+        ],
+        [
+          187,
+          83
+        ],
+        [
+          188,
+          83
+        ],
+        [
+          188,
+          84
+        ],
+        [
+          189,
+          85
+        ],
+        [
+          190,
+          85
+        ],
+        [
+          190,
+          86
+        ],
+        [
+          191,
+          87
+        ],
+        [
+          192,
+          87
+        ],
+        [
+          192,
+          88
+        ],
+        [
+          192,
+          89
+        ],
+        [
+          192,
+          90
+        ],
+        [
+          192,
+          91
+        ],
+        [
+          192,
+          92
+        ],
+        [
+          191,
+          93
+        ],
+        [
+          190,
+          93
+        ],
+        [
+          189,
+          93
+        ],
+        [
+          188,
+          93
+        ],
+        [
+          187,
+          93
+        ]
+      ],
+      "predictedTiles": [
+        [
+          185,
+          82
+        ],
+        [
+          186,
+          82
+        ],
+        [
+          187,
+          83
+        ],
+        [
+          188,
+          83
+        ],
+        [
+          188,
+          84
+        ],
+        [
+          189,
+          85
+        ],
+        [
+          190,
+          85
+        ],
+        [
+          190,
+          86
+        ],
+        [
+          191,
+          87
+        ],
+        [
+          191,
+          88
+        ],
+        [
+          191,
+          89
+        ],
+        [
+          191,
+          90
+        ],
+        [
+          191,
+          91
+        ],
+        [
+          191,
+          92
+        ],
+        [
+          191,
+          93
+        ],
+        [
+          190,
+          93
+        ],
+        [
+          189,
+          93
+        ],
+        [
+          188,
+          93
+        ],
+        [
+          187,
+          93
+        ]
+      ],
+      "firstDifference": {
+        "previous": [
+          191,
+          87
+        ],
+        "observed": [
+          192,
+          87
+        ],
+        "predicted": [
+          191,
+          88
+        ]
+      }
+    },
+    {
+      "id": "wuyi-trait-free-110354",
+      "goal": [
+        192,
+        92
+      ],
+      "match": true,
+      "moves": 14,
+      "officer": "위연",
+      "formation": "장사",
+      "landMobility": 21,
+      "target": "B",
+      "identityEvidence": "screen",
+      "observedMoves": 14,
+      "observedCost": 131,
+      "predictedCost": 131,
+      "observedTiles": [
+        [
+          185,
+          82
+        ],
+        [
+          186,
+          82
+        ],
+        [
+          187,
+          83
+        ],
+        [
+          188,
+          83
+        ],
+        [
+          188,
+          84
+        ],
+        [
+          189,
+          85
+        ],
+        [
+          190,
+          85
+        ],
+        [
+          190,
+          86
+        ],
+        [
+          191,
+          87
+        ],
+        [
+          192,
+          87
+        ],
+        [
+          192,
+          88
+        ],
+        [
+          192,
+          89
+        ],
+        [
+          192,
+          90
+        ],
+        [
+          192,
+          91
+        ],
+        [
+          192,
+          92
+        ]
+      ],
+      "predictedTiles": [
+        [
+          185,
+          82
+        ],
+        [
+          186,
+          82
+        ],
+        [
+          187,
+          83
+        ],
+        [
+          188,
+          83
+        ],
+        [
+          188,
+          84
+        ],
+        [
+          189,
+          85
+        ],
+        [
+          190,
+          85
+        ],
+        [
+          190,
+          86
+        ],
+        [
+          191,
+          87
+        ],
+        [
+          192,
+          87
+        ],
+        [
+          192,
+          88
+        ],
+        [
+          192,
+          89
+        ],
+        [
+          192,
+          90
+        ],
+        [
+          192,
+          91
+        ],
+        [
+          192,
+          92
+        ]
+      ],
+      "firstDifference": null
+    },
+    {
+      "id": "wuyi-trait-free-110359",
+      "goal": [
+        192,
+        92
+      ],
+      "match": true,
+      "moves": 14,
+      "officer": "장합",
+      "formation": "추행",
+      "landMobility": 30,
+      "target": "B",
+      "identityEvidence": "screen",
+      "observedMoves": 14,
+      "observedCost": 94,
+      "predictedCost": 94,
+      "observedTiles": [
+        [
+          185,
+          82
+        ],
+        [
+          186,
+          82
+        ],
+        [
+          187,
+          83
+        ],
+        [
+          188,
+          83
+        ],
+        [
+          188,
+          84
+        ],
+        [
+          189,
+          85
+        ],
+        [
+          190,
+          85
+        ],
+        [
+          190,
+          86
+        ],
+        [
+          191,
+          87
+        ],
+        [
+          192,
+          87
+        ],
+        [
+          192,
+          88
+        ],
+        [
+          192,
+          89
+        ],
+        [
+          192,
+          90
+        ],
+        [
+          192,
+          91
+        ],
+        [
+          192,
+          92
+        ]
+      ],
+      "predictedTiles": [
+        [
+          185,
+          82
+        ],
+        [
+          186,
+          82
+        ],
+        [
+          187,
+          83
+        ],
+        [
+          188,
+          83
+        ],
+        [
+          188,
+          84
+        ],
+        [
+          189,
+          85
+        ],
+        [
+          190,
+          85
+        ],
+        [
+          190,
+          86
+        ],
+        [
+          191,
+          87
+        ],
+        [
+          192,
+          87
+        ],
+        [
+          192,
+          88
+        ],
+        [
+          192,
+          89
+        ],
+        [
+          192,
+          90
+        ],
+        [
+          192,
+          91
+        ],
+        [
+          192,
+          92
+        ]
+      ],
+      "firstDifference": null
+    },
+    {
+      "id": "wuyi-trait-free-110415",
+      "goal": [
+        192,
+        92
+      ],
+      "match": true,
+      "moves": 16,
+      "officer": "라비",
+      "formation": "방원",
+      "landMobility": 15,
+      "target": "B",
+      "identityEvidence": "screen",
+      "observedMoves": 16,
+      "observedCost": 183,
+      "predictedCost": 183,
+      "observedTiles": [
+        [
+          185,
+          82
+        ],
+        [
+          186,
+          82
+        ],
+        [
+          187,
+          83
+        ],
+        [
+          188,
+          83
+        ],
+        [
+          188,
+          84
+        ],
+        [
+          189,
+          85
+        ],
+        [
+          190,
+          85
+        ],
+        [
+          190,
+          86
+        ],
+        [
+          191,
+          87
+        ],
+        [
+          192,
+          87
+        ],
+        [
+          192,
+          88
+        ],
+        [
+          193,
+          89
+        ],
+        [
+          194,
+          89
+        ],
+        [
+          194,
+          90
+        ],
+        [
+          194,
+          91
+        ],
+        [
+          193,
+          92
+        ],
+        [
+          192,
+          92
+        ]
+      ],
+      "predictedTiles": [
+        [
+          185,
+          82
+        ],
+        [
+          186,
+          82
+        ],
+        [
+          187,
+          83
+        ],
+        [
+          188,
+          83
+        ],
+        [
+          188,
+          84
+        ],
+        [
+          189,
+          85
+        ],
+        [
+          190,
+          85
+        ],
+        [
+          190,
+          86
+        ],
+        [
+          191,
+          87
+        ],
+        [
+          192,
+          87
+        ],
+        [
+          192,
+          88
+        ],
+        [
+          193,
+          89
+        ],
+        [
+          194,
+          89
+        ],
+        [
+          194,
+          90
+        ],
+        [
+          194,
+          91
+        ],
+        [
+          193,
+          92
+        ],
+        [
+          192,
+          92
+        ]
+      ],
+      "firstDifference": null
+    },
+    {
+      "id": "wuyi-trait-free-110447",
+      "goal": [
+        187,
+        93
+      ],
+      "match": true,
+      "moves": 19,
+      "officer": "위연",
+      "formation": "장사",
+      "landMobility": 21,
+      "target": "C",
+      "identityEvidence": "screen",
+      "observedMoves": 19,
+      "observedCost": 201,
+      "predictedCost": 201,
+      "observedTiles": [
+        [
+          185,
+          82
+        ],
+        [
+          186,
+          82
+        ],
+        [
+          187,
+          83
+        ],
+        [
+          188,
+          83
+        ],
+        [
+          188,
+          84
+        ],
+        [
+          189,
+          85
+        ],
+        [
+          190,
+          85
+        ],
+        [
+          190,
+          86
+        ],
+        [
+          191,
+          87
+        ],
+        [
+          192,
+          87
+        ],
+        [
+          192,
+          88
+        ],
+        [
+          192,
+          89
+        ],
+        [
+          192,
+          90
+        ],
+        [
+          192,
+          91
+        ],
+        [
+          192,
+          92
+        ],
+        [
+          191,
+          93
+        ],
+        [
+          190,
+          93
+        ],
+        [
+          189,
+          93
+        ],
+        [
+          188,
+          93
+        ],
+        [
+          187,
+          93
+        ]
+      ],
+      "predictedTiles": [
+        [
+          185,
+          82
+        ],
+        [
+          186,
+          82
+        ],
+        [
+          187,
+          83
+        ],
+        [
+          188,
+          83
+        ],
+        [
+          188,
+          84
+        ],
+        [
+          189,
+          85
+        ],
+        [
+          190,
+          85
+        ],
+        [
+          190,
+          86
+        ],
+        [
+          191,
+          87
+        ],
+        [
+          192,
+          87
+        ],
+        [
+          192,
+          88
+        ],
+        [
+          192,
+          89
+        ],
+        [
+          192,
+          90
+        ],
+        [
+          192,
+          91
+        ],
+        [
+          192,
+          92
+        ],
+        [
+          191,
+          93
+        ],
+        [
+          190,
+          93
+        ],
+        [
+          189,
+          93
+        ],
+        [
+          188,
+          93
+        ],
+        [
+          187,
+          93
+        ]
+      ],
+      "firstDifference": null
+    }
+  ],
+  "traitFreeRounding": [
+    {
+      "id": "round",
+      "cases": [
+        {
+          "id": "wuyi-trait-free-110329",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21,
+          "identityEvidence": "context"
+        },
+        {
+          "id": "wuyi-trait-free-110343",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 18,
+          "identityEvidence": "screen"
+        },
+        {
+          "id": "wuyi-trait-free-110354",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "identityEvidence": "screen"
+        },
+        {
+          "id": "wuyi-trait-free-110359",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "identityEvidence": "screen"
+        },
+        {
+          "id": "wuyi-trait-free-110415",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 16,
+          "identityEvidence": "screen"
+        },
+        {
+          "id": "wuyi-trait-free-110447",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19,
+          "identityEvidence": "screen"
+        }
+      ]
+    },
+    {
+      "id": "floor",
+      "cases": [
+        {
+          "id": "wuyi-trait-free-110329",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21,
+          "identityEvidence": "context"
+        },
+        {
+          "id": "wuyi-trait-free-110343",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 19,
+          "identityEvidence": "screen"
+        },
+        {
+          "id": "wuyi-trait-free-110354",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "identityEvidence": "screen"
+        },
+        {
+          "id": "wuyi-trait-free-110359",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "identityEvidence": "screen"
+        },
+        {
+          "id": "wuyi-trait-free-110415",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 16,
+          "identityEvidence": "screen"
+        },
+        {
+          "id": "wuyi-trait-free-110447",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19,
+          "identityEvidence": "screen"
+        }
+      ]
+    },
+    {
+      "id": "ceil",
+      "cases": [
+        {
+          "id": "wuyi-trait-free-110329",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21,
+          "identityEvidence": "context"
+        },
+        {
+          "id": "wuyi-trait-free-110343",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 18,
+          "identityEvidence": "screen"
+        },
+        {
+          "id": "wuyi-trait-free-110354",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "identityEvidence": "screen"
+        },
+        {
+          "id": "wuyi-trait-free-110359",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "identityEvidence": "screen"
+        },
+        {
+          "id": "wuyi-trait-free-110415",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 16,
+          "identityEvidence": "screen"
+        },
+        {
+          "id": "wuyi-trait-free-110447",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19,
+          "identityEvidence": "screen"
+        }
+      ]
+    },
+    {
+      "id": "fractional",
+      "cases": [
+        {
+          "id": "wuyi-trait-free-110329",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 21,
+          "identityEvidence": "context"
+        },
+        {
+          "id": "wuyi-trait-free-110343",
+          "goal": [
+            187,
+            93
+          ],
+          "match": false,
+          "moves": 18,
+          "identityEvidence": "screen"
+        },
+        {
+          "id": "wuyi-trait-free-110354",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "identityEvidence": "screen"
+        },
+        {
+          "id": "wuyi-trait-free-110359",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 14,
+          "identityEvidence": "screen"
+        },
+        {
+          "id": "wuyi-trait-free-110415",
+          "goal": [
+            192,
+            92
+          ],
+          "match": true,
+          "moves": 16,
+          "identityEvidence": "screen"
+        },
+        {
+          "id": "wuyi-trait-free-110447",
+          "goal": [
+            187,
+            93
+          ],
+          "match": true,
+          "moves": 19,
+          "identityEvidence": "screen"
+        }
+      ]
+    }
   ]
 }

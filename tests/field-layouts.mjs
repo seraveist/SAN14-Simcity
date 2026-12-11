@@ -94,6 +94,31 @@ const beforeTiles = wuyiObserved.before.tiles.map(([x, y]) => tile(x, y));
 const afterTiles = wuyiObserved.after.tiles.map(([x, y]) => tile(x, y));
 const unitComparison = read('./support/wuyi-unit-comparison.json');
 const [manChong, panZhang] = unitComparison.observations;
+const traitFree = read('./support/wuyi-trait-free-comparison.json');
+
+test('관련 개성 없는 세 편성의 B·C 관측은 시설을 피하며 장합·위연의 경로가 같다', () => {
+  const blocked=finder.blocks(wuyi.plan);
+  const rows=traitFree.observations;
+  assert.equal(rows.filter(r=>r.identityEvidence==='screen').length,5);
+  assert.equal(rows.filter(r=>r.identityEvidence==='context').length,1);
+  for(const row of rows) {
+    const path=row.tiles.map(([x,y])=>tile(x,y));
+    assert.equal(path[0],wuyiStart);
+    assert.equal(path.at(-1),tile(...row.goal));
+    assert.equal(path.length-1,row.moves);
+    assert.ok(path.every(t=>!blocked.has(t)));
+    assert.ok(path.slice(1).every((t,i)=>distance(path[i],t)===1));
+  }
+  for(const target of ['B','C']) {
+    const group=rows.filter(r=>r.target===target);
+    const zhangHe=group.find(r=>r.officer==='장합');
+    const weiYan=group.find(r=>r.officer==='위연');
+    assert.deepEqual(zhangHe.tiles,weiYan.tiles);
+    assert.equal(zhangHe.landMobility,30);
+    assert.equal(weiYan.landMobility,21);
+    assert.notDeepEqual(group.find(r=>r.officer==='라비').tiles,weiYan.tiles);
+  }
+});
 
 test('만총·반장으로 확인된 우이 두 출진선은 같은 시설을 피하며 각각 21칸·19칸이다', () => {
   const blocked = finder.blocks(wuyi.plan);

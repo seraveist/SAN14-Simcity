@@ -10,6 +10,7 @@ const {data} = board;
 const movement = read('../docs/data/movement.json');
 const recorded = read('./support/wuyi-game-observations.json');
 const unitComparison = read('./support/wuyi-unit-comparison.json');
+const traitFreeComparison = read('./support/wuyi-trait-free-comparison.json');
 const reference = read('./reference.json');
 const extra = read('./support/routes.json');
 const layout = name => read('../planning/field-layouts/' + name + '.json');
@@ -178,6 +179,40 @@ const shouchun = cases[6];
 const currentPath = finder.search(shouchun.start,shouchun.goal,shouchun.blocked).tiles;
 const sum = (path,step) => path.slice(0,-1).reduce((value,t,i) =>
   value+step(data.tiles[t][0],data.tiles[path[i+1]][0]),0);
+// These later observations are independent checks of the unchanged numeric model.
+// The cropped first image has contextual identity, so report it separately.
+const traitFreeCases = traitFreeComparison.observations.map(row=>({
+  ...row, start:tile(traitFreeComparison.start), goal:tile(row.goal),
+  observed:row.tiles.map(tile), full:true, blocked:finder.blocks(wuyi.plan),
+}));
+const traitFreeMobility = traitFreeCases.map(c=>{
+  const step=mobilityCost(c.landMobility);
+  const path=search(c.start,c.goal,c.blocked,step);
+  const mismatch=c.observed.findIndex((t,i)=>path?.[i]!==t);
+  return {
+    ...compare(c,path), officer:c.officer, formation:c.formation,
+    landMobility:c.landMobility, target:c.target, identityEvidence:c.identityEvidence,
+    observedMoves:c.moves, observedCost:sum(c.observed,step), predictedCost:sum(path,step),
+    observedTiles:c.observed.map(xy), predictedTiles:path.map(xy),
+    firstDifference:mismatch<0?null:{
+      previous:mismatch>0?xy(c.observed[mismatch-1]):null,
+      observed:xy(c.observed[mismatch]), predicted:xy(path[mismatch]),
+    },
+  };
+});
+const traitFreeSummary = ['screen','context'].map(identityEvidence=>{
+  const rows=traitFreeMobility.filter(c=>c.identityEvidence===identityEvidence);
+  return {identityEvidence,total:rows.length,matches:rows.filter(c=>c.match).length};
+});
+// Diagnostic only. A matching move count is not an exact route match.
+const traitFreeRounding = [
+  ['round',Math.round],['floor',Math.floor],['ceil',Math.ceil],['fractional',v=>v],
+].map(([id,round])=>({
+  id, cases:traitFreeCases.map(c=>{
+    const step=a=>round(costs[a]*([14,24].includes(a)?1:21/c.landMobility));
+    return {...compare(c,search(c.start,c.goal,c.blocked,step)),identityEvidence:c.identityEvidence};
+  }),
+}));
 const shouchunCosts = [currentPath,shouchun.observed].map((path,i)=>({
   path:i===0?'current':'observed', moves:path.length-1,
   staticCost:sum(path,models[0].step), transitionCost:sum(path,transition),
@@ -186,5 +221,6 @@ const shouchunCosts = [currentPath,shouchun.observed].map((path,i)=>({
 console.log(JSON.stringify({
   note:'이 결과는 각 시험 모델을 모든 기록에 일괄 적용한 비교다. 실제 사진의 장수·진형 귀속은 일부 미확정이다.',
   models:results, targets, shouchunCosts, pairedUnits, formationHypothesis, mobilityOnly, navalSensitivity,
+  traitFreeSummary, traitFreeMobility, traitFreeRounding,
 },null,2));
 
