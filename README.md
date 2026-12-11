@@ -16,6 +16,8 @@
 
 ## 자료
 
+- **[로컬 Codex 최종 인수인계 · 원본 게임 메모리와 파일 분석부터 이어가기](planning/local-codex-handoff.md)** — `research/wuyi-route-conditions` 브랜치의 최신 상태와 복구 순서.
+
 - [기동력별 수식 검토: 단순 역비례식의 충돌과 225조건 비교](planning/mobility-cost-review.md)
 
 - [진형과 기동력 구분: 관련 개성 없는 15·21·30 비교와 장합 경로의 미해결 차이](planning/formation-vs-mobility.md)
