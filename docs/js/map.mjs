@@ -1,7 +1,7 @@
-import {W,tileXY} from './data.mjs?v=7';
+import {W,tileXY} from './data.mjs?v=14';
 
 const pitch=Math.sqrt(3)/2,dirs=Array.from({length:6},(_,i)=>[Math.cos(i*Math.PI/3),Math.sin(i*Math.PI/3)]);
-const land=['#d5d9c7','#e1dfbf','#cfb489','#e3cba0','#b9c9a9','#a6b998','#99ae91','#b0bea0','#b5b89b','#a8ae93','#9b9e89','#bba082','#abc9c4','#92b9bc','#a1c4c5','#bbae93','#ad9e86','#aba38d','#99b5a5','#9da28e','#a5a28f','#91b4b9','#c7c9b8','#c7c9b8','#82adb3'];
+export const land=['#d5d9c7','#e1dfbf','#cfb489','#e3cba0','#b9c9a9','#a6b998','#99ae91','#b0bea0','#c1c39b','#9ca989','#9b9e89','#bba082','#abc9c4','#92b9bc','#a1c4c5','#bbae93','#ad9e86','#aba38d','#99b5a5','#9da28e','#a5a28f','#91b4b9','#c7c9b8','#c7c9b8','#82adb3'];
 const water=new Set([12,13,14,21,24]);
 const restrictionInk={partial:'#825018',cap:'#9b382a',other:'#595b4d'};
 // Coordinates use a flat-topped hex with radius 10. The four strokes end inside its edges.
@@ -105,7 +105,11 @@ export function drawRestriction(g,x,y,reason,radius){
     return;
   }
   g.strokeStyle=ink;g.lineWidth=Math.max(1,radius*.55);g.lineCap='round';
-  if(reason==='cap'){g.moveTo(x-radius*1.2,y);g.lineTo(x+radius*1.2,y);}
+  if(reason==='cap'){
+    // Keep the thin quota indicator legible at odd and even viewport heights.
+    const row=Math.floor(y)+.5;
+    g.moveTo(x-radius*1.2,row);g.lineTo(x+radius*1.2,row);
+  }
   else{
     g.moveTo(x-radius,y+radius);g.lineTo(x+radius,y-radius);
     g.moveTo(x-radius,y-radius);g.lineTo(x+radius,y+radius);
@@ -194,12 +198,14 @@ export class Atlas {
     }return closest;
   }
   go(t,enlarge=true){const [x,y]=tileXY(t);this.cx=x;this.cy=y-(x%2)*.5;if(enlarge)this.s=Math.max(22,this.s);this.render();}
-  fit(tiles){
+  fit(tiles,route=false){
     if(!tiles?.length)return;const xs=[],ys=[];
     for(const t of tiles){const [x,y]=tileXY(t);xs.push(x);ys.push(y-.5*(x%2));}
     const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
     this.cx=(left+right)/2;this.cy=(top+bottom)/2;
-    this.s=Math.max(1,Math.min(31,this.c.clientWidth/((right-left+10)*pitch),this.c.clientHeight/(bottom-top+7)));
+    const w=this.c.clientWidth,h=this.c.clientHeight;
+    this.s=Math.max(.5,Math.min(31,w/((right-left+10)*pitch),h/(bottom-top+7),
+      route?(w-84)/Math.max(1,(right-left)*pitch):Infinity,route?(h-100)/Math.max(1,bottom-top):Infinity));
     const [x0,,x1]=this.state().board.data.bounds??[0,0,W-1,W-1];
     const half=this.c.clientWidth/(2*pitch*this.s);
     if(!this.state().board.data.publicWorld)this.cx=x1-x0>=2*half?Math.max(x0+half,Math.min(x1-half,this.cx)):(x0+x1)/2;
@@ -222,6 +228,8 @@ export class Atlas {
     const y0=Math.max(0,Math.floor(this.cy-h/(2*s))-1),y1=Math.min(219,Math.ceil(this.cy+h/(2*s))+1);
     const overview=this.overview;
     const selectedArea=selected==null?0:board.data.tiles[selected][1];
+    const influence=selected==null?null:this.state().influence;
+    const [sx,sy]=tileXY(influence?.tile??0),sz=sy-Math.ceil(sx/2);
     const border=new Path2D();
     if(overview){
       if(this.backData!==board.data){
@@ -245,10 +253,19 @@ export class Atlas {
       const [px,py]=this.pixel(t),noise=((x*71+y*19+x*y*3)%17)/17;
       g.fillStyle=board.data.publicWorld&&!rec[1]?'#c9d1c7':(land[terrain]||'#c8cfbd');
       hex(px,py);g.fill();g.lineWidth=.55;g.strokeStyle='#62755735';g.stroke();
-      if(s>=12&&rec[1]){
-        const {restriction}=board.constructionAt(t);
+      if(influence){
+        const dx=x-sx,dz=y-Math.ceil(x/2)-sz;
+        if(t===influence.tile){g.strokeStyle='#923b20';g.lineWidth=1.8;g.stroke();}
+        else if(Math.max(Math.abs(dx),Math.abs(dz),Math.abs(dx+dz))<=influence.radius){
+          g.fillStyle='#b752231c';g.fill();
+        }
+      }
+      {
+        const {allowed,restriction}=board.constructionAt(t);
         const hatched=restriction==='terrain';
-        drawTerrainTexture(g,px,py,r,terrain,hatched,!board.kind[t]&&(s>=20||noise>.38));
+        if(!allowed.length&&!board.kind[t]){
+          drawTerrainTexture(g,px,py,r,terrain,hatched,s>=20||noise>.38);
+        }
         // An occupied hex already has a centre symbol. Replaceable traps can still show a quota or partial mark.
         if(restriction&&!hatched&&!(restriction==='other'&&board.kind[t])){
           drawRestriction(g,px+r*.30,py-s*.23,restriction,Math.max(1.5,Math.min(3.8,s*.115)));
@@ -265,6 +282,13 @@ export class Atlas {
       if(!tiles?.length)return;g.beginPath();tiles.forEach((t,i)=>{const p=this.pixel(t);if(i)g.lineTo(...p);else g.moveTo(...p);});
       g.strokeStyle=col;g.lineWidth=width;g.lineJoin='round';g.lineCap='round';g.stroke();
     };
+    const current=lines.find(l=>l.slot===active);
+    if(this.state().showBaseline && current?.baseline && ['changed','blocked'].includes(current.change?.status)){
+      g.save();g.setLineDash([6,5]);
+      path(current.baseline.tiles,'#fcf9ee',5);
+      path(current.baseline.tiles,'#394859',2.5);
+      g.restore();
+    }
     for(const line of [...lines].sort((a,b)=>Number(a.slot===active)-Number(b.slot===active))){
       const focus=line.slot===active;
       if(!line.result)continue;
@@ -300,7 +324,8 @@ export class Atlas {
       const original=board.data.tiles[t][3]>2&&!board.removedWalls.has(t);
       const ink=board.kind[t]===16?'#472c86':original?'#74644f':'#964626';
       if(!overview){
-        drawFacility(g,x,y,board.kind[t],ink,s);
+        // Centre thin symbol strokes on a device pixel, including at even map widths.
+        drawFacility(g,(Math.floor(x*dpr)+.5)/dpr,(Math.floor(y*dpr)+.5)/dpr,board.kind[t],ink,s);
         continue;
       }
       const half=original?3:4;
@@ -313,11 +338,11 @@ export class Atlas {
     if(selected!=null){const [px,py]=this.pixel(selected);hex(px,py);g.strokeStyle='#884633';g.lineWidth=2.8;g.stroke();}
     if(origin!=null){const [px,py]=this.pixel(origin);g.beginPath();g.arc(px,py,Math.max(8,s*.7),0,2*Math.PI);g.strokeStyle='#a34c21';g.lineWidth=3;g.stroke();}
     const line=lines.find(l=>l.slot===active);
-    if(line?.result){
+    if(line&&!line.pending&&!line.error){
       const start=this.pixel(line.from),end=this.pixel(line.to);
       routeBadge(g,start,(line.slot+1)+' 출발',line.color,start[1]>end[1],false);
-      routeBadge(g,end,(line.slot+1)+' 도착',line.color,start[1]<=end[1],true);
-      const tiles=line.result.tiles,mid=Math.floor(tiles.length/2);
+      routeBadge(g,end,(line.slot+1)+(line.result?' 도착':' 차단'),line.result?line.color:'#913a27',start[1]<=end[1],true);
+      const tiles=line.result?.tiles??[],mid=Math.floor(tiles.length/2);
       if(!overview&&mid>0){
         const [x,y]=this.pixel(tiles[mid]),[prevX,prevY]=this.pixel(tiles[mid-1]);
         g.save();g.translate((x+prevX)/2,(y+prevY)/2);g.rotate(Math.atan2(y-prevY,x-prevX));

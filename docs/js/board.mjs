@@ -21,9 +21,12 @@ export class Board {
   }
   rebuild() {
     this.constructionCache=[];
-    const {tiles,areas,facilities,builders}=this.data;
+    const {tiles,builders}=this.data;
     this.usage=this.baseUsage.slice();
-    this.kind=Uint8Array.from(tiles,t=>t[3]); this.owner=Uint8Array.from(tiles,t=>t[4]);
+    this.kind=new Uint8Array(tiles.length);this.owner=new Uint8Array(tiles.length);
+    for(let t=0;t<tiles.length;t++){
+      this.kind[t]=tiles[t][3];this.owner[t]=tiles[t][4];
+    }
     for(const tile of this.removedWalls){
       this.kind[tile]=0;
       this.owner[tile]=0;
@@ -36,16 +39,17 @@ export class Board {
     }
     this.free=2939-this.usage.reduce((s,i)=>s+i,0);
     this.spacing=new Uint8Array(tiles.length);
-    for(let t=0;t<tiles.length;t++) {
-      const f=facilities[this.kind[t]],r=Math.min(4,f.radius);
-      if(!r || ![1,2].includes(f.category)) continue;
-      const x=t%220, z=Math.floor(t/220)-Math.ceil(x/2);
-      for(let dx=-r;dx<=r;dx++){
-        for(let dz=Math.max(-r,-dx-r);dz<=Math.min(r,-dx+r);dz++){
-          if(!dx && !dz) continue;
-          const nx=x+dx,ny=z+dz+Math.ceil(nx/2);
-          if(nx>=0 && nx<220 && ny>=0 && ny<220) this.spacing[ny*220+nx] |= (f.category===1 ? 1 : 2);
-        }
+    for(let t=0;t<tiles.length;t++)if(this.kind[t])this.markSpacing(t);
+  }
+  markSpacing(t){
+    const f=this.data.facilities[this.kind[t]],r=Math.min(4,f.radius);
+    if(!r || ![1,2].includes(f.category))return;
+    const x=t%220, z=Math.floor(t/220)-Math.ceil(x/2);
+    for(let dx=-r;dx<=r;dx++){
+      for(let dz=Math.max(-r,-dx-r);dz<=Math.min(r,-dx+r);dz++){
+        if(!dx && !dz)continue;
+        const nx=x+dx,ny=z+dz+Math.ceil(nx/2);
+        if(nx>=0 && nx<220 && ny>=0 && ny<220)this.spacing[ny*220+nx] |= (f.category===1 ? 1 : 2);
       }
     }
   }
@@ -84,7 +88,41 @@ export class Board {
     if(this.mask(tile,kind,who))throw new Error('건설 불가');
     this.plan.push({tile,kind,who,force:this.data.builders[who].force});
     this.history.push({type:'add'});
+    // Only traps may be replaced; they never contributed a spacing radius.
+    // Removal and undo still rebuild to account for overlapping influence areas.
+    if(!this.kind[tile]){
+      this.usage[this.data.tiles[tile][1]]++;
+      this.free--;
+    }
+    this.kind[tile]=kind;
+    this.owner[tile]=this.data.builders[who].force;
+    this.markSpacing(tile);
+    this.constructionCache=[];
+  }
+  setReferenceWalls(enabled){
+    const walls=this.data.referenceWalls;
+    if(enabled){
+      const usage=this.usage.slice();
+      if(this.free<this.removedWalls.size)throw new Error('전체 시설 한도를 확인하세요.');
+      for(const tile of this.removedWalls){
+        const region=this.data.tiles[tile][1],area=this.data.areas[region];
+        if(this.kind[tile])throw new Error(area.name+' ('+tile%220+', '+Math.floor(tile/220)+')에 이미 시설이 있습니다.');
+        if(++usage[region]>area.cap)throw new Error(area.name+'의 지역 한도를 초과합니다.');
+      }
+    }
+    this.history.push({type:'walls',previous:this.removedWalls});
+    this.removedWalls=new Set(enabled?[]:walls);
     this.rebuild();
+  }
+  resetPlacements() {
+    const walls=this.data.referenceWalls??[];
+    if(!this.plan.length&&this.removedWalls.size===walls.length)return false;
+    // Swap both collections so a single undo restores earlier trap replacements too.
+    this.history.push({type:'reset',plan:this.plan,removedWalls:this.removedWalls});
+    this.plan=[];
+    this.removedWalls=new Set(walls);
+    this.rebuild();
+    return true;
   }
   remove(tile) {
     // A replaceable trap can have several placements on the same tile in a saved plan.
@@ -106,6 +144,11 @@ export class Board {
     const action=this.history.pop();
     if(!action)return;
     if(action.type==='add')this.plan.pop();
+    else if(action.type==='reset'){
+      this.plan=action.plan;
+      this.removedWalls=action.removedWalls;
+    }
+    else if(action.type==='walls')this.removedWalls=action.previous;
     else if(action.type==='removeWall')this.removedWalls.delete(action.tile);
     else for(const {placement,index} of action.removed)this.plan.splice(index,0,placement);
     this.rebuild();

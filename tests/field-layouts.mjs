@@ -184,7 +184,7 @@ test('공사 부대 표식이 사라진 우이 화면도 같은 아홉 지점에
 });
 
 test('하비 → 우이 건설 전 과거 출진선 전체 12칸 대조', {
-  todo:'당시 부대 조건 미확정. 새 기본 장사 Lv5도 12칸이지만 타일 순서는 다르다.',
+  todo:'당시 부대 미확정. 방원·추행 Lv5는 일치하고 기본 장사 Lv5는 12칸이지만 순서가 다르다.',
 }, () => {
   assert.deepEqual(finder.route(wuyiStart, wuyiGoal, []).tiles, beforeTiles);
 });
@@ -216,7 +216,7 @@ test('해서항 관측 두 건과 당읍 후속 시험은 우이 8개 배치를 
 for (const observation of riverTargets) {
   const [x, y] = observation.goal;
   const options = x === 192 && y === 94
-    ? {todo: '공통 지형 비용에서 16칸. 관측은 동쪽 가도를 지나는 18칸이다.'} : {};
+    ? {todo: '당시 부대 미확정. 만총·방원 Lv5는 사진의 18칸과 일치하고 기본 장사 Lv5는 16칸이다.'} : {};
   test('하비 → 해서항 대하 (' + x + ',' + y + ') 실측 타일 순서 대조', options, () => {
     const actual = finder.route(wuyiStart, tile(x, y), riverLayout.plan);
     assert.deepEqual(actual.tiles, observation.tiles.map(([tx, ty]) => tile(tx, ty)));

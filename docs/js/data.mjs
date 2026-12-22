@@ -1,4 +1,4 @@
-import {Board} from './board.mjs?v=7';
+import {Board} from './board.mjs?v=14';
 
 export const W=220, size=W*W;
 export const byId=id=>document.getElementById(id);
@@ -29,8 +29,12 @@ export function replay(data,entries,removedWalls=[]) {
   if(!Array.isArray(removedWalls)||removedWalls.length>(data.referenceWalls?.length??0))
     throw new Error('삭제한 기본 토성 목록이 올바르지 않습니다.');
   for(const tile of removedWalls){
-    if(!Number.isInteger(tile)||!b.remove(tile))throw new Error('삭제한 기본 토성 좌표를 확인하세요.');
+    if(!Number.isInteger(tile)||!data.referenceWalls.includes(tile)||b.removedWalls.has(tile))
+      throw new Error('삭제한 기본 토성 좌표를 확인하세요.');
+    b.removedWalls.add(tile);
+    b.history.push({type:'removeWall',tile});
   }
+  if(removedWalls.length)b.rebuild();
   entries.forEach((p,i)=>{
     const invalid=()=>new Error((i+1)+'번째 시설을 배치할 수 없습니다.');
     if(!Array.isArray(p)||!p.every(Number.isInteger))throw invalid();
@@ -40,8 +44,7 @@ export function replay(data,entries,removedWalls=[]) {
     if(!(data.publicWorld && p.length===2) && !(p.length===3 && owner>=0 && owner<ownerCount))throw invalid();
     if(tile<0||tile>=size||kind<3||kind>17)throw invalid();
     const who=data.publicWorld?0:owner;
-    if(b.mask(tile,kind,who))throw invalid();
-    b.add(tile,kind,who);
+    try{b.add(tile,kind,who);}catch{throw invalid();}
   });
   return b;
 }
@@ -50,20 +53,23 @@ export function matchCase(cases,name,plan) {
   const key=p=>JSON.stringify(p);
   return cases.find(c=>c.route===name && key(c.plan)===key(plan));
 }
-export function reasons(board,t,k,w) {
+export function reasons(board,t,k,w,onSpacing=null) {
   const {facilities:f,areas,tiles,terrain_names:names}=board.data;
   const tile=tiles[t],a=areas[tile[1]],m=board.mask(t,k,w);
   let spacing='주변 시설과의 간격 제한';
   if(m&256){
     const [x,y]=tileXY(t),z=y-Math.ceil(x/2);let nearest=5;
+    let source=null;
     for(let dx=-4;dx<=4;dx++)for(let dz=-4;dz<=4;dz++){
       const nx=x+dx,ny=z+dz+Math.ceil(nx/2),dist=Math.max(Math.abs(dx),Math.abs(dz),Math.abs(dx+dz));
       if(nx<0||nx>=W||ny<0||ny>=W||!dist||dist>=nearest)continue;
       const other=f[board.kind[ny*W+nx]];
       if((other.category===1||(other.category===2&&f[k].category===2))&&dist<=other.radius){
         spacing=other.name+' ('+nx+', '+ny+')에서 '+dist+'칸 · '+other.radius+'칸 이내 제한';nearest=dist;
+        source={tile:ny*W+nx,radius:other.radius,spacing};
       }
     }
+    if(source)onSpacing?.(source);
   }
   return ['지도 오브젝트의 건설 제한',names[tile[0]]+'에 '+f[k].name+' 건설 불가',
     f[board.kind[t]].name+' 점유','전체 시설 슬롯 소진','타일 소유 세력과의 관계 제한',
