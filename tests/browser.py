@@ -90,9 +90,12 @@ def check(chrome, url, image=None):
                 def build(kind,touch=False):
                     button('openBuild',touch)
                     button('#allowedFacilities [data-kind="'+str(kind)+'"]',touch)
+                def wait_for_paint():
+                    # Atlas queues its canvas draw on the next frame, after the controls change.
+                    js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))')
                 def capture(suffix):
+                    wait_for_paint()
                     if image:
-                        js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))')
                         image.with_name(image.stem+suffix+'.png').write_bytes(base64.b64decode(call('Page.captureScreenshot',format='png')['data']))
                 def route_info(text):
                     wait("E('routes').querySelector('small')?.textContent==="+json.dumps(text))
@@ -451,8 +454,11 @@ def check(chrome, url, image=None):
                 capture('-compare')
                 wait("E('map').toDataURL()!==window.noDashes")
                 button('lineLabel')
+                wait_for_paint()
                 wait("E('map').toDataURL()===window.noDashes")
                 button('lineLabel')
+                wait_for_paint()
+                assert js("E('showBaseline').checked && E('map').toDataURL()!==window.noDashes")
                 assert js("E('comparisonNote').innerText==='32칸 유지 · 새로 지나는 타일 3칸'")
                 button('undo')
                 wait("E('comparison').hidden && E('baseLegend').hidden")
